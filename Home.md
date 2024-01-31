@@ -19,3 +19,5 @@ This is the code in
 ## Virtuoso
 
 The JSON-LD processed previously is loaded into Virtuoso Quad Store. We can perform SPARQL queries and text search with Virtuoso. See the Virtuoso Wiki page for detailed Virtuoso setup instructions and usage guide.
+
+We have a staging Virtuoso instance running at http://virtuoso.staging.simssa.ca. A McGill VPN is needed. 
