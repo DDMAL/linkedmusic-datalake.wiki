@@ -1,0 +1,142 @@
+### Set up docker
+
+1. Pull the docker image (line 1) and check the image version (optional, line 2). 
+    
+    ```bash
+    sudo docker pull openlink/virtuoso-opensource-7
+    sudo docker run openlink/virtuoso-opensource-7 version
+    ```
+
+2. Start a docker container.
+
+     ```bash
+     sudo mkdir my_virtdb
+     cd my_virtdb
+     sudo docker run \
+         --name my_virtdb \
+         --interactive \
+         --tty \
+         --env DBA_PASSWORD=mysecret \
+         --publish 1111:1111 \
+         --publish  8890:8890 \
+         --volume `pwd`:/database \
+         openlink/virtuoso-opensource-7:latest
+     ```
+
+This creates a new Virtuoso database in the `my_virtdb` subdirectory and starts a Virtuoso instance with the HTTP server listening on port `8890` and the `ISQL` data server listening on port `1111`.
+
+**Note that you should change the `DBA_PASSWORD` to the desired password.**
+
+### Add data to the local instance
+
+This can be done before or after the configuration.
+
+1. Get into the local instance.
+
+```bash
+docker exec -it <docker id> bash
+```
+
+The `<docker id>` can be retrieved by running `docker ps`.
+
+1. Download data in compact json to local instance.
+
+```bash
+#!/bin/bash
+
+# Download and rename files from different URLs
+wget -O simssadb.jsonld raw.githubusercontent.com/DDMAL/linkedmusic-datalake/main/simssadb/jsonld/compact.jsonld
+wget -O cantusdb.jsonld raw.githubusercontent.com/DDMAL/linkedmusic-datalake/main/cantusdb/jsonld/compact.jsonld
+```
+
+1. Upload data.
+
+Open the isql CLI (use the correct username and password)
+
+```bash
+isql -U dba -P mysecret
+```
+
+Then load the json-ld files:
+
+```bash
+rdf_load_json_ld (file_to_string('simssadb.jsonld'),'', 'urn:simssadb');
+rdf_load_json_ld (file_to_string('cantusdb.jsonld'),'', 'urn:cantusdb');
+```
+
+
+#### Optional: Sponge urls within the json-ld
+
+This is for if you want to retrieve external RDF data that can be reached from the loaded JSON-LD (ie. Wikidata RDF). After discussing with Ich, this might or might not be what we want. 
+
+In interactive SQL, run: (Change the grab-depth and limit)
+
+```bash
+SPARQL
+define input:grab-all "yes" define input:grab-depth 2 define input:grab-limit 100
+SELECT * 
+FROM NAMED <urn:test>
+WHERE { GRAPH ?g { ?s ?p ?o } };
+```
+
+To focus sponging wikidata fields:
+
+```sql
+SPARQL
+define input:grab-all "yes"
+define input:grab-depth 5
+define input:grab-limit 20
+
+SELECT ?s ?p ?o
+FROM NAMED <urn:test>
+WHERE {
+  GRAPH ?g {
+    ?s ?p ?o .
+    FILTER(STRSTARTS(STR(?p), "http://www.wikidata.org/"))
+  }
+};
+```
+
+### Add packages to virtuoso
+
+1. Go to the local server `http://localhost:8890/`. Log into conductor using
+
+```markdown
+username: dba 
+password: mysecret
+```
+
+1. Go to `System Admin` > `Packages`. Download `conductor`, `fct`, `iSPARQL`, `rdf_mappers` (download [[here](http://download3.openlinksw.com/uda/vad-vos-packages/7.2/rdf_mappers_dav.vad)](http://download3.openlinksw.com/uda/vad-vos-packages/7.2/rdf_mappers_dav.vad) and install from upload)
+2. Check if faceted search works here [`http://localhost:8890/fct/`](http://localhost:8890/fct/). Try SPARQL here [`http://localhost:8890/sparql/`](http://localhost:8890/sparql/).
+
+1. Configure data and permissions.
+    
+    Open the isql CLI:
+    
+    ```sql
+    DB.DBA.RDF_DEFAULT_USER_PERMS_SET ('SPARQL', 7); 
+    DB.DBA.RDF_DEFAULT_USER_PERMS_SET ('nobody', 7); 
+    RDF_OBJ_FT_RULE_ADD (null, null, 'All');
+    VT_INC_INDEX_DB_DBA_RDF_OBJ ();
+    urilbl_ac_init_db();
+    s_rank();
+    grant execute on "DB.DBA.SPARQL_SINV_IMP" to "SPARQL";
+    grant select on "DB.DBA.SPARQL_SINV_2" to "SPARQL";
+    
+    grant SPARQL_SELECT to "SPARQL";
+    grant SPARQL_UPDATE to "SPARQL";
+    grant SPARQL_SPONGE to "SPARQL";
+    
+    
+    ```
+
+Note: Make sure to run these lines again after loading a new JSON-LD (for text indexing and entity label table)
+```
+    VT_INC_INDEX_DB_DBA_RDF_OBJ ();
+    urilbl_ac_init_db();
+```
+
+### Other configurations:
+- Set prefixes under "Conductor">"Namespaces" (for example: setting "wdt" and "wd" for wikidata prefixes to assist SPARQL querying)
+
+
