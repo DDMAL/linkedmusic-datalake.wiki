@@ -1,5 +1,7 @@
 ### Set up docker
 
+_(official Virtuoso Docker setup guide [here](https://hub.docker.com/r/openlink/virtuoso-opensource-7))_
+
 1. Pull the docker image (line 1) and check the image version (optional, line 2). 
     
     ```bash
@@ -58,6 +60,7 @@ isql -U dba -P mysecret
 ```
 
 Then load the json-ld files:
+(see details of `rdf_load_json_ld()` [here](https://community.openlinksw.com/t/howto-load-json-ld-files-into-virtuoso/3838))
 
 ```bash
 rdf_load_json_ld (file_to_string('simssadb.jsonld'),'', 'urn:simssadb');
@@ -65,11 +68,68 @@ rdf_load_json_ld (file_to_string('cantusdb.jsonld'),'', 'urn:cantusdb');
 ```
 
 
+### Add packages to virtuoso
+
+1. Go to the local server `http://localhost:8890/`. Log into conductor using
+
+```markdown
+username: dba 
+password: mysecret
+```
+
+1. Go to `System Admin` > `Packages`. Download `conductor`, `fct`, `iSPARQL`, `rdf_mappers` (download `rdf_mappers` [[here](http://download3.openlinksw.com/uda/vad-vos-packages/7.2/rdf_mappers_dav.vad)](http://download3.openlinksw.com/uda/vad-vos-packages/7.2/rdf_mappers_dav.vad) and install from upload). You can find the rest of the packages [here](https://vos.openlinksw.com/owiki/wiki/VOS/VOSDownload) if not previously installed.
+2. Check if faceted search works here [`http://localhost:8890/fct/`](http://localhost:8890/fct/). Try SPARQL here [`http://localhost:8890/sparql/`](http://localhost:8890/sparql/).
+
+1. Configure data and permissions.
+    
+    Open the `ISQL` CLI:
+    
+    ```sql
+    -- Permission for Sponging (optional)
+    -- see https://github.com/openlink/virtuoso-opensource/issues/1180
+
+    DB.DBA.RDF_DEFAULT_USER_PERMS_SET ('SPARQL', 7); 
+    DB.DBA.RDF_DEFAULT_USER_PERMS_SET ('nobody', 7); 
+    
+    -- Post Installation Setup for Virtuoso Faceted Browser
+    -- see: https://vos.openlinksw.com/owiki/wiki/VOS/VirtFacetBrowserInstallConfig#Post%20Installation
+    RDF_OBJ_FT_RULE_ADD (null, null, 'All');
+    VT_INC_INDEX_DB_DBA_RDF_OBJ ();
+    urilbl_ac_init_db();
+    s_rank();
+
+    -- For federated SPARQL query search, see https://community.openlinksw.com/t/sparql-federated-query/4162/4
+    grant execute on "DB.DBA.SPARQL_SINV_IMP" to "SPARQL";
+    grant select on "DB.DBA.SPARQL_SINV_2" to "SPARQL";
+    
+    -- Grant privileges to user "SPARQL", might not be needed?? 
+    -- TODO: See if this is actually needed
+    grant SPARQL_SELECT to "SPARQL";
+    grant SPARQL_UPDATE to "SPARQL";
+    grant SPARQL_SPONGE to "SPARQL";
+    
+    
+    ```
+
+Note: Make sure to rerun these lines after loading a new JSON-LD (for text indexing and entity label table)
+```
+    VT_INC_INDEX_DB_DBA_RDF_OBJ ();
+    urilbl_ac_init_db();
+```
+
+### Other configurations:
+- Set prefixes under "Conductor">"Namespaces" (for example: setting "wdt" and "wd" for wikidata prefixes to assist SPARQL querying)
+
+
 #### Optional: Sponge urls within the json-ld
 
-This is for if you want to retrieve external RDF data that can be reached from the loaded JSON-LD (ie. Wikidata RDF). After discussing with Ich, this might or might not be what we want. 
+**!Note: The current Virtuoso Staging instance doesn't Sponge external information. This documentation is here in case we decide to do it in the future.**
 
-In interactive SQL, run: (Change the grab-depth and limit)
+This is for retrieving external RDF data that can be reached from the loaded JSON-LD (ie. Wikidata RDF). After discussing with Ich, this might or might not be what we want. 
+
+(See more about sponging here: https://vos.openlinksw.com/owiki/wiki/VOS/VirtSponger)
+
+In interactive SQL (ISQL), run: (Change the grab-depth and limit)
 
 ```bash
 SPARQL
@@ -79,7 +139,7 @@ FROM NAMED <urn:test>
 WHERE { GRAPH ?g { ?s ?p ?o } };
 ```
 
-To focus sponging wikidata fields:
+To focus on sponging wikidata fields:
 
 ```sql
 SPARQL
@@ -96,47 +156,5 @@ WHERE {
   }
 };
 ```
-
-### Add packages to virtuoso
-
-1. Go to the local server `http://localhost:8890/`. Log into conductor using
-
-```markdown
-username: dba 
-password: mysecret
-```
-
-1. Go to `System Admin` > `Packages`. Download `conductor`, `fct`, `iSPARQL`, `rdf_mappers` (download [[here](http://download3.openlinksw.com/uda/vad-vos-packages/7.2/rdf_mappers_dav.vad)](http://download3.openlinksw.com/uda/vad-vos-packages/7.2/rdf_mappers_dav.vad) and install from upload)
-2. Check if faceted search works here [`http://localhost:8890/fct/`](http://localhost:8890/fct/). Try SPARQL here [`http://localhost:8890/sparql/`](http://localhost:8890/sparql/).
-
-1. Configure data and permissions.
-    
-    Open the isql CLI:
-    
-    ```sql
-    DB.DBA.RDF_DEFAULT_USER_PERMS_SET ('SPARQL', 7); 
-    DB.DBA.RDF_DEFAULT_USER_PERMS_SET ('nobody', 7); 
-    RDF_OBJ_FT_RULE_ADD (null, null, 'All');
-    VT_INC_INDEX_DB_DBA_RDF_OBJ ();
-    urilbl_ac_init_db();
-    s_rank();
-    grant execute on "DB.DBA.SPARQL_SINV_IMP" to "SPARQL";
-    grant select on "DB.DBA.SPARQL_SINV_2" to "SPARQL";
-    
-    grant SPARQL_SELECT to "SPARQL";
-    grant SPARQL_UPDATE to "SPARQL";
-    grant SPARQL_SPONGE to "SPARQL";
-    
-    
-    ```
-
-Note: Make sure to run these lines again after loading a new JSON-LD (for text indexing and entity label table)
-```
-    VT_INC_INDEX_DB_DBA_RDF_OBJ ();
-    urilbl_ac_init_db();
-```
-
-### Other configurations:
-- Set prefixes under "Conductor">"Namespaces" (for example: setting "wdt" and "wd" for wikidata prefixes to assist SPARQL querying)
 
 
