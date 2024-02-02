@@ -1,3 +1,7 @@
+### Current Staging Instance
+
+The staging server (https://virtuoso.staging.simssa.ca) was setup according to the instructions bellow. For information on the server itself, see the DDMAL internal Wiki. 
+
 ### Set up docker
 
 _(official Virtuoso Docker setup guide [here](https://hub.docker.com/r/openlink/virtuoso-opensource-7))_
