@@ -127,7 +127,7 @@ Note: Make sure to rerun these lines after loading a new JSON-LD (for text index
 
 This is for retrieving external RDF data that can be reached from the loaded JSON-LD (ie. Wikidata RDF). After discussing with Ich, this might or might not be what we want. 
 
-(See more about sponging here: https://vos.openlinksw.com/owiki/wiki/VOS/VirtSponger)
+(See more about sponging [here](https://vos.openlinksw.com/owiki/wiki/VOS/VirtSponger))
 
 In interactive SQL (ISQL), run: (Change the grab-depth and limit)
 
