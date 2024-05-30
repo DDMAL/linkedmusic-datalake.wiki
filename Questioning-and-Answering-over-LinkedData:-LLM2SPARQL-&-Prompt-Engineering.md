@@ -1,8 +1,13 @@
 # How to Use Large Language Model to Convert Natural Language Question to SPARQL Query?
 ## Prompt Engineering(PE)
-In order to better make use of PE, we can get the chatGPT API from [https://platform.openai.com/docs/api-reference/chat](https://platform.openai.com/docs/api-reference/chat). <br>
+### In order to better make use of PE, we can get the chatGPT API
+from [https://platform.openai.com/docs/api-reference/chat](https://platform.openai.com/docs/api-reference/chat). <br>
+* Chat
 Go to "Chat"(one will mostly use this API) tab on the left; See "Create chat completion".<br>
 > Here list a lot of parameters you can adjust to refine the response of GPT, the most frequently param are:
+>> max_tokens
+>> temperature: A higher tempe will yield a higher randomness--a trade-off between creativity and accuracy.
+>> top_p: similar to temperature.
 
 See the Default Example request at the right section:
 
@@ -18,6 +23,9 @@ See the Default Example request at the right section:
 `)`<br>
 
 `print(completion.choices[0].message)`<br>
+
+* API Keys
+Go to ""Authentication" tab on the left -> click on API Keys
 
 ### What does a Prompt Comprise?
 1. Instructions
