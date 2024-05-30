@@ -1,18 +1,37 @@
 # How to Use Large Language Model to Convert Natural Language Question to SPARQL Query?
-## Prompt Engineering
+## Prompt Engineering(PE)
+In order to better make use of PE, we can get the chatGPT API from [https://platform.openai.com/docs/api-reference/chat](https://platform.openai.com/docs/api-reference/chat). See the Default Example request at the right section:
+
+`from openai import OpenAI`
+`client = OpenAI()`
+
+`completion = client.chat.completions.create(`
+  `model="gpt-3.5-turbo-16k",`
+  `messages=[`
+    `{"role": "system", "content": "You are a helpful assistant."},`
+    `{"role": "user", "content": "Hello!"}`
+  `]`
+`)`
+
+`print(completion.choices[0].message)`
+
+You can get... 
 ### What does a Prompt Comprise?
 1. Instructions
 2. Question
 3. Input Data
 4. Examples<br>
 --either the first or second one must be present.
+
 ### What is a prompt engineering?
 Many believe it will replace other aspects of machine learning, such as feature engineering or architecture engineering for large neural networks.<br>
 Please **directly** refer to [What is prompt engineering?](https://www.linkedin.com/learning/prompt-engineering-how-to-talk-to-the-ais/what-is-prompt-engineering?autoSkip=true&resume=false).<br>
 In above screen cast, there is an instance about: <br>
+
 `for user, blurb in students.items():`<br>
   `prompt = "Given the following information about {}, write a 4 paragraph college essay: {}".format(user, blurb)`<br>
   `a = callGPT(prompt)`<br>
   `print(a)`<br>
+
 How to make that work? Let's trace back to installing the package of "openai", just by execute `pip install openai`<br>
 Hence we can a function<br>
