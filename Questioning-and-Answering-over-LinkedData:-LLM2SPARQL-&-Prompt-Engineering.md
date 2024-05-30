@@ -27,7 +27,10 @@ See the Default Example request at the right section:
 * API Keys<br>
 Go to ""Authentication" tab on the left -> click on API Keys...To apply for your own API key.<br>
 Then one can fill in the class OpenAI() as below:<br>
-
+`client = OpenAI(# "OpenAI()" is a class.`<br>
+  `api_key="Fill in your personal API key.",`<br>
+  `base_url="https:..."# Need this parameter if it is a proxy API.`<br>
+`)`<br>
 
 ### What does a Prompt Comprise?
 1. Instructions
