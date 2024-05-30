@@ -1,6 +1,8 @@
 # How to Use Large Language Model to Convert Natural Language Question to SPARQL Query?
 ## Prompt Engineering(PE)
-In order to better make use of PE, we can get the chatGPT API from [https://platform.openai.com/docs/api-reference/chat](https://platform.openai.com/docs/api-reference/chat). See the Default Example request at the right section:
+In order to better make use of PE, we can get the chatGPT API from [https://platform.openai.com/docs/api-reference/chat](https://platform.openai.com/docs/api-reference/chat). <br>
+Go to "Chat" tab on the left; See "Create chat completion".<br>
+See the Default Example request at the right section:
 
 `from openai import OpenAI`<br>
 `client = OpenAI()`<br>
