@@ -2,7 +2,7 @@
 ## Prompt Engineering(PE)
 ### In order to better make use of PE, we can get the chatGPT API
 from [https://platform.openai.com/docs/api-reference/chat](https://platform.openai.com/docs/api-reference/chat). <br>
-* Chat
+* Chat<br>
 Go to "Chat"(one will mostly use this API) tab on the left; See "Create chat completion".<br>
 > Here list a lot of parameters you can adjust to refine the response of GPT, the most frequently param are:
 >> max_tokens
@@ -24,8 +24,10 @@ See the Default Example request at the right section:
 
 `print(completion.choices[0].message)`<br>
 
-* API Keys
-Go to ""Authentication" tab on the left -> click on API Keys
+* API Keys<br>
+Go to ""Authentication" tab on the left -> click on API Keys...To apply for your own API key.<br>
+Then one can fill in the class OpenAI() as below:<br>
+
 
 ### What does a Prompt Comprise?
 1. Instructions
