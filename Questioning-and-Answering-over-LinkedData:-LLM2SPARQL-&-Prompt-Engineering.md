@@ -8,8 +8,8 @@
 --either the first or second one must be present.
 ### What is a prompt engineering?
 Many believe it will replace other aspects of machine learning, such as feature engineering or architecture engineering for large neural networks.<br>
-Please refer to [What is prompt engineering?](https://www.linkedin.com/learning/prompt-engineering-how-to-talk-to-the-ais/what-is-prompt-engineering?autoSkip=true&resume=false).<br>
-In above there is an instance about: <br>
+Please **directly** refer to [What is prompt engineering?](https://www.linkedin.com/learning/prompt-engineering-how-to-talk-to-the-ais/what-is-prompt-engineering?autoSkip=true&resume=false).<br>
+In above screen cast, there is an instance about: <br>
 `for user, blurb in students.items():`<br>
   `prompt = "Given the following information about {}, write a 4 paragraph college essay: {}".format(user, blurb)`<br>
   `a = callGPT(prompt)`<br>
