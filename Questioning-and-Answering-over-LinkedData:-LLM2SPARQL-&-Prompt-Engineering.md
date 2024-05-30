@@ -2,18 +2,18 @@
 ## Prompt Engineering(PE)
 In order to better make use of PE, we can get the chatGPT API from [https://platform.openai.com/docs/api-reference/chat](https://platform.openai.com/docs/api-reference/chat). See the Default Example request at the right section:
 
-`from openai import OpenAI`
-`client = OpenAI()`
+`from openai import OpenAI`<br>
+`client = OpenAI()`<br>
 
-`completion = client.chat.completions.create(`
-  `model="gpt-3.5-turbo-16k",`
-  `messages=[`
-    `{"role": "system", "content": "You are a helpful assistant."},`
-    `{"role": "user", "content": "Hello!"}`
-  `]`
-`)`
+`completion = client.chat.completions.create(`<br>
+  `model="gpt-3.5-turbo-16k",`<br>
+  `messages=[`<br>
+    `{"role": "system", "content": "You are a helpful assistant."},`<br>
+    `{"role": "user", "content": "Hello!"}`<br>
+  `]`<br>
+`)`<br>
 
-`print(completion.choices[0].message)`
+`print(completion.choices[0].message)`<br>
 
 You can get... 
 ### What does a Prompt Comprise?
