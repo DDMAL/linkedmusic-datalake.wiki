@@ -9,7 +9,7 @@ Go to "Chat"(one will mostly use this API) tab on the left; See "Create chat com
 >> temperature: A higher tempe will yield a higher randomness--a trade-off between creativity and accuracy.
 >> top_p: similar to temperature.
 
-See the Default Example request at the right section:
+See the Default Example request codes at the right section:
 
 `from openai import OpenAI`<br>
 `client = OpenAI()`<br>
@@ -18,7 +18,7 @@ See the Default Example request at the right section:
   `model="gpt-3.5-turbo-16k",`<br>
   `messages=[`<br>
     `{"role": "system", "content": "You are a helpful assistant."},# Set a role for the GPT system.`<br>
-    `{"role": "user", "content": "Hello!"}`<br>
+    `{"role": "user", "content": "Hello!"}#The value for content is your prompt talking with GPT.`<br>
   `]`<br>
 `)`<br>
 
@@ -31,6 +31,12 @@ Then one can fill in the class OpenAI() as below:<br>
   `api_key="Fill in your personal API key.",`<br>
   `base_url="https:..."# Need this parameter if it is a proxy API.`<br>
 `)`<br>
+
+--Now you can execute above Default Example request to see its response.<br>
+
+* Response<br>
+See the json codes underneath those Example request codes.<br>
+`print(completion.choices[0].message)` is according to path in Response as a json file.
 
 ### What does a Prompt Comprise?
 1. Instructions
