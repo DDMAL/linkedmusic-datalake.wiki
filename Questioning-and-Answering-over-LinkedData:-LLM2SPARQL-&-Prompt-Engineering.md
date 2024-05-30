@@ -17,7 +17,7 @@ See the Default Example request at the right section:
 `completion = client.chat.completions.create(`<br>
   `model="gpt-3.5-turbo-16k",`<br>
   `messages=[`<br>
-    `{"role": "system", "content": "You are a helpful assistant."},`<br>
+    `{"role": "system", "content": "You are a helpful assistant."},# Set a role for the GPT system.`<br>
     `{"role": "user", "content": "Hello!"}`<br>
   `]`<br>
 `)`<br>
