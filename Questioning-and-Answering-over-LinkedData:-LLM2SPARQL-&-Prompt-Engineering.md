@@ -48,7 +48,7 @@ See the json codes underneath those Example request codes.<br>
 ### What is a prompt engineering?
 Many believe it will replace other aspects of machine learning, such as feature engineering or architecture engineering for large neural networks.<br>
 Please **directly** refer to [What is prompt engineering?](https://www.linkedin.com/learning/prompt-engineering-how-to-talk-to-the-ais/what-is-prompt-engineering?autoSkip=true&resume=false).<br>
-In above screen cast, there is an instance about: <br>
+In above screen cast, there is an instance about(I adjust it a bit.): <br>
 
 `for user, blurb in students.items():`<br>
   `prompt = "Given the following information about {}, write a 4 paragraph college essay: {}".format(user, blurb)`<br>
@@ -56,4 +56,31 @@ In above screen cast, there is an instance about: <br>
   `print(a)`<br>
 
 How to make that work? Let's trace back to installing the package of "openai", just by executing `pip install openai`<br>
-Hence we can make a function<br>
+Hence we can make a function.<br>
+Then if we have a student list in format of json, we combine all of the above codes together:
+`import pandas as pd`
+`from openai import OpenAI`
+`client = OpenAI(`
+        `api_key="sk-5SqsJPbpZe9CXH1KD9D225Ae2e444f2e944f28020f1330A5",`
+        `base_url="https://oneapi.xty.app/v1"  # 对于代理API,需要加这个参数`
+    `)`
+`def callGPT(prompt):`
+    `completion = client.chat.completions.create(`
+        `model="gpt-3.5-turbo-16k",`
+        `max_tokens=50,`
+        `temperature=0.9,`
+        `messages=[`
+            `{"role": "system", "content": "You are a helpful assistant."},`
+            `{"role": "user", "content": prompt}`
+        `]`
+    `)`
+    `return completion.choices[0].message.content`
+`students = {`
+    `"Tom":"ethnomusicology","Jack":"compositon","Kate":"music technology"`
+`}`
+`for user, blurb in students.items():`
+    `print("\n")`
+    `print(user, blurb)`
+    `prompt = "Given the following information about {}, write a general introduction of one's research area of {}".format(user, blurb)`
+    `answer = callGPT(prompt)`
+    `print(answer)`
