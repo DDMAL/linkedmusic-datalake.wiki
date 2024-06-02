@@ -38,7 +38,7 @@ Then one can fill in the class OpenAI() as below:<br>
 See the json codes underneath those Example request codes.<br>
 `print(completion.choices[0].message)` is according to path in Response as a json file.
 
-### What does a Prompt Comprise?
+### Let's come back: What does a Prompt Comprise?
 1. Instructions
 2. Question
 3. Input Data
@@ -55,5 +55,5 @@ In above screen cast, there is an instance about: <br>
   `a = callGPT(prompt)`<br>
   `print(a)`<br>
 
-How to make that work? Let's trace back to installing the package of "openai", just by execute `pip install openai`<br>
-Hence we can a function<br>
+How to make that work? Let's trace back to installing the package of "openai", just by executing `pip install openai`<br>
+Hence we can make a function<br>
