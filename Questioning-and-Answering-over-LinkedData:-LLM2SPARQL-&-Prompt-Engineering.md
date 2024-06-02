@@ -55,32 +55,41 @@ In above screen cast, there is an instance about(I adjust it a bit.): <br>
   `a = callGPT(prompt)`<br>
   `print(a)`<br>
 
-How to make that work? Let's trace back to installing the package of "openai", just by executing `pip install openai`<br>
-Hence we can make a function.<br>
-Then if we have a student list in format of json, we combine all of the above codes together:
-`import pandas as pd`
-`from openai import OpenAI`
-`client = OpenAI(`
-        `api_key="sk-5SqsJPbpZe9CXH1KD9D225Ae2e444f2e944f28020f1330A5",`
-        `base_url="https://oneapi.xty.app/v1"  # 对于代理API,需要加这个参数`
-    `)`
-`def callGPT(prompt):`
-    `completion = client.chat.completions.create(`
-        `model="gpt-3.5-turbo-16k",`
-        `max_tokens=50,`
-        `temperature=0.9,`
-        `messages=[`
-            `{"role": "system", "content": "You are a helpful assistant."},`
-            `{"role": "user", "content": prompt}`
-        `]`
-    `)`
-    `return completion.choices[0].message.content`
-`students = {`
-    `"Tom":"ethnomusicology","Jack":"compositon","Kate":"music technology"`
-`}`
-`for user, blurb in students.items():`
-    `print("\n")`
-    `print(user, blurb)`
-    `prompt = "Given the following information about {}, write a general introduction of one's research area of {}".format(user, blurb)`
-    `answer = callGPT(prompt)`
-    `print(answer)`
+How to make that work? 
+> 0. Let's trace back to installing the package of "openai", just by executing `pip install openai`<br>
+> 1. Hence we can make a function.<br>
+> 2. Then if we have a student list in format of json, we combine all of the above codes together:<br>
+
+`import pandas as pd`<br>
+`from openai import OpenAI`<br>
+`client = OpenAI(`<br>
+        `api_key="Fill in your personal API key.",`<br>
+        `base_url="https:..."`<br>
+    `)`<br>
+`# **Part1**_Hence we can make a fucntion:`<br>
+`def callGPT(prompt):`<br>
+    `completion = client.chat.completions.create(`<br>
+        `model="gpt-3.5-turbo-16k",`<br>
+        `max_tokens=50,`<br>
+        `temperature=0.9,`<br>
+        `messages=[`<br>
+            `{"role": "system", "content": "You are a helpful assistant."},`<br>
+            `{"role": "user", "content": prompt}`<br>
+        `]`<br>
+    `)`<br>
+    `return completion.choices[0].message.content`<br>
+
+`# **Part2**_Then if we have a student list in format of json...`<br>
+`students = {`<br>
+    `"Tom":"ethnomusicology","Jack":"compositon","Kate":"music technology"`<br>
+`}`<br>
+
+`# **Part3**_Use a "for" loop to prompt against the data list input:`<br>
+`for user, blurb in students.items():`<br>
+    `print("\n")`<br>
+    `print(user, blurb)`<br>
+    `prompt = "Given the following information about {}, write a general introduction of one's research area of {}".format(user, blurb)`<br>
+    `answer = callGPT(prompt)`<br>
+    `print(answer)`<br>
+
+To execute above, you will do it!
