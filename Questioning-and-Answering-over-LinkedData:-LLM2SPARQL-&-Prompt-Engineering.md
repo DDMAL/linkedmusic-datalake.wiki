@@ -60,7 +60,6 @@ How to make that work?
 > 1. Hence we can make a function.<br>
 > 2. Then if we have a student list in format of json, we combine all of the above codes together:<br>
 
-`import pandas as pd`<br>
 `from openai import OpenAI`<br>
 `client = OpenAI(`<br>
         `api_key="Fill in your personal API key.",`<br>
