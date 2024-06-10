@@ -92,3 +92,5 @@ How to make that work?
     `print(answer)`<br>
 
 To execute above, you will do it!
+
+<img width="556" alt="image" src="https://github.com/DDMAL/linkedmusic-datalake/assets/63447377/60a87890-e607-4b2e-a1df-972f1a8e5935">
