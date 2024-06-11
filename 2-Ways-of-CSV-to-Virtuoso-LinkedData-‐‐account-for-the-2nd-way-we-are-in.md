@@ -1,8 +1,8 @@
 We aim to import CSV files into OpenLink Virtuoso, where CSV files can be internally converted into LinkedData/RDF. This approach is beneficial because CSV format facilitates data reconciliation in OpenRefine more easily  than other formats. Is it feasible for **CSV2RDF into Virtuoso in a directer way!?**
-Here are two methods to achieve this:
+Here are two methods for comparison:
 
 ## I.CSV into Virtuoso using R2RML
-Actually we can import CSV to virtuoso then into Linked Data, just with a simple click. This method utilizes another RDF language--RDB to RDF Mapping Language, abbreviated as R2RML, also a W3C standard.
+Actually we can import CSV to Virtuoso then into Linked Data--just with a simple click, but it won't generate custom URIs as desired unless taking some adjustment. As to adjustment, this method utilizes another RDF language--RDB to RDF Mapping Language, abbreviated as R2RML, also a W3C standard.
 
 The general steps are as below:
 ### 1.1 Navigation: Conductor/Database/Import/upload file/Choose File
@@ -15,7 +15,7 @@ The general steps are as below:
 ### 1.3 Go to terminal(for mac), and to the “SQL>” interface by steps as:
 > Locate to the bin folder of virtuoso, and refer to [Virtuoso-Setup-Guide](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide) in order to open “ISQL CLI”, where it begins with “SQL>”.
 ### 1.4 Make a document with suffix .sql, where the R2RML procedure takes place.
-> Please refer to [How to use R2RML?](https://docs.openlinksw.com/virtuoso/r2rmlhow/), where it prepares a basic.sql test file as an example. You don’t have to master SQL language, just need to adjust the R2RML codes a bit according to the content of your CSV files--let’s say “CSV2RDF_Sample.DBA.Sample” as mentioned before.<br>
+> Please refer to [How to use R2RML?](https://docs.openlinksw.com/virtuoso/r2rmlhow/), where it prepares a basic.sql test file as an example. You don’t have to master SQL language, just need to adjust the R2RML codes a bit according to the content of your CSV files--still use “CSV2RDF_Sample.DBA.Sample” as an example mentioned before.<br>
 By entering SQL> load basic.sql;, there pops out the custom RDF triples.<br>
 One can also execute 
 `SPARQL`
