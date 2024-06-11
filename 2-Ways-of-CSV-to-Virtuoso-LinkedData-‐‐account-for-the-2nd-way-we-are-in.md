@@ -42,10 +42,10 @@ In addition, this method is initially more intended for a Relational Database(RD
 
 
 ## II.CSV to Turtle(a serialized RDF) before Uploading to Virtuoso
-This method distinctively replies on a package for Python called “RDFLib”(Lib is short for Library) as shown: https://rdflib.readthedocs.io/en/stable/.
+This method distinctively replies on a package for Python called “RDFLib”(Lib is short for Library) as shown: [RDBLib](https://rdflib.readthedocs.io/en/stable/).
 With this package as well as a decent python programing skill, one can convert a CSV to any RDF format.
 
-We choose turtle just because it’s pleasant for human to read and it’s also concise/contracted. You may also use N-triples, but it’s a little bit redundant.
+We choose turtle just because it’s pleasant for human to read and it’s also concise/contracted. You may also use N-triples, but it’s a little bit redundant.<br>
 In addition, turtle is always highlighting the basic structure/logic of triples so it is with SPARQL. Hence turtle is preferred by lots of people; moreover, no one can guarantee we don't ever need to inspect or modify details of RDF data in the furture, so a timely accessibility to Turtle is always a good facility.
 
 Though, anyway, a RDFLib can dump RDF in all kinds of serialized RDF 
