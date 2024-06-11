@@ -15,8 +15,8 @@ The general steps are as below:
 ### 1.3 Go to terminal(for mac), and to the “SQL>” interface by steps as:
 > Locate to the bin folder of virtuoso, and refer to [Virtuoso-Setup-Guide](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide) in order to open “ISQL CLI”, where it begins with “SQL>”.
 ### 1.4 Make a document with suffix .sql, where the R2RML procedure takes place.
-> Please refer to [How to use R2RML?](https://docs.openlinksw.com/virtuoso/r2rmlhow/), where it prepares a basic.sql test file as an example. You don’t have to master SQL language, just need to adjust the R2RML codes a bit according to the content of your CSV files--still use “CSV2RDF_Sample.DBA.Sample” as an example mentioned before.<br>
-By entering SQL> load basic.sql;, there pops out the custom RDF triples.<br>
+> Please refer to [How to use R2RML?](https://docs.openlinksw.com/virtuoso/r2rmlhow/), where it prepares a basic.sql test file as an example. You don’t have to master SQL language, just need to adjust the R2RML codes a bit according to the content of your CSV files--still use “CSV2RDF_Sample.DBA.Sample” as an example aforementioned.<br>
+By entering `SQL> load basic.sql;`, there pops out the custom RDF triples.<br>
 One can also execute 
 `SPARQL`
 `SELECT * FROM <http://example.com/>`
@@ -46,11 +46,13 @@ This method distinctively replies on a package for Python called “RDFLib”(Li
 With this package as well as a decent python programing skill, one can convert a CSV to any RDF format.
 
 We choose turtle just because it’s pleasant for human to read and it’s also concise/contracted. You may also use N-triples, but it’s a little bit redundant.<br>
-In addition, turtle is always highlighting the basic structure/logic of triples so it is with SPARQL. Hence turtle is preferred by lots of people; moreover, no one can guarantee we don't ever need to inspect or modify details of RDF data in the furture, so a timely accessibility to Turtle is always a good facility.
+In addition, turtle is always highlighting the basic structure/logic of triples so it is with SPARQL. Hence turtle is preferred by lots of people; moreover, no one can guarantee we don't ever need to inspect or modify details of RDF data in the furture, so a timely accessibility to a turtle document is always a good facility.
 
-Though, anyway, a RDFLib can dump RDF in all kinds of serialized RDF 
-(by June 10, 2024, we are currently in this way.)
+Though, anyway, a RDFLib can dump RDF in all kinds of serialized RDF<bf> 
+(by June 10, 2024, we are currently in this way.)<bf>
 Accounting for the 2nd way we are in: we were a bit incidentally on this way; since [Method I] was a littel “tricky”; it was not until writing this article that [Method I] finally worked.
 
 ## III.Conclusion
-The 2 ways have their respective advantages and defects. [Method I] is a little virtuoso-specific and going through R2RML but is friendly for those who don’t excel at python prgramming. On ther contrary, [Method II] demands a certain proficiency of python programing but may be universal or flexible in a way. 
+The 2 ways have their respective advantages and defects. <br>
+[Method I] is a little virtuoso-specific and going through R2RML but is friendly for those who don’t excel at python prgramming. <br>
+On ther contrary, [Method II] demands a certain proficiency of python programing but may be universal or flexible in a way. 
