@@ -46,6 +46,7 @@ This method distinctively replies on a package for Python called “RDFLib”(Li
 With this package as well as a decent python programing skill, one can convert a CSV to any RDF format.
 
 We choose turtle just because it’s pleasant for human to read and it’s also concise/contracted. You may also use N-triples, but it’s a little bit redundant.<br>
+
 In addition, turtle is always highlighting the basic structure/logic of triples so it is with SPARQL. Hence turtle is preferred by lots of people; moreover, no one can guarantee we don't ever need to inspect or modify details of RDF data in the furture, so a timely accessibility to a turtle document is always a good facility.
 
 Though, anyway, a RDFLib can dump RDF in all kinds of serialized RDF<bf> 
