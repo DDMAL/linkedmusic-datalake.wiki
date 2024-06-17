@@ -74,7 +74,7 @@ Refer to [SimssaDB_context](https://github.com/DDMAL/linkedmusic-datalake/blob/P
 (1)Integrate the results in spreatsheet-like format.
 (2)Explain the structured results with natural language complement, also with another round of prompt engineering. 
 
-## 1.2 Summary
+### 1.2 Summary
 Our prompt procedure is including 3 steps:
 (1)SPARQL-generating
 (2)Transform the Result of SPARQL in format of dictionary or CSV(plus URI)
