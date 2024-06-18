@@ -26,20 +26,20 @@ return completion.choices[0].message.content
 ```
 
 #### 1.1.2 Define a function of connecting an SPARQL Endpoint
-
-`from SPARQLWrapper import SPARQLWrapper, JSON`
-`def query_sparql(endpoint, query, graph_iri):`
-    `sparql = SPARQLWrapper(endpoint)`
-    `sparql.setQuery(query)`
-    `sparql.setReturnFormat(JSON)`
-    `sparql.addDefaultGraph(graph_iri)`
-    `results = sparql.query().convert()`
-    `return results`
-`sparql_query = callGPT(sparql_query_prompt).strip()`
-`#print(sparql_query)`
-`sparql_query = sparql_query.replace("```sparql", "").strip("```")`
-`print(sparql_query)`
-
+```
+from SPARQLWrapper import SPARQLWrapper, JSON
+def query_sparql(endpoint, query, graph_iri):
+    sparql = SPARQLWrapper(endpoint)
+    sparql.setQuery(query)
+    sparql.setReturnFormat(JSON)
+    sparql.addDefaultGraph(graph_iri)
+    results = sparql.query().convert()
+    return results
+sparql_query = callGPT(sparql_query_prompt).strip()
+#print(sparql_query)
+sparql_query = sparql_query.replace("```sparql", "").strip("```")
+print(sparql_query)
+```
 #### 1.1.3 Set patterns of Quesiton
 `sparql_query_prompt = f"""`
 `Given the following RDF context and question, generate SPARQL query to retrieve the relevant information:`
