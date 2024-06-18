@@ -10,18 +10,20 @@ We program by python rendering precedures like as follow:
 #### 1.1.1Reuse a function of GPT specially for prompt engineering
 
 Just some snippets as below:
-`from openai import OpenAI`
-`def callGPT(prompt):`
-    `completion = client.chat.completions.create(`
-        `model="gpt-3.5-turbo-16k",`
-        `max_tokens=500,`
-        `temperature=0.1,`
-        `messages=[`
-            `{"role": "system", "content": "You are a helpful assistant."},`
-            `{"role": "user", "content": prompt}`
-        `]`
-    `)`
-`return completion.choices[0].message.content`
+from openai import OpenAI
+```
+def callGPT(prompt):
+    completion = client.chat.completions.create(
+        model="gpt-3.5-turbo-16k",
+        max_tokens=500,
+        temperature=0.1,
+        messages=[
+            {"role": "system", "content": "You are a helpful assistant."},
+            {"role": "user", "content": prompt}
+        ]
+    )
+return completion.choices[0].message.content
+```
 
 #### 1.1.2 Define a function of connecting an SPARQL Endpoint
 
