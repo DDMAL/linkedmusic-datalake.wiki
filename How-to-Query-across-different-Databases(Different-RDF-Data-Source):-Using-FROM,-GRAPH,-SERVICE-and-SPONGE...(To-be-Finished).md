@@ -21,7 +21,27 @@ WHERE {
 
 ### Federated Queries
 Key word of SPARQL: `SERVICE`
-If one wants to query similar entities from different external databases, for example, to check _Pride and Prejudice_ across DBPedia and Wikidata:
+If one wants to query similar entities from different internal or external databases, 
+#### 3.1 From one internal Graph and the other external SPARQ Endpoint
+for example, to ...
+```
+SELECT *
+WHERE {
+  GRAPH ?g {
+    ?s ?p ?o .
+    FILTER(STRSTARTS(STR(?o), "http://www.wikidata.org/entity/")) 
+  }
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wikidataBook wdt:P50 ?wikidataAuthor .
+    ?wikidataBook wdt:P136 ?wikidataGenre .
+    ?wikidataBook wdt:P1476 "Pride and Prejudice"@en .
+  }
+}
+LIMIT 10
+}
+```
+#### 3.2 From no less than 2 external SPARQL Endpoints
+for example, to check _Pride and Prejudice_ across DBPedia and Wikidata:
 ```
 PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
 PREFIX wd: <http://www.wikidata.org/entity/>
