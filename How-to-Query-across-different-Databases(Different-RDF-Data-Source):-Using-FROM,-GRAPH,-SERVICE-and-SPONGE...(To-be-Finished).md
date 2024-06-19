@@ -1,7 +1,27 @@
+## Query from different graphs in a local Virtuoso SPARQL endpoint
+```
+SELECT *
+FROM <named graph>
+WHERE
+```
+## Query from one or across different graphs from an external SPARQL endpoint
+Key words of SPARQL: `GRAPH` `SERVICE`
+```
+SELECT ?subject ?predicate ?object
+WHERE {
+  SERVICE <IRI of a SPARQL Endpoint> {
+    GRAPH <IRI of a Graph> {
+      ?subject ?predicate ?object .
+    }
+  }
+}
+```
+
 ## Query across different external SPARQL endpoints
 
 ### Federated Queries
-If one wants to query similar entities from different external databases, for example, to check Pride and Prejudice across DBPedia and Wikidata:
+Key word of SPARQL: `SERVICE`
+If one wants to query similar entities from different external databases, for example, to check _Pride and Prejudice_ across DBPedia and Wikidata:
 ```
 PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
 PREFIX wd: <http://www.wikidata.org/entity/>
