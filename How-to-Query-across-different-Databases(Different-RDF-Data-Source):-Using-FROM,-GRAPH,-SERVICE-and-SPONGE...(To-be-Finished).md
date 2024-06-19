@@ -1,4 +1,4 @@
-## Query from different graphs in a local Virtuoso SPARQL endpoint
+## Query across different graphs in a local Virtuoso SPARQL endpoint
 ```
 SELECT *
 FROM <named graph>
