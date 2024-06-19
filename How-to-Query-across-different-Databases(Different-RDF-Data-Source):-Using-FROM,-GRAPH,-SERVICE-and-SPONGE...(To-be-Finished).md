@@ -1,3 +1,7 @@
+## Query across different external SPARQL endpoints
+
+### Federated Queries
+If one wants to query similar entities from different external databases, for example, to check Pride and Prejudice across DBPedia and Wikidata:
 ```
 PREFIX dbpedia-owl: <http://dbpedia.org/ontology/>
 PREFIX wd: <http://www.wikidata.org/entity/>
