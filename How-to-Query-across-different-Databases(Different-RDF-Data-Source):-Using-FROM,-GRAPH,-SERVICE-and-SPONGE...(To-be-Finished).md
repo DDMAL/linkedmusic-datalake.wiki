@@ -1,10 +1,10 @@
-## Query across different graphs in a local Virtuoso SPARQL endpoint
+## 1. Query across different graphs in a local Virtuoso SPARQL endpoint
 ```
 SELECT *
 FROM <named graph>
 WHERE
 ```
-## Query from one or across different graphs from an external SPARQL endpoint
+## 2. Query from one or across different graphs from an external SPARQL endpoint
 Key words of SPARQL: `GRAPH` `SERVICE`
 ```
 SELECT ?subject ?predicate ?object
@@ -17,7 +17,7 @@ WHERE {
 }
 ```
 
-## Query across different external SPARQL endpoints
+## 3. Query across different external SPARQL endpoints
 
 ### Federated Queries
 Key word of SPARQL: `SERVICE`
@@ -68,3 +68,5 @@ WHERE {
 }
 LIMIT 100
 ```
+## 4. Use Sponger to...
+Please refer to [Virutoso-Setup_Guide](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide)> **Other configurations**
