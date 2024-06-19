@@ -122,9 +122,9 @@ Note: Make sure to rerun these lines after loading a new JSON-LD (for text index
 ```
 
 ### Other configurations:
-- Set prefixes under "Conductor">"Namespaces" (for example: setting "wdt" and "wd" for wikidata prefixes to assist SPARQL querying)
-wd:http://www.wikidata.org/entity/<br>
-wdt:http://www.wikidata.org/prop/direct/<br>
+- Set prefixes under "Conductor">"Namespaces" (for example: setting "wdt" and "wd" for wikidata prefixes to assist SPARQL querying)<br>
+> wd:http://www.wikidata.org/entity/<br>
+> wdt:http://www.wikidata.org/prop/direct/<br>
 
 
 #### Optional: Sponge urls within the json-ld
