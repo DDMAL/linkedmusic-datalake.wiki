@@ -74,7 +74,7 @@ One can review the data by SPARQL but will find the URI not in a custom way.<br>
 
 According to suggestions of ChatGPT, just use SPARQL to modify the URI as you will.<br> 
 
-### **In my opinion, this method might be suitable for adding data in a timely but fragmented way.**
+### **In my opinion, this method might be suitable for incorporating data in a immediate but fragmented manner.**
 
 ## IV.Conclusion
 The 2 ways have their respective advantages and defects. <br>
