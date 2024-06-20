@@ -70,7 +70,7 @@ When the query above is executed, the Sponger will retrieve the CSV file and pro
 
 At the same time, it will generate lots of metadata(you can ignore it.) in form of triples in the GRAPH <http://your-virtuoso-instance/graph/for/csv/data>.<br>
 
-One can review the data by SPARQL but find the URI not in a custom way.<br>
+One can review the data by SPARQL but will find the URI not in a custom way.<br>
 
 According to suggestions of ChatGPT, just use SPARQL to modify the URI as you will.<br> 
 
