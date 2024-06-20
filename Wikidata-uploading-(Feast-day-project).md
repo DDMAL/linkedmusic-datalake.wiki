@@ -4,8 +4,8 @@ It will be useful to be an editor, because this is necessary for creating bulk u
 Below is documentation about:
 
 1. Some [pages created for this project](#pages)
-2. [Information about properties] (#properties)
-3. [Bulk Upload Process] #bulk
+2. [Information about properties](#properties)
+3. [Bulk Upload Process](#bulk)
 
 <a name="pages"/>
 The goal of this project is to create Feast Day Q-entities corresponding to all the feasts existing in the Cantus Database. When these exist, these will be broadly applicable for many musical items, not just chants; for example,   https://www.wikidata.org/wiki/Q2522109, which has been flagged as "Created for" (P9883) the Feast of Saint Cecilia. 
@@ -16,9 +16,10 @@ With luck the process of reconciliation will find and correct some of these aber
 
 The Feast of Saint Cecilia (Q118849459) was created for the purpose of this project.
 It has the following statements:
--instance of (P31) religious and cultural festive day (Q375011) of (P642) Christianity (Q5043)
--instance of (P31)  Christian holy day (Q60075825) 
+- instance of (P31) religious and cultural festive day (Q375011) of (P642) Christianity (Q5043)
+- instance of (P31)  Christian holy day (Q60075825) 
 - day in year for periodic occurrence (P837)  November 22 (Q3025) (with two references)
+
 For this feast it was possible to find Library of Congress and FAST ID (and somebody has since added a National Library of Israel ID), though this may not be possible for more niche feasts.
 
 See also the Feast of Saint Agnes, https://www.wikidata.org/wiki/Q118842681. The same properties apply, though in this case "named after" and "commemorates" Agnes of Rome (Q210096) were also included (one of these may be more appropriate than the other; TBD).
