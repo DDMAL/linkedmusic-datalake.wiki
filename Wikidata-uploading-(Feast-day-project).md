@@ -28,10 +28,36 @@ It is worth noting that Temporale feasts may in some ways be easier; see https:/
 
 
 <a name="properties"/>
-Properties are, in general, somewhat more difficult to add, since it has to be  discussed and documented at [Wikidata:Property proposal](https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:Property_proposal) first.  (cf  https://www.wikidata.org/wiki/Help:Properties#Creating_properties) "When after some time there are some supporters, but no or very few opponents, the property is created by a [property creator](https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:Property_creators) or an [administrator](https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:Administrators) (see [List of property creators](https://www.wikidata.org/wiki/Special:ListUsers/propertycreator)). After creation, relevant documentation is moved to the corresponding property's talk page, where usage of the property is further discussed.
+Dealing with Properties
+
+Properties are, in general, somewhat more difficult to add, since it has to be  discussed and documented at [Wikidata:Property proposal](https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:Property_proposal) first.  (cf  https://www.wikidata.org/wiki/Help:Properties#Creating_properties): "When after some time there are some supporters, but no or very few opponents, the property is created by a [property creator](https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:Property_creators) or an [administrator](https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:Administrators) (see [List of property creators](https://www.wikidata.org/wiki/Special:ListUsers/propertycreator)). After creation, relevant documentation is moved to the corresponding property's talk page, where usage of the property is further discussed.
 When proposing properties, keep in mind that each property should be expected to be used by at least 100 items; if a proposed property cannot be used this many times, it likely should not be added to Wikidata (of course, there are exceptions to this rule)."
 
 Looking through some properties, the approval process for reference numbers in a database tends to be fairly swift, so a property "ID in CantusIndex" should not pose too many difficulties. Others, like "mood" of a piece of music, have been bogged down in discussion for a long time. It may be worthwhile to create properties for CantusID, CantusFeastID, etc, so that these can be uploaded with the list of feasts. 
 
 <a name="bulk"/>
+Uploading the Feasts
+
+Wikidata's Data Donation page (https://www.wikidata.org/wiki/Wikidata:Data_donation) describes some of the process for uploading datasets. https://www.wikidata.org/wiki/Wikidata:Data_Import_Guide also describes the steps:
+1. Choose the data to import (done!)
+2. Create a data set import. This creates the identifier for the data set, like this one: https://www.wikidata.org/wiki/Q125025309
+3. Import the data into a spreadsheet. (We already have many spreadsheets for feasts...)
+4. Define the structure of the data. These are the properties discussed above!
+5. Format the data to be imported.  This is a little bit tedious in our case, because the names on Cantus give a Latin feast name ("Michaelis") paired with a translated name of the saint ("Saint Michael the Archangel") which we would like to see as "Feast of Saint Michael". A script would be useful here...
+6. Choose how to import data (we will self import).
+7. Match the data. (The reconciliation step.) Thus far it has proven somewhat tricky for OpenRefine to correctly identify feasts, since they are not ideally formatted in the spreadsheet (see 5.) Trying to match on a "named after" property and treating the saints themselves as people to identify did not seem to help much.  (There are also more [complicated cases](#hard), see below).
+8. Import, using a bot. Within OpenRefine, you can push to Wikidata (as described here:https://www.wikidata.org/wiki/Wikidata:Tools/OpenRefine/Editing/Tutorials/Basic_editing#Uploading_the_changes_to_Wikidata). 
+OpenRefine's instructions (https://openrefine.org/docs/manual/wikibase/overview) note that "to upload your cleaned dataset to Wikidata, you will need an [autoconfirmed](https://www.wikidata.org/wiki/Wikidata:Autoconfirmed_users) account, and you must [authorize OpenRefine with that account](https://openrefine.org/docs/manual/wikibase/overview#manage-wikidata-account)." (An autoconfirmed account is one that has made over 50 edits; adding information about musical instruments is an easy way to get there!)
+Note that these bots are then attached to the individual Wikidata account; perhaps a project account for all should be made. 
+
+<a name="hard"/>
+Other considerations:
+
+So far the focus is the "easy" feasts--those named after a single saint, on a single undisputed day. But there are more complicated cases to consider:
+-Feasts combining multiple people ("Remigius and Germanus")
+-Feasts with different observances in different places (this can probably be put as different qualifiers in the date property)
+-Octaves of feasts (or "Sunday in the Octave of XX")
+-Feasts attached to an event rather than a person sensu strictu: "Translation of the Relics of So-and-so"
+These will be dealt with once the basic cases are all uploaded!
+
 
