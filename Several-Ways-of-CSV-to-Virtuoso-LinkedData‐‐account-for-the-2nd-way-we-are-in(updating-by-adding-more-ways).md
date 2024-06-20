@@ -54,8 +54,27 @@ Though, anyway, a RDFLib can dump RDF in all kinds of serialized RDF<bf>
 Accounting for the 2nd way we are in: we were a bit incidentally on this way; since [Method I] was a littel “tricky”; it was not until writing this article that [Method I] finally worked.
 
 ## III.CSV into Virtuoso using Sponger(updating since Jun 20)
-As for use of Sponger, Please refer to [Virtuoso-Setup-Guide](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide)
-### 3.1
+As for use of Sponger, Please refer to [Virtuoso-Setup-Guide](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide), where it primarily illustrates the function of Sponger.
+### 3.1 Locate the CSV File
+Ensure that a CSV file be accessible via a URL, directly! Such as render it from GitHub's "Raw" display of a CSV file: https://raw.githubusercontent.com/...
+### 3.2 Prepare the Sponging Request
+On SPARQL interface, input:
+```
+DEFINE get:soft "soft"
+DEFINE input:grab-all "yes"
+DEFINE input:grab-limit 1
+LOAD <https://raw.githubusercontent.com/an/example/path/to/yourfile.csv> INTO GRAPH <http://your-virtuoso-instance/graph/for/csv/data>
+```
+### 3.3 Inspection with SPARQL
+When the query above is executed, the Sponger will retrieve the CSV file and process it. The Sponger uses a built-in CSV parser to convert the file into RDF triples. It will automatically generate a URI for each row and map columns to properties based on the headers.<br>
+
+At the same time, it will generate lots of metadata(you can ignore it.) in form of triples in the GRAPH <http://your-virtuoso-instance/graph/for/csv/data>.<br>
+
+One can review the data by SPARQL but find the URI not in a custom way.<br>
+
+According to suggestions of ChatGPT, just use SPARQL to modify the URI as you will.<br> 
+
+### **In my opinion, this method might be suitable for adding data in a timely but fragmented way.**
 
 ## IV.Conclusion
 The 2 ways have their respective advantages and defects. <br>
