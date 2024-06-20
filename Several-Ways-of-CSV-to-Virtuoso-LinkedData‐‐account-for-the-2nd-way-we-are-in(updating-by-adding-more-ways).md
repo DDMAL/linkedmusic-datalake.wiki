@@ -53,7 +53,11 @@ Though, anyway, a RDFLib can dump RDF in all kinds of serialized RDF<bf>
 (by June 10, 2024, we are currently in this way.)<bf>
 Accounting for the 2nd way we are in: we were a bit incidentally on this way; since [Method I] was a littel “tricky”; it was not until writing this article that [Method I] finally worked.
 
-## III.Conclusion
+## III.CSV into Virtuoso using Sponger(updating since Jun 20)
+As for use of Sponger, Please refer to [Virtuoso-Setup-Guide](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide)
+### 3.1
+
+## IV.Conclusion
 The 2 ways have their respective advantages and defects. <br>
 [Method I] is a little virtuoso-specific and going through R2RML but is friendly for those who don’t excel at python prgramming. <br>
 On ther contrary, [Method II] demands a certain proficiency of python programing but may be universal or flexible in a way. 
