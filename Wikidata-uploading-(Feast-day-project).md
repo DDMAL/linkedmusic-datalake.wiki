@@ -28,6 +28,10 @@ It is worth noting that Temporale feasts may in some ways be easier; see https:/
 
 
 <a name="properties"/>
-<a name="bulk"/>
+Properties are, in general, somewhat more difficult to add, since it has to be  discussed and documented at [Wikidata:Property proposal](https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:Property_proposal) first.  (cf  https://www.wikidata.org/wiki/Help:Properties#Creating_properties) "When after some time there are some supporters, but no or very few opponents, the property is created by a [property creator](https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:Property_creators) or an [administrator](https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:Administrators) (see [List of property creators](https://www.wikidata.org/wiki/Special:ListUsers/propertycreator)). After creation, relevant documentation is moved to the corresponding property's talk page, where usage of the property is further discussed.
+When proposing properties, keep in mind that each property should be expected to be used by at least 100 items; if a proposed property cannot be used this many times, it likely should not be added to Wikidata (of course, there are exceptions to this rule)."
 
+Looking through some properties, the approval process for reference numbers in a database tends to be fairly swift, so a property "ID in CantusIndex" should not pose too many difficulties. Others, like "mood" of a piece of music, have been bogged down in discussion for a long time. It may be worthwhile to create properties for CantusID, CantusFeastID, etc, so that these can be uploaded with the list of feasts. 
+
+<a name="bulk"/>
 
