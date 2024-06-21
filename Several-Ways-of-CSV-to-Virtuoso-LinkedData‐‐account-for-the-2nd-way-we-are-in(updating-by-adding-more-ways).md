@@ -46,11 +46,12 @@ This method distinctively replies on a package for Python called “RDFLib”(Li
 With this package as well as a decent python programing skill, one can convert a CSV to any RDF format.
 Taking a conversion for MusicBrainz into RDF for example(merge corresponding CSVs of different Entities into one RDF, see [csv2rdf](https://github.com/DDMAL/linkedmusic-datalake/tree/main/csv2rdf)):<br>
 The general coding procedures are:<br>
-2.1 Every CSV represents an entity in a RDB. The first column is the instance, the other columns are the values of properties. <br>
 
-2.2 Use a Python script(see get_relations.py) to generate a mapping.json, then fill in the mapped URI for the entities and properties. <br>
+> 2.1 Every CSV represents an entity in a RDB. The first column is the instance, the other columns are the values of properties. <br>
 
-2.3 use a Python script(see csv2rdf_single_subject.py) to generate the turtle data. <br>
+> 2.2 Use a Python script(see get_relations.py) to generate a mapping.json, then fill in the mapped URI for the entities and properties. <br>
+
+> 2.3 use a Python script with RDFLib(see csv2rdf_single_subject.py) to generate the turtle data. <br>
 
 We choose turtle just because it’s pleasant for human to read and it’s also concise/contracted. You may also use N-triples, but it’s a little bit redundant.<br>
 
