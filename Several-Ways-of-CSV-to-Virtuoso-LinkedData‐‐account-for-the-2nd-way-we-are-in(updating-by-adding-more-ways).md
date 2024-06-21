@@ -44,6 +44,13 @@ In addition, this method is initially more intended for a Relational Database(RD
 ## II.CSV to Turtle(a serialized RDF) before Uploading to Virtuoso
 This method distinctively replies on a package for Python called “RDFLib”(Lib is short for Library) as shown: [RDBLib](https://rdflib.readthedocs.io/en/stable/).
 With this package as well as a decent python programing skill, one can convert a CSV to any RDF format.
+Taking a conversion for MusicBrainz into RDF for example(merge corresponding CSVs of different Entities into one RDF, see [csv2rdf](https://github.com/DDMAL/linkedmusic-datalake/tree/main/csv2rdf)):
+The general coding procedures are:
+2.1 Every CSV represents an entity in a RDB. The first column is the instance, the other columns are the values of properties. <br>
+
+2.2 Use a Python script(see get_relations.py) to generate a mapping.json, then fill in the mapped URI for the entities and properties. <br>
+
+2.3 use a Python script(see csv2rdf_single_subject.py) to generate the turtle data. <br>
 
 We choose turtle just because it’s pleasant for human to read and it’s also concise/contracted. You may also use N-triples, but it’s a little bit redundant.<br>
 
@@ -54,7 +61,7 @@ Though, anyway, a RDFLib can dump RDF in all kinds of serialized RDF<bf>
 Accounting for the 2nd way we are in: we were a bit incidentally on this way; since [Method I] was a littel “tricky”; it was not until writing this article that [Method I] finally worked.
 
 ## III.CSV into Virtuoso using Sponger(updating since Jun 20)
-As for use of Sponger, Please refer to [Virtuoso-Setup-Guide](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide), where it primarily illustrates the function of Sponger.
+As for use of Sponger, Please refer to [Virtuoso-Setup-Guide](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide), where it primarily illustrates the function of Sponger.<br>
 ### 3.1 Locate the CSV File
 Ensure that a CSV file be accessible via a URL, directly! Such as rendering it from GitHub's "Raw" display of a CSV file: https://raw.githubusercontent.com/...
 ### 3.2 Prepare the Sponging Request
