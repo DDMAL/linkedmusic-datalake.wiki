@@ -84,7 +84,13 @@ According to suggestions of ChatGPT, just use SPARQL to modify the URI as you wi
 
 ### **In my opinion, this method might be suitable for incorporating data in a immediate but fragmented manner.**
 
-## IV.Conclusion
-The 2 ways have their respective advantages and defects. <br>
-[Method I] is a little virtuoso-specific and going through R2RML but is friendly for those who don’t excel at python prgramming. <br>
-On ther contrary, [Method II] demands a certain proficiency of python programing but may be universal or flexible in a way. 
+## IV.Conclusion and Outlook
+The ways above have their respective advantages and defects. <br>
+
+### [Method I]
+It is a little virtuoso-specific and going through R2RML but is friendly for those who don’t excel at python prgramming. <br>
+
+### [Method II] 
+It demands a certain proficiency of python programing but may be universal or flexible in a way. 
+
+### [Method III]
