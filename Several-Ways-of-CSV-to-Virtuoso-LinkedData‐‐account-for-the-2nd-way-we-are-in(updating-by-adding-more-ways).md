@@ -94,3 +94,4 @@ It is a little virtuoso-specific and going through R2RML but is friendly for tho
 It demands a certain proficiency of python programing but may be universal or flexible in a way. 
 
 ### [Method III]
+It's specially suitable for (see above "incorporating data in a immediate but fragmented manner")...
