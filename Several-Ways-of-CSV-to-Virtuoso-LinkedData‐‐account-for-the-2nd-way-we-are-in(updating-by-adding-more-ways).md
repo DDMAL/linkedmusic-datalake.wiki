@@ -96,4 +96,4 @@ It demands a certain proficiency of python programing but may be universal or fl
 ### [Method III]
 It's specially suitable for (see above "incorporating data in a immediate but fragmented manner")...
 
-### * These methods essentially haven't got away from the ontologies.
+### * These methods essentially haven't got away from the ontologies.(to be finished)
