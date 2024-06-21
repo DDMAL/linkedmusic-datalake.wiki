@@ -122,16 +122,17 @@ Note: Make sure to rerun these lines after loading a new JSON-LD (for text index
 ```
 
 ### Other configurations:
+## 1. Add the Name Space Prefix to facilitate the SPARQL query
 - Set prefixes under "Conductor">"Namespaces" (for example: setting "wdt" and "wd" for wikidata prefixes to assist SPARQL querying)<br>
 > wd:http://www.wikidata.org/entity/<br>
 > wdt:http://www.wikidata.org/prop/direct/<br>
 
-
+## 2. Sponger
 #### Optional: Sponge urls within the json-ld
 
-**!Note: The current Virtuoso Staging instance doesn't Sponge external information. This documentation is here in case we decide to do it in the future.**
+> **!Note: The current Virtuoso Staging instance doesn't Sponge external information. This documentation is here in case we decide to do it in the future.**
 
-This is for retrieving external RDF data that can be reached from the loaded JSON-LD (ie. Wikidata RDF). After discussing with Ich, this might or might not be what we want. 
+> This is for retrieving external RDF data that can be reached from the loaded JSON-LD (ie. Wikidata RDF). After discussing with Ich, this might or might not be what we want. 
 
 (See more about sponging [here](https://vos.openlinksw.com/owiki/wiki/VOS/VirtSponger))
 
@@ -144,6 +145,8 @@ SELECT *
 FROM NAMED <urn:test>
 WHERE { GRAPH ?g { ?s ?p ?o } };
 ```
+Accounting for codes above:
+> Upon execution, one may find there appear New Named Graphs(presumed as NNG) in your local Virtuoso, which graphs are named according to instances from the `<urn:test>` graph. As long as an instance is an accessible URL(presumed as A), namely a visitable webpage, sponger can incorporate those URLs(presumed as B1,B2,...) that link A, and convert them into RDF in the NNG.
 
 To focus on sponging wikidata fields:
 
