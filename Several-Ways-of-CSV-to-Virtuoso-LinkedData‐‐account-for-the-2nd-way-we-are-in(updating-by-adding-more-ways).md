@@ -44,8 +44,8 @@ In addition, this method is initially more intended for a Relational Database(RD
 ## II.CSV to Turtle(a serialized RDF) before Uploading to Virtuoso
 This method distinctively replies on a package for Python called “RDFLib”(Lib is short for Library) as shown: [RDBLib](https://rdflib.readthedocs.io/en/stable/).
 With this package as well as a decent python programing skill, one can convert a CSV to any RDF format.
-Taking a conversion for MusicBrainz into RDF for example(merge corresponding CSVs of different Entities into one RDF, see [csv2rdf](https://github.com/DDMAL/linkedmusic-datalake/tree/main/csv2rdf)):
-The general coding procedures are:
+Taking a conversion for MusicBrainz into RDF for example(merge corresponding CSVs of different Entities into one RDF, see [csv2rdf](https://github.com/DDMAL/linkedmusic-datalake/tree/main/csv2rdf)):<br>
+The general coding procedures are:<br>
 2.1 Every CSV represents an entity in a RDB. The first column is the instance, the other columns are the values of properties. <br>
 
 2.2 Use a Python script(see get_relations.py) to generate a mapping.json, then fill in the mapped URI for the entities and properties. <br>
