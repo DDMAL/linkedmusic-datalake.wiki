@@ -1,10 +1,12 @@
 ## 1. Query across different graphs in a local Virtuoso SPARQL endpoint
+Key word of SPARQL: `FROM`
 ```
 SELECT *
 FROM <named graph>
-WHERE
+#FROM <another named graph>
+WHERE {...}
 ```
-## 2. Query from one or across different graphs from an external SPARQL endpoint
+## 2. Query against one graph or across different graphs from an external SPARQL endpoint
 Key words of SPARQL: `GRAPH` `SERVICE`
 ```
 SELECT ?subject ?predicate ?object
