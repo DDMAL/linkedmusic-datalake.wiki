@@ -18,7 +18,14 @@ WHERE {
   }
 }
 ```
-
+* In addition, one can also query from between some internal graph(s) and  some external graph(s),just as this format:
+```
+SELECT *
+WHERE {
+  GRAPH <IRI> {...}
+  SERVICE <URL> {...}
+}
+```
 ## 3. Query across different external SPARQL endpoints
 
 ### Federated Queries
