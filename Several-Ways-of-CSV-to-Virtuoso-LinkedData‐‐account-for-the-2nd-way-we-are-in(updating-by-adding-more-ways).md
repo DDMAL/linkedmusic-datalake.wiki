@@ -84,8 +84,15 @@ According to suggestions of ChatGPT, just use SPARQL to modify the URI as you wi
 
 ### **In my opinion, this method might be suitable for incorporating data in a immediate but fragmented manner.**
 
-## IV.Bulk Loader(being experimented now)
+## IV.Bulk Loader(being experimented(Jun 24, 2024))
 ### 4.1 Prepare the CSV file in a path that can be accessed by Virtuoso
+For example, the snippets are:<br>
+```
+Chant_ID,incipit,genre,src_link
+562633,Ecce nunc palam loqueris et,http://www.wikidata.org/entity/Q582093,https://cantusdatabase.org/source/123756
+671551,Dominus tamquam ovis ad victimam,http://www.wikidata.org/entity/Q582093,https://cantusdatabase.org/source/669163
+562160,Seniores populi consilium fecerunt ut,http://www.wikidata.org/entity/Q604748,https://cantusdatabase.org/source/123756
+```
 ### 4.2 Prepare a file with suffix .ld
 The content is the file:<br>
 * [version 1 by GPT4.0]
@@ -97,6 +104,7 @@ checkpoint;
 ```
 --Presumed that the CSV file has the name "sampleData" and put in the my_virdb folder and '.' means the sampleData.csv is put in the directory where the Virtuoso server process was started.<br>
 But the scripts above lack something that is the mappings.<br>
+--It hasn't worked out!
 * [version 2 by GPT4.0]
 ```
 ld_dir ('.', 'sampleData.csv', 'http://example.com/mygraph/UseBulkLoaderForCSV');
@@ -104,6 +112,7 @@ DB.DBA.TTLP_MT (file_to_string_output ('./mappings.ttl'), '', 'http://example.co
 rdf_loader_run();
 checkpoint;
 ```
+--This considers the mapping from CSV to URI; but hasn't worked out yet, either.
 ### 4.3 Define mappings.ttl
 The content in the file, eg:
 ```
@@ -132,7 +141,8 @@ chant:src_link a rdfs:Property ;
     rdfs:range xsd:URL .
 ```
 --Place the mappings.ttl file in the same directory as your sampleData.csv.
-## 4.4 `isql -U dba -P mysecret -S 1111 /Users/caojunjun/my_virtdb/LoaderScript.ld`
+## 4.4 Execute the scripts from terminal
+`isql -U dba -P mysecret -S 1111 /Users/caojunjun/my_virtdb/LoaderScript.ld`
 
 ## XXX.Conclusion and Outlook
 The ways above have their respective advantages and defects. <br>
