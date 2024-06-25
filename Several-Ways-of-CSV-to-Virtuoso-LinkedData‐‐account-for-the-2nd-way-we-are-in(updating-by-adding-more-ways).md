@@ -84,7 +84,50 @@ According to suggestions of ChatGPT, just use SPARQL to modify the URI as you wi
 
 ### **In my opinion, this method might be suitable for incorporating data in a immediate but fragmented manner.**
 
-## IV.Conclusion and Outlook
+## IV.Bulk Loader(being experimented now)
+### 4.1 Prepare the CSV file in a path that can be accessed by Virtuoso
+### 4.2 Prepare a file with suffix .ld
+The content is the file:<br>
+* [version 1 by GPT4.0]
+```
+ld_dir ('.', 'sampleData.csv', 'http://example.com/mygraph/UseBulkLoaderForCSV');
+DB.DBA.CSV2RDF_LOAD();
+rdf_loader_run();
+checkpoint;
+```
+--Presumed that the CSV file has the name "sampleData" and put in the my_virdb folder and '.' means the sampleData.csv is put in the directory where the Virtuoso server process was started.<br>
+But the scripts above lack something that is the mappings.<br>
+* [version 2 by GPT4.0]
+...<br>
+### 4.3 Define mappings.ttl
+eg:
+```
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix chant: <http://example.com/ontology/chant/> .
+@prefix data: <http://example.com/data/> .
+
+<http://example.com/mygraph/UseBulkLoaderForCSV> a rdfs:Graph ;
+    rdfs:label "Chant data graph" .
+
+chant:Chant_ID a rdfs:Property ;
+    rdfs:label "Chant ID" ;
+    rdfs:range xsd:string .
+
+chant:incipit a rdfs:Property ;
+    rdfs:label "Incipit" ;
+    rdfs:range xsd:string .
+
+chant:genre a rdfs:Property ;
+    rdfs:label "Genre" ;
+    rdfs:range xsd:URL .
+
+chant:src_link a rdfs:Property ;
+    rdfs:label "Source Link" ;
+    rdfs:range xsd:URL .
+```
+
+## XXX.Conclusion and Outlook
 The ways above have their respective advantages and defects. <br>
 
 ### [Method I]
