@@ -42,8 +42,8 @@ In addition, this method is initially more intended for a Relational Database(RD
 
 
 ## II.CSV to Turtle(a serialized RDF) before Uploading to Virtuoso
-This method distinctively replies on a package for Python called “RDFLib”(Lib is short for Library) as shown: [RDBLib](https://rdflib.readthedocs.io/en/stable/).
-With this package as well as a decent python programing skill, one can convert a CSV to any RDF format.
+This method distinctively replies on a package for Python called “RDFLib”(Lib is short for Library) as shown: [RDBLib](https://rdflib.readthedocs.io/en/stable/).<br>
+With this package as well as a decent python programing skill, one can convert a CSV to any RDF format.<br>
 Taking a conversion for MusicBrainz into RDF for example(merge corresponding CSVs of different Entities into one RDF, see [csv2rdf](https://github.com/DDMAL/linkedmusic-datalake/tree/main/csv2rdf)):<br>
 The general coding procedures are:<br>
 
@@ -143,7 +143,7 @@ chant:src_link a rdfs:Property ;
 ```
 --Place the mappings.ttl file in the same directory as your sampleData.csv.
 ### 4.4 Execute the scripts from terminal
-`isql -U dba -P mysecret -S 1111 /Users/caojunjun/my_virtdb/LoaderScript.ld`
+`isql -U dba -P mysecret -S 1111 /path/to/my_virtdb/LoaderScript.ld`
 ### 4.5 Check
 #### 4.5.1 ISQL
 `select * from "DB.DBA.LOAD_LIST";`
