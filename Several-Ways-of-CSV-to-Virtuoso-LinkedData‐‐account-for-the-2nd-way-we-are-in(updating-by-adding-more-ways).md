@@ -86,15 +86,16 @@ According to suggestions of ChatGPT, just use SPARQL to modify the URI as you wi
 
 ## IV.Bulk Loader(being experimented(Jun 24, 2024))
 ### 4.1 Prepare the CSV file in a path that can be accessed by Virtuoso
-For example, the snippets are:<br>
+For example, the snippets are(1 header and 3 rows of entries):<br>
 ```
 Chant_ID,incipit,genre,src_link
 562633,Ecce nunc palam loqueris et,http://www.wikidata.org/entity/Q582093,https://cantusdatabase.org/source/123756
 671551,Dominus tamquam ovis ad victimam,http://www.wikidata.org/entity/Q582093,https://cantusdatabase.org/source/669163
 562160,Seniores populi consilium fecerunt ut,http://www.wikidata.org/entity/Q604748,https://cantusdatabase.org/source/123756
+...
 ```
-### 4.2 Prepare a file with suffix .ld
-The content is the file:<br>
+### 4.2 Prepare a text file with suffix .ld
+The content in the file:<br>
 * [version 1 by GPT4.0]
 ```
 ld_dir ('.', 'sampleData.csv', 'http://example.com/mygraph/UseBulkLoaderForCSV');
@@ -102,9 +103,9 @@ DB.DBA.CSV2RDF_LOAD();
 rdf_loader_run();
 checkpoint;
 ```
---Presumed that the CSV file has the name "sampleData" and put in the my_virdb folder and '.' means the sampleData.csv is put in the directory where the Virtuoso server process was started.<br>
+--Presumed that the CSV file has the name "sampleData" and put in a "my_virdb" folder(the directory where the Virtuoso server process was started) and '.' means the sampleData.csv is put in the same directory.<br>
 But the scripts above lack something that is the mappings.<br>
---It hasn't worked out!
+--It hasn't worked out! Please see version 2:
 * [version 2 by GPT4.0]
 ```
 ld_dir ('.', 'sampleData.csv', 'http://example.com/mygraph/UseBulkLoaderForCSV');
@@ -112,8 +113,8 @@ DB.DBA.TTLP_MT (file_to_string_output ('./mappings.ttl'), '', 'http://example.co
 rdf_loader_run();
 checkpoint;
 ```
---This considers the mapping from CSV to URI; but hasn't worked out yet, either.
-### 4.3 Define mappings.ttl
+--This considers the mapping from CSV to URI(please see as below); but hasn't worked out yet, either.
+### 4.3 Define mappings.ttl that appeared in version 2
 The content in the file, eg:
 ```
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
