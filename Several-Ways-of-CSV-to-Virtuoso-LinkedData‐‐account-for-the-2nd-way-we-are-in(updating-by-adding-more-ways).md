@@ -141,9 +141,13 @@ chant:src_link a rdfs:Property ;
     rdfs:range xsd:URL .
 ```
 --Place the mappings.ttl file in the same directory as your sampleData.csv.
-## 4.4 Execute the scripts from terminal
+### 4.4 Execute the scripts from terminal
 `isql -U dba -P mysecret -S 1111 /Users/caojunjun/my_virtdb/LoaderScript.ld`
-
+### 4.5 Check
+#### 4.5.1 ISQL
+`select * from "DB.DBA.LOAD_LIST";`
+#### 4.5.2 SPARQL
+`SPARQL SELECT * FROM <http://example.com/mygraph/UseBulkLoaderForCSV> WHERE { ?s ?p ?o } LIMIT 10;`
 ## XXX.Conclusion and Outlook
 The ways above have their respective advantages and defects. <br>
 
