@@ -98,9 +98,14 @@ checkpoint;
 --Presumed that the CSV file has the name "sampleData" and put in the my_virdb folder and '.' means the sampleData.csv is put in the directory where the Virtuoso server process was started.<br>
 But the scripts above lack something that is the mappings.<br>
 * [version 2 by GPT4.0]
-...<br>
+```
+ld_dir ('.', 'sampleData.csv', 'http://example.com/mygraph/UseBulkLoaderForCSV');
+DB.DBA.TTLP_MT (file_to_string_output ('./mappings.ttl'), '', 'http://example.com/mygraph/UseBulkLoaderForCSV', 2);
+rdf_loader_run();
+checkpoint;
+```
 ### 4.3 Define mappings.ttl
-eg:
+The content in the file, eg:
 ```
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -126,6 +131,8 @@ chant:src_link a rdfs:Property ;
     rdfs:label "Source Link" ;
     rdfs:range xsd:URL .
 ```
+--Place the mappings.ttl file in the same directory as your sampleData.csv.
+## 4.4 `isql -U dba -P mysecret -S 1111 /Users/caojunjun/my_virtdb/LoaderScript.ld`
 
 ## XXX.Conclusion and Outlook
 The ways above have their respective advantages and defects. <br>
