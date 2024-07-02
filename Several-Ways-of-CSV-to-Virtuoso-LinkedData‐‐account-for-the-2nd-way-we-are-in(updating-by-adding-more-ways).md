@@ -1,3 +1,12 @@
+> BackGround:
+> If asking ChatGPT, "What are different ways to import CSV files with proper URIs into Virtuoso RDF graph database", it may give answers of options like:
+> * Virtuoso Conductor
+> * Bulk Loader (virtload)
+> * RDF Generators (e.g., csv2rdf4lod)
+> * Custom Scripts
+> * Virtuoso PL Procedures
+> * Interactive SQL (ISQL)
+
 We aim to import CSV files into OpenLink Virtuoso, where CSV files can be internally converted into LinkedData/RDF. This approach is beneficial because CSV format facilitates data reconciliation in OpenRefine more easily  than other formats. Is it feasible for **CSV2RDF into Virtuoso in a directer way!?**
 Here are two methods for comparison:
 
