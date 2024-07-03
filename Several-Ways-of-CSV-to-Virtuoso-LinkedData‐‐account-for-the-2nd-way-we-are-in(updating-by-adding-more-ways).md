@@ -108,13 +108,29 @@ According to suggestions of ChatGPT, just use SPARQL to modify the URI as you wi
 
 ## IV.Bulk Loader
 #### --This corresponds to GPT_B, but is not an individual method.
-> If you ask ChatGPT "How to use Bulk Loader to convert a CSV to RDF?", it may cause hallucination. 
+> If you ask ChatGPT "How to use Bulk Loader to convert a CSV to RDF?", it may cause hallucination. ([virtuoso-opensource/issues/1303](https://github.com/openlink/virtuoso-opensource/issues/1303))
 Actually, we can either use Bulk Loader to upload lots of CSV files simultaneously or lots of RDF files simultaneously, but not for conversion of CSV2RDF. So this method can be a supplement for GPT_A. Virtuoso Conductor in which each time only one CSV can be uploaded.
 
-### 4.1 Import lots of CSV simultaneously
+### 4.1 Import lots of CSV files simultaneously
+Refer to the official tutorial [Virtuoso CSV File Bulk Loader](https://vos.openlinksw.com/owiki/wiki/VOS/VirtCsvFileBulkLoader#CSV%20Bulk%20Loader%20scripts).<br>
+> Tips: 
+(1)Before any motion, please run the scripts shown below the headline CSV Bulk Loader scripts.(If it reports errors upon execution, please separate the scripts by the unindented ";")<br>
+(2)Note the saying of "_Note: Before reloading a CSV file, its entry must be removed from the..._" in the tutorial.
 
-### 4.2 Import lots of RDF simultaneously
- 
+### 4.2 Import lots of RDF files simultaneously
+Refer to [bulk_loading_RDF_files](https://community.openlinksw.com/t/bulk-loading-rdf-source-files-into-one-or-more-graph-iris/3633).
+
+## V.Virtuoso PL Procedures
+#### --This corresponds to GPT_E
+Refer to [virtuoso-opensource/issues/1305](https://github.com/openlink/virtuoso-opensource/issues/1305).
+> Basically, this method will use a **Virtuoso’s Procedural Language (PL)**, which is a **SQL-based** language used for creating stored procedures, functions, and triggers within the Virtuoso Universal Server. This language allows you to define complex operations and workflows that can be executed on the Virtuoso database.<br>
+> It's a virtuoso-specific language.
+
+## VI.RDF Generators(e.g., csv2rdf4lod)
+#### --This correspons to GPT_C
+Refer to [https://github.com/klotzbenjamin/rdf-generator](https://github.com/klotzbenjamin/rdf-generator) and [Category:RDF_Generator](https://www.w3.org/2001/sw/wiki/Category:RDF_Generator)
+It's said this method involves use of Java.
+
 
 ## XXX.Conclusion and Outlook
 The ways above have their respective advantages and defects. <br>
