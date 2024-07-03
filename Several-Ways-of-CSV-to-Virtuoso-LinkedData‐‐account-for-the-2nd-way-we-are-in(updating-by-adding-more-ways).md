@@ -83,7 +83,7 @@ Though, anyway, a RDFLib can dump RDF in all kinds of serialized RDF<bf>
 Accounting for the 2nd way we are in: we were a bit incidentally on this way; since [Method I] was a littel “tricky”; it was not until writing this article that [Method I] finally worked.
 
 ## III.CSV into Virtuoso using Sponger(updating since Jun 20)
-#### -This corresponds to GPT_G
+#### --This corresponds to GPT_G
 As for use of Sponger, Please refer to [Virtuoso-Setup-Guide](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide), where it primarily illustrates the function of Sponger.<br>
 ### 3.1 Locate the CSV File
 Ensure that a CSV file be accessible via a URL, directly! Such as rendering it from GitHub's "Raw" display of a CSV file: https://raw.githubusercontent.com/...
