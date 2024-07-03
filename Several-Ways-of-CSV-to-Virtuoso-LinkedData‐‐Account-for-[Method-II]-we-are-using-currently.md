@@ -1,7 +1,7 @@
 ## The "Issue" Backgrounding this Article
-In order to render RDF data for the LinkedMusic project, we choose CSV(instead of json-ld, RDB etc.), because at current stage(July,2024), CSV's regarded more adaptive to OpenRefine for data reconciliation with Wikidata.<br>
+In order to render RDF data for the LinkedMusic project, we choose CSV(instead of json-ld, RDB etc.), because at current stage(July,2024), CSV's regarded as more adaptive to OpenRefine for data reconciliation with Wikidata.<br>
 
-So, if asking ChatGPT, "What are different ways to import CSV files with proper URIs into Virtuoso RDF graph database", it may give answer of options like:
+If asking ChatGPT, "What are different ways to import CSV files with proper URIs into Virtuoso RDF graph database", it may give answer of options like:
 > * GPT_A. Virtuoso Conductor
 > * GPT_B. Bulk Loader (virtload)
 > * GPT_C. RDF Generators (e.g., csv2rdf4lod)
@@ -16,11 +16,11 @@ Those listed are just for reference. We can actually summarize as below I, II, I
 
 ## I.CSV into Virtuoso using R2RML
 #### --This corresponds to GPT_A, GPT_F
-Actually we can import CSV to Virtuoso then into Linked Data--just with a simple click, but it won't generate custom URIs as desired unless taking some adjustment. As to adjustment, this method transfers to Terminal(mac) and utilizes another RDF language--RDB to RDF Mapping Language, abbreviated as R2RML, also a W3C standard.
+Actually we can import CSV to Virtuoso then into Linked Data--just with a simple click, however, it won't generate custom URIs as desired unless taking some adjustment, as to which, this method transfers to Terminal(mac) and utilizes another RDF language--_RDB to RDF Mapping Language_, abbreviated as R2RML, also as a W3C standard.
 
 The general steps are as below:
-### 1.1 Navigation: Conductor/Database/Import/upload file/Choose File
-> Hereby, one can upload a CSV file(with reconciled URIs as property values)...before clicking “Create Table & Import Data”(as shown below), please designate a Table Qualifier/Owner/Name:
+### 1.1 Navigation: Conductor>Database>Import>Upload File>Choose File
+> Here, one can upload a CSV file(with reconciled URIs as property values)...before clicking “Create Table & Import Data”(as shown below), please designate a Table Qualifier/Owner/Name:
 ![image](https://github.com/DDMAL/linkedmusic-datalake/assets/63447377/07b09b81-571a-4833-98f1-dcd187a9bb01)
 ### 1.2 Check the uploaded data--Navigation:Database/SQL Database Objects
 > After CSV Import, one can see:
