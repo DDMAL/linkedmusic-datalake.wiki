@@ -13,7 +13,8 @@ So, if asking ChatGPT, "What are different ways to import CSV files with proper 
 Now, we can give a general intro and comparison among the ways of CSV2RDF.<br>
 Those listed are just for reference. We can actually summarize as below:
 
-## I.CSV into Virtuoso using R2RML(This corresponds to GPT_A, GPT_F)
+## I.CSV into Virtuoso using R2RML
+#### --This corresponds to GPT_A, GPT_F
 Actually we can import CSV to Virtuoso then into Linked Data--just with a simple click, but it won't generate custom URIs as desired unless taking some adjustment. As to adjustment, this method utilizes another RDF language--RDB to RDF Mapping Language, abbreviated as R2RML, also a W3C standard.
 
 The general steps are as below:
