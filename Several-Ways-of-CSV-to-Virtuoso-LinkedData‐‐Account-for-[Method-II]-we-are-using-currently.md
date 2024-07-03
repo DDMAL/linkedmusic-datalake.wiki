@@ -27,13 +27,13 @@ The general steps are as below:
 ![image](https://github.com/DDMAL/linkedmusic-datalake/assets/63447377/a8aa92fc-2c5c-4213-9cd0-5a2eef5f40d6)
 
 ### Note
-By this step, one may still go on with Linked Data > Views >Select Qualifier CSV ... as shown in [OpenLink Virtuoso Walkthrough / Tutorial](https://www.youtube.com/watch?v=A8gVp1Wjmso), but only getting the converted RDF with default URI as a result. <br>
-In order to get a custom RDF, we transfer to the terminal:
+By this step, one may still proceed with Linked Data > Views >Select Qualifier CSV ... as shown in [OpenLink Virtuoso Walkthrough / Tutorial](https://www.youtube.com/watch?v=A8gVp1Wjmso), but only obtaining the converted RDF with default URI as a result. <br>
+In order to generate custom RDF, we transfer to the terminal:
 
-### 1.3 Go to terminal(for mac), and to the “SQL>” interface by steps as:
+### 1.3 Go to terminal(for mac), and access “SQL>” interface by steps as:
 > Locate to the bin folder of virtuoso, and refer to [Virtuoso-Setup-Guide](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide) in order to open “ISQL CLI”, where it begins with “SQL>”.
-### 1.4 Make a document with suffix .sql, where the R2RML procedure takes place.
-> Please refer to [How to use R2RML?](https://docs.openlinksw.com/virtuoso/r2rmlhow/), where it prepares a basic.sql test file as an example. You don’t have to master SQL language, just need to adjust the R2RML codes a bit according to the content of your CSV files--still use “CSV2RDF_Sample.DBA.Sample” as an example aforementioned.<br>
+### 1.4 Create a document with a .sql suffix, where the R2RML procedure takes place.
+> Please refer to [How to use R2RML?](https://docs.openlinksw.com/virtuoso/r2rmlhow/), where it prepares a basic.sql test file as an example. You don’t need to master SQL language, just adjust the R2RML codes a bit according to the content of your CSV files--still use “CSV2RDF_Sample.DBA.Sample” as an example aforementioned.<br>
 By entering `SQL> load basic.sql;`, there pops out the custom RDF triples.<br>
 One can also execute 
 `SPARQL`
@@ -43,8 +43,8 @@ in the user interface:
 ![image](https://github.com/DDMAL/linkedmusic-datalake/assets/63447377/c7c4c53e-08ee-4e28-bc63-368b554de772)
 
 so as to see the custom RDF triples. 
-> Attention: as shown above, the Linked Data seems stored in http://example.com/ Named Graph. However you can not access the Graph in a SPARQL endpoint yet until you go on with:
-### 1.5 Navigate back to Database/External Data Sources/...
+> Attention: as shown above, the Linked Data seems stored in http://example.com/ Named Graph. However, you can not access the Graph in a SPARQL endpoint yet, until you proceed with:
+### 1.5 Navigate back to Database > External Data Sources > ...
 ##### --It’s very tricky!
 > One should give “Privileges” On Selected Table by clicking the red-framed:
 ![image](https://github.com/DDMAL/linkedmusic-datalake/assets/63447377/51b41233-464d-4478-9605-ec2fd8dc7822)
@@ -56,10 +56,10 @@ After granting operational rights to SPARQL, one can finally retrieve the custom
 Linked Data/SPARQL as shown:
 ![image](https://github.com/DDMAL/linkedmusic-datalake/assets/63447377/38dc6e60-ec02-4add-978c-57e33a567ba9)
 
-In addition, this method is initially more intended for a Relational Database(RDB) with Schema to RDF with Ontology. To put it another way: CSV can be regarded as just one of spreadsheets of a RDB. Importing a CSV to Virtuoso's LinkedData is essentially no different from importing a RDB to that of Virtuoso.
+In addition, this method is initially more intended for a Relational Database(RDB) with Schema to RDF with Ontology. In other words: CSV can be regarded as just one of spreadsheets of a RDB. Importing a CSV to Virtuoso's LinkedData is essentially no different from importing a RDB to that of Virtuoso.
 
 **Tips**<br>
-An ordinary Virtuoso user may find, via this method, it's impossible to dump the RDF out from Virtuoso.（There might be something to be amended.) Anyway, tips are given: one can dump data in format of CSV from the SPARQL endpoint of Virtuoso--Just by query with
+An ordinary Virtuoso user may find, via this method, it's impossible to dump the RDF out from Virtuoso.（There might be something to be amended.) Anyway, tips are given: one can dump data in format of CSV from the SPARQL endpoint of Virtuoso--Just by querying with
 ```
 select distinct * where {?s ?p ?o}
 ```
@@ -76,15 +76,15 @@ The general coding procedures are:<br>
 
 > 2.2 Use a Python script(see get_relations.py) to generate a mapping.json, then fill in the mapped URI for the entities and properties. <br>
 
-> 2.3 use a Python script with RDFLib(see csv2rdf_single_subject.py) to generate the turtle data. <br>
+> 2.3 Use a Python script with RDFLib(see csv2rdf_single_subject.py) to generate the turtle data. <br>
 
 We choose turtle just because it’s pleasant for human to read and it’s also concise/contracted. You may also use N-triples, but it’s a little bit redundant.<br>
 
-In addition, turtle is always highlighting the basic structure/logic of triples so it is with SPARQL. Hence turtle is preferred by lots of people; moreover, no one can guarantee we don't ever need to inspect or modify details of RDF data in the furture, so a timely accessibility to a turtle document is always a good facility.
+In addition, turtle is always highlighting the basic structure/logic of triples, similar to SPARQL. Hence turtle is preferred by lots of people; moreover, no one can guarantee we don't ever need to inspect or modify details of RDF data in the furture, so a timely accessibility to a turtle document is always a good facility.
 
 Though, anyway, a RDFLib can dump RDF in all kinds of serialized RDF<bf> 
 (by June 10, 2024, we are currently in this way.)<bf>
-Accounting for the 2nd way we are in: we were a bit incidentally on this way; since [Method I] was a littel “tricky”; it was not until writing this article that [Method I] finally worked.
+Accounting for [Method II] we are using: we were a bit incidentally on this way; since [Method I] was a littel “tricky”; it was not until writing this article that [Method I] finally worked.
 
 ## III.CSV into Virtuoso using Sponger
 #### --This corresponds to GPT_G
@@ -118,7 +118,7 @@ Actually, we can either use Bulk Loader to upload lots of CSV files simultaneous
 ### 4.1 Import lots of CSV files simultaneously
 Refer to the official tutorial [Virtuoso CSV File Bulk Loader](https://vos.openlinksw.com/owiki/wiki/VOS/VirtCsvFileBulkLoader#CSV%20Bulk%20Loader%20scripts).<br>
 > Tips: 
-(1)Before any motion, please run the scripts shown below the headline CSV Bulk Loader scripts.(If it reports errors upon execution, please separate the scripts by the unindented ";")<br>
+(1)Before any motion, please run the scripts shown under the headline CSV Bulk Loader scripts.(If it reports errors upon execution, please separate the scripts by the unindented ";")<br>
 (2)Note the saying of "_Note: Before reloading a CSV file, its entry must be removed from the..._" in the tutorial.
 
 ### 4.2 Import lots of RDF files simultaneously
@@ -143,19 +143,21 @@ Refer to
 
 It's said csv2rdf4lod involves use of Java.<br>
 The last RDF generator still uses RDFLib package + Python + ontology. It may be fundamentally no different from our current [Method II].
+What's worth mentioning is, an ontology can be used by a RDFLib package so as to render the mapping of properties and type of entities.
 
 
 ## XXX.Conclusion
 
 The methods above have their respective advantages and defects. <br> Some of the methods are potentially complementary to others(like Bulk Loader to Virtuoso Conductor).Some are possibly not independent(like Virtuoso PL Procedures).<br>
 
-One key point lies in whether we do the conversion internally or externally. The External methods are like Custom Scripts using python and RDBLib package([Method II]) and RDF Generators(e.g., csv2rdf4lod). Others are basically internal(or Virtuoso-Specific to some extent).<br> 
+One key point is whether the conversion is done internally or externally. The External methods are like Custom Scripts using python and RDBLib package([Method II]) and RDF Generators(e.g., csv2rdf4lod). Others are basically internal(or Virtuoso-Specific to some extent).<br> 
 
 Above all, we just propose the fore-mentioned first 3 methods(which also permeate/relate the rest of the methods in this article), they have their own unique characteristics and are independent of one another: 
 
 ### [Method I] (Internal)
 It is a little virtuoso-specific and going through R2RML but is friendly for those who don’t excel at python prgramming. <br>
 Probably, with use of ontology, this method would be more automatic.
+Till now(July, 2024), this method is worth trying deep.
 
 ### [Method II] (External) 
 It demands a certain proficiency of python programing but may be universal or flexible in a way. <br>
