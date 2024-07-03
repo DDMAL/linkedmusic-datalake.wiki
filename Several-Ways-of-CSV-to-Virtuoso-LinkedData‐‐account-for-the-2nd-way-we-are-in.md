@@ -143,17 +143,17 @@ The last RDF generator still uses RDFLib package + Python + ontology. It may be 
 
 ## XXX.Conclusion
 
-The ways above have their respective advantages and defects. <br> Some of the methods are potentially complementary to others(like Bulk Loader to Virtuoso Conductor).Some are possibly not independent(like Virtuoso PL Procedures).<br>
+The methods above have their respective advantages and defects. <br> Some of the methods are potentially complementary to others(like Bulk Loader to Virtuoso Conductor).Some are possibly not independent(like Virtuoso PL Procedures).<br>
 
 One key point lies in whether we do the conversion internally or externally. The External methods are like Custom Scripts using python and RDBLib package([Method II]) and RDF Generators(e.g., csv2rdf4lod). Others are basically internal(or Virtuoso-Specific to some extent).<br> 
 
-Above all, we just propose the fore-mentioned the first 3 methods: 
+Above all, we just propose the fore-mentioned first 3 methods, they have their own unique characteristics and are independent of one another: 
 
-### [Method I](Internal)
+### [Method I] (Internal)
 It is a little virtuoso-specific and going through R2RML but is friendly for those who don’t excel at python prgramming. <br>
 Probably, with use of ontology, this method would be more automatic.
 
-### [Method II](External) 
+### [Method II] (External) 
 It demands a certain proficiency of python programing but may be universal or flexible in a way. <br>
 The mapping procedure is still a bit manual.(Taking the mapping of MusicBrainz for example:[MusicBrainz/mapping.json](https://github.com/DDMAL/linkedmusic-datalake/blob/main/csv2rdf/MusicBrainz/mapping.json)
 
