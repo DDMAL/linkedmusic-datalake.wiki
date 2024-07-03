@@ -132,21 +132,31 @@ CSV2RDF still relies on SQL, Sponger, R2RML.
 
 ## VI.RDF Generators(e.g., csv2rdf4lod)
 #### --This correspons to GPT_C
-Refer to [https://github.com/klotzbenjamin/rdf-generator](https://github.com/klotzbenjamin/rdf-generator) and [Category:RDF_Generator](https://www.w3.org/2001/sw/wiki/Category:RDF_Generator)
-It's said this method involves use of Java.
+Refer to 
+* [digitalbuildings/tools/rdf_generator/](https://google.github.io/digitalbuildings/tools/rdf_generator/)
+* [Category:RDF_Generator](https://www.w3.org/2001/sw/wiki/Category:RDF_Generator)
+* [https://github.com/klotzbenjamin/rdf-generator](https://github.com/klotzbenjamin/rdf-generator).<br>
+
+It's said csv2rdf4lod involves use of Java.<br>
+The last RDF generator still uses RDFLib package + Python + ontology. It may be fundamentally no different from our current [Method II].
 
 
-## XXX.Conclusion and Outlook
-The ways above have their respective advantages and defects. <br> Some of the methods are potentially complementary to others(like Bulk Loader to Virtuoso Conductor).Some are possibly not independent(like Virtuoso PL Procedures).
-The core point lies in that whether we do the conversion internally or externally. the External methods are like Custom Scripts using python and RDBLib package([Method II]) and RDF Generators(e.g., csv2rdf4lod) 
+## XXX.Conclusion
 
-### [Method I]
+The ways above have their respective advantages and defects. <br> Some of the methods are potentially complementary to others(like Bulk Loader to Virtuoso Conductor).Some are possibly not independent(like Virtuoso PL Procedures).<br>
+
+One key point lies in whether we do the conversion internally or externally. The External methods are like Custom Scripts using python and RDBLib package([Method II]) and RDF Generators(e.g., csv2rdf4lod). Others are basically internal(or Virtuoso-Specific to some extent).<br> 
+
+Above all, we just propose the fore-mentioned the first 3 methods: 
+
+### [Method I](Internal)
 It is a little virtuoso-specific and going through R2RML but is friendly for those who don’t excel at python prgramming. <br>
+Probably, with use of ontology, this method would be more automatic.
 
-### [Method II] 
-It demands a certain proficiency of python programing but may be universal or flexible in a way. 
+### [Method II](External) 
+It demands a certain proficiency of python programing but may be universal or flexible in a way. <br>
+The mapping procedure is still a bit manual.(Taking the mapping of MusicBrainz for example:[MusicBrainz/mapping.json](https://github.com/DDMAL/linkedmusic-datalake/blob/main/csv2rdf/MusicBrainz/mapping.json)
 
 ### [Method III]
-It's specially suitable for (see above "incorporating data in a immediate but fragmented manner")...
-
-### * These methods essentially haven't got away from the ontologies.(to be finished)
+It's specially suitable for (see above "incorporating data in a immediate but fragmented manner")...<br>
+But you need to customize the URI of entities using SPARQL.
