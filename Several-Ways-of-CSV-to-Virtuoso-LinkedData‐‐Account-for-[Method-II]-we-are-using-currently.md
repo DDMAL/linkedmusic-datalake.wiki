@@ -16,7 +16,7 @@ Those listed are just for reference. We can actually summarize as below I, II, I
 
 ## I.CSV into Virtuoso using R2RML
 #### --This corresponds to GPT_A, GPT_F
-Actually we can import CSV to Virtuoso then into Linked Data--just with a simple click, but it won't generate custom URIs as desired unless taking some adjustment. As to adjustment, this method utilizes another RDF language--RDB to RDF Mapping Language, abbreviated as R2RML, also a W3C standard.
+Actually we can import CSV to Virtuoso then into Linked Data--just with a simple click, but it won't generate custom URIs as desired unless taking some adjustment. As to adjustment, this method transfers to Terminal(mac) and utilizes another RDF language--RDB to RDF Mapping Language, abbreviated as R2RML, also a W3C standard.
 
 The general steps are as below:
 ### 1.1 Navigation: Conductor/Database/Import/upload file/Choose File
@@ -25,6 +25,10 @@ The general steps are as below:
 ### 1.2 Check the uploaded data--Navigation:Database/SQL Database Objects
 > After CSV Import, one can see:
 ![image](https://github.com/DDMAL/linkedmusic-datalake/assets/63447377/a8aa92fc-2c5c-4213-9cd0-5a2eef5f40d6)
+
+### Note
+By this step, one may still go on with Linked Data > Views >Select Qualifier CSV ... as shown in [OpenLink Virtuoso Walkthrough / Tutorial](https://www.youtube.com/watch?v=A8gVp1Wjmso), but only getting the converted RDF with default URI as a result. <br>
+In order to get a custom RDF, we transfer to the terminal:
 
 ### 1.3 Go to terminal(for mac), and to the “SQL>” interface by steps as:
 > Locate to the bin folder of virtuoso, and refer to [Virtuoso-Setup-Guide](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide) in order to open “ISQL CLI”, where it begins with “SQL>”.
