@@ -117,9 +117,14 @@ Actually, we can either use Bulk Loader to upload lots of CSV files simultaneous
 
 ### 4.1 Import lots of CSV files simultaneously
 Refer to the official tutorial [Virtuoso CSV File Bulk Loader](https://vos.openlinksw.com/owiki/wiki/VOS/VirtCsvFileBulkLoader#CSV%20Bulk%20Loader%20scripts).<br>
-> Tips: 
-(1)Before any motion, please run the scripts shown under the headline CSV Bulk Loader scripts.(If it reports errors upon execution, please separate the scripts by the unindented ";")<br>
-(2)Note the saying of "_Note: Before reloading a CSV file, its entry must be removed from the..._" in the tutorial.
+#### Tips <br>
+1. Before any motion, please run the scripts shown under the headline CSV Bulk Loader scripts.(If it reports errors upon execution, please separate the scripts by the unindented ";")<br>
+2. Note the saying of "_Note: Before reloading a CSV file, its entry must be removed from the..._" in the tutorial.
+> one can execute the DELETE statement to remove the entry:
+```
+DELETE FROM "DB.DBA.csv_load_list" WHERE cl_file = 'the entry of cl_file column of the CSV file';
+```
+> --It’s required that the latter be the single quotes.
 
 ### 4.2 Import lots of RDF files simultaneously
 Refer to [bulk_loading_RDF_files](https://community.openlinksw.com/t/bulk-loading-rdf-source-files-into-one-or-more-graph-iris/3633).
