@@ -55,6 +55,7 @@ In addition, this method is initially more intended for a Relational Database(RD
 
 
 ## II.CSV to Turtle(a serialized RDF) before Uploading to Virtuoso
+#### --This corresponds to GPT_D. Custom Scripts
 This method distinctively replies on a package for Python called “RDFLib”(Lib is short for Library) as shown: [RDBLib](https://rdflib.readthedocs.io/en/stable/).<br>
 With this package as well as a decent python programing skill, one can convert a CSV to any RDF format.<br>
 Taking a conversion for MusicBrainz into RDF for example(merge corresponding CSVs of different Entities into one RDF, see [csv2rdf](https://github.com/DDMAL/linkedmusic-datalake/tree/main/csv2rdf)):<br>
