@@ -2,18 +2,18 @@
 In order to render RDF data for the LinkedMusic project, we choose CSV(instead of json-ld, RDB etc.), because at current stage(July,2024), CSV's regarded more adaptive to OpenRefine for data reconciliation with Wikidata.<br>
 
 So, if asking ChatGPT, "What are different ways to import CSV files with proper URIs into Virtuoso RDF graph database", it may give answer of options like:
-> * Virtuoso Conductor
-> * Bulk Loader (virtload)
-> * RDF Generators (e.g., csv2rdf4lod)
-> * Custom Scripts
-> * Virtuoso PL Procedures
-> * Interactive SQL (ISQL)
+> * GPT_A. Virtuoso Conductor
+> * GPT_B. Bulk Loader (virtload)
+> * GPT_C. RDF Generators (e.g., csv2rdf4lod)
+> * GPT_D. Custom Scripts
+> * GPT_E. Virtuoso PL Procedures
+> * GPT_F. Interactive SQL (ISQL)
 
 --Then among those methods as above, which one is the most appropriate?<br>
 Now, we can give a general intro and comparison among the ways of CSV2RDF.<br>
 Those listed are just for reference. We can actually summarize as below:
 
-## I.CSV into Virtuoso using R2RML(This is 
+## I.CSV into Virtuoso using R2RML(This corresponds to GPT_A, GPT_F)
 Actually we can import CSV to Virtuoso then into Linked Data--just with a simple click, but it won't generate custom URIs as desired unless taking some adjustment. As to adjustment, this method utilizes another RDF language--RDB to RDF Mapping Language, abbreviated as R2RML, also a W3C standard.
 
 The general steps are as below:
