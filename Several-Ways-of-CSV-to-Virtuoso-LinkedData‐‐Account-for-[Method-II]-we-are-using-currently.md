@@ -111,7 +111,7 @@ According to suggestions of ChatGPT, just use SPARQL to modify the URI as you wi
 ### **In my opinion, this method might be suitable for incorporating data in a immediate but fragmented manner.**
 
 ## IV.Bulk Loader
-#### --This corresponds to GPT_B, but is not an individual method.
+#### --This corresponds to GPT_B, but is not an independent method with respect to CSV2RDF.
 > If you ask ChatGPT "How to use Bulk Loader to convert a CSV to RDF?", it may cause hallucination. ([virtuoso-opensource/issues/1303](https://github.com/openlink/virtuoso-opensource/issues/1303))
 Actually, we can either use Bulk Loader to upload lots of CSV files simultaneously or lots of RDF files simultaneously, but not for conversion of CSV2RDF. So this method can be a supplement for GPT_A. Virtuoso Conductor in which each time only one CSV can be uploaded.
 
@@ -151,7 +151,7 @@ The methods above have their respective advantages and defects. <br> Some of the
 
 One key point lies in whether we do the conversion internally or externally. The External methods are like Custom Scripts using python and RDBLib package([Method II]) and RDF Generators(e.g., csv2rdf4lod). Others are basically internal(or Virtuoso-Specific to some extent).<br> 
 
-Above all, we just propose the fore-mentioned first 3 methods, they have their own unique characteristics and are independent of one another: 
+Above all, we just propose the fore-mentioned first 3 methods(which also permeate/relate the rest of the methods in this article), they have their own unique characteristics and are independent of one another: 
 
 ### [Method I] (Internal)
 It is a little virtuoso-specific and going through R2RML but is friendly for those who don’t excel at python prgramming. <br>
