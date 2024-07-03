@@ -1,4 +1,4 @@
-## The "Issue" backgrounding This Article
+## The "Issue" Backgrounding this Article
 In order to render RDF data for the LinkedMusic project, we choose CSV(instead of json-ld, RDB etc.), because at current stage(July,2024), CSV's regarded more adaptive to OpenRefine for data reconciliation with Wikidata.<br>
 
 So, if asking ChatGPT, "What are different ways to import CSV files with proper URIs into Virtuoso RDF graph database", it may give answer of options like:
@@ -10,9 +10,9 @@ So, if asking ChatGPT, "What are different ways to import CSV files with proper 
 > * GPT_F. Interactive SQL (ISQL)
 > * GPT_G. Sponger
 
---Then among those methods as above, which one is the most appropriate?<br>
+--Then among methods as above, which one is the most appropriate?<br>
 Now, we can give a general intro and comparison among the ways of CSV2RDF.<br>
-Those listed are just for reference. We can actually summarize as below:
+Those listed are just for reference. We can actually summarize as below I, II, III, IV etc.:
 
 ## I.CSV into Virtuoso using R2RML
 #### --This corresponds to GPT_A, GPT_F
