@@ -126,6 +126,10 @@ Refer to [virtuoso-opensource/issues/1305](https://github.com/openlink/virtuoso-
 > Basically, this method will use a **Virtuoso’s Procedural Language (PL)**, which is a **SQL-based** language used for creating stored procedures, functions, and triggers within the Virtuoso Universal Server. This language allows you to define complex operations and workflows that can be executed on the Virtuoso database.<br>
 > It's a virtuoso-specific language.
 
+Yet as you refer to [Virtuoso HowTo: Generating Linked Data from CSV version of Northwind Database](https://community.openlinksw.com/t/virtuoso-howto-generating-linked-data-from-csv-version-of-northwind-database/941), you may find that: <br>
+CSV2RDF still relies on SQL, Sponger, R2RML.
+
+
 ## VI.RDF Generators(e.g., csv2rdf4lod)
 #### --This correspons to GPT_C
 Refer to [https://github.com/klotzbenjamin/rdf-generator](https://github.com/klotzbenjamin/rdf-generator) and [Category:RDF_Generator](https://www.w3.org/2001/sw/wiki/Category:RDF_Generator)
