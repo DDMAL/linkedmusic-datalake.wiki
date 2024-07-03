@@ -82,7 +82,7 @@ Though, anyway, a RDFLib can dump RDF in all kinds of serialized RDF<bf>
 (by June 10, 2024, we are currently in this way.)<bf>
 Accounting for the 2nd way we are in: we were a bit incidentally on this way; since [Method I] was a littel “tricky”; it was not until writing this article that [Method I] finally worked.
 
-## III.CSV into Virtuoso using Sponger(updating since Jun 20)
+## III.CSV into Virtuoso using Sponger
 #### --This corresponds to GPT_G
 As for use of Sponger, Please refer to [Virtuoso-Setup-Guide](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide), where it primarily illustrates the function of Sponger.<br>
 ### 3.1 Locate the CSV File
@@ -137,7 +137,8 @@ It's said this method involves use of Java.
 
 
 ## XXX.Conclusion and Outlook
-The ways above have their respective advantages and defects. <br>
+The ways above have their respective advantages and defects. <br> Some of the methods are potentially complementary to others(like Bulk Loader to Virtuoso Conductor).Some are possibly not independent(like Virtuoso PL Procedures).
+The core point lies in that whether we do the conversion internally or externally. the External methods are like Custom Scripts using python and RDBLib package([Method II]) and RDF Generators(e.g., csv2rdf4lod) 
 
 ### [Method I]
 It is a little virtuoso-specific and going through R2RML but is friendly for those who don’t excel at python prgramming. <br>
