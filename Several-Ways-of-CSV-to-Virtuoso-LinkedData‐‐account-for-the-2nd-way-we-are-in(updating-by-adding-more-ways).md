@@ -40,7 +40,7 @@ in the user interface:
 so as to see the custom RDF triples. 
 > Attention: as shown above, the Linked Data seems stored in http://example.com/ Named Graph. However you can not access the Graph in a SPARQL endpoint yet until you go on with:
 ### 1.5 Navigate back to Database/External Data Sources/...
-It’s very tricky!
+##### --It’s very tricky!
 > One should give “Privileges” On Selected Table by clicking the red-framed:
 ![image](https://github.com/DDMAL/linkedmusic-datalake/assets/63447377/51b41233-464d-4478-9605-ec2fd8dc7822)
 
@@ -53,6 +53,12 @@ Linked Data/SPARQL as shown:
 
 In addition, this method is initially more intended for a Relational Database(RDB) with Schema to RDF with Ontology. To put it another way: CSV can be regarded as just one of spreadsheets of a RDB. Importing a CSV to Virtuoso's LinkedData is essentially no different from importing a RDB to that of Virtuoso.
 
+**Tips**<br>
+An ordinary Virtuoso user may find, via this method, it's impossible to dump the RDF out from Virtuoso.（There might be something to be amended.) Anyway, tips are given: one can dump data in format of CSV from the SPARQL endpoint of Virtuoso--Just by query with
+```
+select distinct * where {?s ?p ?o}
+```
+One can do just a little integration on the CSV to make it formatted in N-triples.(That also accounts why we prefer to use turtle which is a  kind of N-triples.)
 
 ## II.CSV to Turtle(a serialized RDF) before Uploading to Virtuoso
 #### --This corresponds to GPT_D. Custom Scripts
