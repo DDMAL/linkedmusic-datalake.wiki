@@ -106,71 +106,16 @@ According to suggestions of ChatGPT, just use SPARQL to modify the URI as you wi
 
 ### **In my opinion, this method might be suitable for incorporating data in a immediate but fragmented manner.**
 
-## IV.Bulk Loader(being experimented(Jun 24, 2024))
-### 4.1 Prepare the CSV file in a path that can be accessed by Virtuoso
-For example, the snippets are(1 header and 3 rows of entries):<br>
-```
-Chant_ID,incipit,genre,src_link
-562633,Ecce nunc palam loqueris et,http://www.wikidata.org/entity/Q582093,https://cantusdatabase.org/source/123756
-671551,Dominus tamquam ovis ad victimam,http://www.wikidata.org/entity/Q582093,https://cantusdatabase.org/source/669163
-562160,Seniores populi consilium fecerunt ut,http://www.wikidata.org/entity/Q604748,https://cantusdatabase.org/source/123756
-...
-```
-### 4.2 Prepare a text file with suffix .ld
-The content in the file:<br>
-* [version 1 by GPT4.0]
-```
-ld_dir ('.', 'sampleData.csv', 'http://example.com/mygraph/UseBulkLoaderForCSV');
-DB.DBA.CSV2RDF_LOAD();
-rdf_loader_run();
-checkpoint;
-```
---Presumed that the CSV file has the name "sampleData" and put in a "my_virdb" folder(the directory where the Virtuoso server process was started) and '.' means the sampleData.csv is put in the same directory.<br>
-But the scripts above lack something that is the mappings.<br>
---It hasn't worked out! Please see version 2:
-* [version 2 by GPT4.0]
-```
-ld_dir ('.', 'sampleData.csv', 'http://example.com/mygraph/UseBulkLoaderForCSV');
-DB.DBA.TTLP_MT (file_to_string_output ('./mappings.ttl'), '', 'http://example.com/mygraph/UseBulkLoaderForCSV', 2);
-rdf_loader_run();
-checkpoint;
-```
---This considers the mapping from CSV to URI(please see as below); but hasn't worked out yet, either.
-### 4.3 Define mappings.ttl that appeared in version 2
-The content in the file, eg:
-```
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix chant: <http://example.com/ontology/chant/> .
-@prefix data: <http://example.com/data/> .
+## IV.Bulk Loader
+#### --This corresponds to GPT_B, but is not an individual method.
+> If you ask ChatGPT "How to use Bulk Loader to convert a CSV to RDF?", it may cause hallucination. 
+Actually, we can either use Bulk Loader to upload lots of CSV files simultaneously or lots of RDF files simultaneously, but not for conversion of CSV2RDF. So this method can be a supplement for GPT_A. Virtuoso Conductor in which each time only one CSV can be uploaded.
 
-<http://example.com/mygraph/UseBulkLoaderForCSV> a rdfs:Graph ;
-    rdfs:label "Chant data graph" .
+### 4.1 Import lots of CSV simultaneously
 
-chant:Chant_ID a rdfs:Property ;
-    rdfs:label "Chant ID" ;
-    rdfs:range xsd:string .
+### 4.2 Import lots of RDF simultaneously
+ 
 
-chant:incipit a rdfs:Property ;
-    rdfs:label "Incipit" ;
-    rdfs:range xsd:string .
-
-chant:genre a rdfs:Property ;
-    rdfs:label "Genre" ;
-    rdfs:range xsd:URL .
-
-chant:src_link a rdfs:Property ;
-    rdfs:label "Source Link" ;
-    rdfs:range xsd:URL .
-```
---Place the mappings.ttl file in the same directory as your sampleData.csv.
-### 4.4 Execute the scripts from terminal
-`isql -U dba -P mysecret -S 1111 /path/to/my_virtdb/LoaderScript.ld`
-### 4.5 Check
-#### 4.5.1 ISQL
-`select * from "DB.DBA.LOAD_LIST";`
-#### 4.5.2 SPARQL
-`SPARQL SELECT * FROM <http://example.com/mygraph/UseBulkLoaderForCSV> WHERE { ?s ?p ?o } LIMIT 10;`
 ## XXX.Conclusion and Outlook
 The ways above have their respective advantages and defects. <br>
 
