@@ -1,10 +1,24 @@
 ## 1. Query across different graphs in a local Virtuoso SPARQL endpoint
-Key word of SPARQL: `FROM`
+Key word of SPARQL: `FROM` or `GRAPH`<br>
+### 1.1 Using FROM
 ```
 SELECT *
 FROM <named graph>
 #FROM <another named graph>
 WHERE {...}
+```
+### 1.2 Using GRAPH
+> For example, examine how many triples with wdt:P136 in all across musicbrainz and simssa? See as below:
+```
+WHERE {
+  {GRAPH <http://sample/musicbrainz/reconciled> {
+    ?s <http://www.wikidata.org/prop/direct/P136> ?o .
+  }}
+  UNION
+  {GRAPH <http://sample/simssa/reconciled> {
+    ?s <http://www.wikidata.org/prop/direct/P136> ?o .
+  }}
+}
 ```
 ## 2. Query against one graph or across different graphs from an external SPARQL endpoint
 Key words of SPARQL: `GRAPH` `SERVICE`
