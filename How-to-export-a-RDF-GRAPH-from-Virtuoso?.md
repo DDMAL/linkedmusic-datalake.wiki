@@ -78,7 +78,8 @@ CREATE PROCEDURE dump_one_graph
 ```
 #### 2. Then dump a Graph from ISQL
 Execute the code to export a graph:
-`dump_one_graph ('the IRI of the GRPAH in Virtuoso', './theNewNameOfTheDumpedGraph_', 1000000000);`
+`dump_one_graph ('the IRI of the GRPAH in Virtuoso', './theNewNameOfTheDumpedGraph_', 1000000000);`<br>
+
 --in the function there are 3 parameters:
 > (1)In the second parameter, "./" indicates the dumped directory is right within the local Virtuoso working directory. And don't change the final "_" which is crucial for dividing the data when the graph is exceptionally large.<br>
 > (2)The third parameter indicates the chunk size for the dump process.
