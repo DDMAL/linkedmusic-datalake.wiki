@@ -77,7 +77,7 @@ CREATE PROCEDURE dump_one_graph
 ;
 ```
 #### 2. Then dump a Graph from ISQL
-Execute the code to export a graph:
+Execute the code to export a graph:<br>
 `dump_one_graph ('the IRI of the GRPAH in Virtuoso', './theNewNameOfTheDumpedGraph_', 1000000000);`<br>
 
 --in the function there are 3 parameters:
