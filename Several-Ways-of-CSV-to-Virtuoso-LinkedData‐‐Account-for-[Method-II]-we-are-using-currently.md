@@ -88,7 +88,7 @@ Accounting for [Method II] we are using: we were a bit incidentally on this way;
 
 ## III.CSV into Virtuoso using Sponger
 #### --This corresponds to GPT_G
-As for use of Sponger, Please refer to [Virtuoso-Setup-Guide](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide), where it primarily illustrates the function of Sponger.<br>
+As for use of Sponger, please refer to [Virtuoso-Setup-Guide](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide), where it primarily illustrates the function of Sponger.<br>
 ### 3.1 Locate the CSV File
 Ensure that a CSV file be accessible via a URL, directly! Such as rendering it from GitHub's "Raw" display of a CSV file: https://raw.githubusercontent.com/...
 ### 3.2 Prepare the Sponging Request
