@@ -82,7 +82,7 @@ We choose turtle just because it’s pleasant for human to read and it’s also 
 
 In addition, turtle is always highlighting the basic structure/logic of triples, similar to SPARQL. Hence turtle is preferred by lots of people; moreover, no one can guarantee we don't ever need to inspect or modify details of RDF data in the furture, so a timely accessibility to a turtle document is always a good facility.
 
-Though, anyway, a RDFLib can dump RDF in all kinds of serialized RDF<bf> 
+Though, anyway, an RDFLib can dump RDF in all kinds of serialized RDF<bf> 
 (by June 10, 2024, we are currently in this way.)<bf>
 Accounting for [Method II] we are using: we were a bit incidentally on this way; since [Method I] was a littel “tricky”; it was not until writing this article that [Method I] finally worked.
 
@@ -148,7 +148,7 @@ Refer to
 
 It's said csv2rdf4lod involves use of Java.<br>
 The last RDF generator still uses RDFLib package + Python + ontology. It may be fundamentally no different from our current [Method II].
-What's worth mentioning is, an ontology can be used by a RDFLib package so as to render the mapping of properties and type of entities.
+What's worth mentioning is, an ontology can be used by an RDFLib package so as to render the mapping of properties and type of entities.
 
 
 ## XXX.Conclusion
