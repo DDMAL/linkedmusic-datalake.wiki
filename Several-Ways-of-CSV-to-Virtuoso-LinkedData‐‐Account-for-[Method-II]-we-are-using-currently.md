@@ -44,7 +44,7 @@ in the user interface:
 
 so as to see the custom RDF triples. 
 > Attention: as shown above, the Linked Data seems stored in http://example.com/ Named Graph. However, you can not access the Graph in a SPARQL endpoint yet, until you proceed with:
-### 1.5 Navigate back to Database > External Data Sources > ...
+### 1.5 Navigate back to Database > SQL Database Objects > ...
 ##### --It’s very tricky!
 > One should give “Privileges” On Selected Table by clicking the red-framed:
 ![image](https://github.com/DDMAL/linkedmusic-datalake/assets/63447377/51b41233-464d-4478-9605-ec2fd8dc7822)
