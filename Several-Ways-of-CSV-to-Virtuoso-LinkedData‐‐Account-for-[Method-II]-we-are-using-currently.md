@@ -166,7 +166,7 @@ Till now(July, 2024), this method is worth trying deep.
 
 ### [Method II] (External) 
 It demands a certain proficiency of python programing but may be universal or flexible in a way. <br>
-The mapping procedure is still a bit manual.(Taking the mapping of MusicBrainz for example:[MusicBrainz/mapping.json](https://github.com/DDMAL/linkedmusic-datalake/blob/main/csv2rdf/MusicBrainz/mapping.json)
+The mapping procedure is still a bit manual.(Taking the mapping of MusicBrainz for example:[MusicBrainz/mapping.json](https://github.com/DDMAL/linkedmusic-datalake/blob/main/csv2rdf/MusicBrainz/mapping.json))
 
 ### [Method III]
 It's specially suitable for (see above "incorporating data in a immediate but fragmented manner")...<br>
