@@ -21,10 +21,14 @@ ISQL allows you to execute SQL scripts, which can be useful for automating repet
 You can manage user permissions and roles, controlling access to various database resources.
 ## How to Use ISQL:
 ### 1. Accessing ISQL:
-
+#### 1.1 Navigation from Conductor
+<img width="1005" alt="Screenshot 2024-08-02 at 07 58 55" src="https://github.com/user-attachments/assets/39ff235f-ed95-4e01-a206-2bfe910b1df5"><br>
+or Database > Interactive SQL
+#### 1.2
 ISQL can be accessed from the command line. Typically, you would start ISQL by running a command like isql followed by connection parameters (e.g., hostname, port, username, password).
 `isql 1111 dba dba`
-In this example, 1111 is the port number, and dba is both the username and password.
+In this example, 1111 is the port number, and dba is both the username and password.<br>
+Refer to https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide.
 
 ### 2. Executing Commands:
 
@@ -32,12 +36,12 @@ Once you are in the ISQL interface, you can start executing SQL or SPARQL comman
 `SELECT * FROM my_table;`
 Or to execute a SPARQL query:
 ```
-SPARQL
+SPARQL #Add a "SPARQL" prefix
 SELECT ?s ?p ?o
 WHERE {
   ?s ?p ?o .
 }
-LIMIT 10;
+LIMIT 10; #Don't forget the ";"
 ```
 ### 3. Managing Transactions:
 
