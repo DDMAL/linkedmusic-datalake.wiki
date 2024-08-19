@@ -63,7 +63,6 @@ WHERE {
   }
 }
 LIMIT 10
-}
 ```
 #### 3.2 From no less than 2 external SPARQL Endpoints
 for example, to check _Pride and Prejudice_ across DBPedia and Wikidata:
