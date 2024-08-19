@@ -21,8 +21,8 @@ Or the reconciled URI won't be recognized by Wikidata SPARQL Endpoint.
 ### For those not easy to be mapped to an exact property or type, we prepare two methods as substitute:
 #### 1. Add to Wikidata
 #### 2. Use the URL of the webpage of the corresponding database
-> If necessary, we use hash #(document fragment delimiter). Such as <https://musicbrainz.org/doc/Event#Cancelled> in MusicBrainz
-> If necessary, we can use a fake URL.
+> 2.1 If necessary, we use hash #(document fragment delimiter). Such as <https://musicbrainz.org/doc/Event#Cancelled> in MusicBrainz
+> 2.2 If necessary, we can use a fake URL.
 
 ### Special situation:
 Sometimes we can model with respect to some special situation. Such as
