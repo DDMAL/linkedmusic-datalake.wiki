@@ -22,6 +22,7 @@ Or the reconciled URI won't be recognized by Wikidata SPARQL Endpoint.
 #### 1. Add to Wikidata
 #### 2. Use the URL of the webpage of the corresponding database
 > 2.1 If necessary, we use hash #(document fragment delimiter). Such as <https://musicbrainz.org/doc/Event#Cancelled> in MusicBrainz
+
 > 2.2 If necessary, we can use a fake URL.
 
 ### Special situation:
