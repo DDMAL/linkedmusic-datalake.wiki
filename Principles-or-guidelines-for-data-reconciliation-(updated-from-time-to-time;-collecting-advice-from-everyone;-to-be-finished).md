@@ -1,16 +1,16 @@
-### Q and P in WikiData
+### 1. Q and P in WikiData
 Don't mix them in using.
 
-### Ask ChatGPT to recommend properties or types for entities
+### 2. Ask ChatGPT to recommend properties or types for entities
 
-### Check the context where the property is used in Wikidata
+### 3. Check the context where the property is used in Wikidata
 > Especially the context of subject->property->object
 
-### In addition to Wikidata, we can reconcile with other metadata schema/ontology such as schema.org.
+### 4. In addition to Wikidata, we can reconcile with other metadata schema/ontology such as schema.org
 The recommended list of schema/ontology sorted in descending order based on priority is:
 ...
 
-### Reconciliation for entities:
+### 5. Reconciliation for entities:
 All the entities' format should abide by the ones denoted by namespace prefixes `wd` and `wdt`
 > `@preifx wd:http://www.wikidata.org/entity/`
 > `@preifx wdt:http://www.wikidata.org/prop/direct/`
@@ -18,14 +18,45 @@ All the entities' format should abide by the ones denoted by namespace prefixes 
 Be very careful that it's "http" instead of "https"; for `wd`, it's `/entity/` instead of `/wiki/`...<br>
 Or the reconciled URI won't be recognized by Wikidata SPARQL Endpoint.
 
-### For those not easy to be mapped to an exact property or type, we prepare two methods as substitute:
+### 6. For those not easy to be mapped to an exact property or type, we prepare two methods as substitute:
 #### 1. Add to Wikidata
 #### 2. Use the URL of the webpage of the corresponding database
 > 2.1 If necessary, we use hash #(document fragment delimiter). Such as <https://musicbrainz.org/doc/Event#Cancelled> in MusicBrainz
 
 > 2.2 If necessary, we can use a fake URL.
 
-### Special situation:
-Sometimes we can model with respect to some special situation. Such as
+### 7. Special situation:
+#### 7.1 Sometimes we can model with respect to some special situation. Such as
 ![image](https://github.com/user-attachments/assets/8b4d4d33-d457-41d8-b1e2-0423c0e241ef)
 Please refer to https://github.com/DDMAL/linkedmusic-datalake/issues/107
+#### 7.2 About `wdt:P2888`:exact match
+* We had better also use owl:sameAs, because it can supplement latent data via an activated reasoning function (in Virtuoso), see:
+```
+INSERT {
+GRAPH <urn:reason.example> {
+     <http://InstanceA_local> <http://property> <http://InstanceB_local>.
+     <http://InstanceA_local> owl:sameAs <http://InstanceA_wiki>.
+     <http://InstanceB_local> owl:sameAs <http://InstanceB_wiki>.# This reasoning condition doesn't take effect, to be investigated in the future.
+  }
+}
+```
+After insertion of data as above, if you check what property <http://InstanceA_wiki> will have, you may query while activating the reasoning function:
+```
+DEFINE input:same-as "yes"
+SELECT distinct ?p ?o 
+FROM <urn:reason.example> 
+WHERE {
+    <http://InstanceA_wiki> ?p ?o .  
+}
+```
+The result can be:
+p | o
+-- | --
+http://www.w3.org/2002/07/owl#sameAs | http://InstanceA_wiki
+http://property | http://InstanceB_local
+
+p	o
+http://www.w3.org/2002/07/owl#sameAs	http://instancea_wiki/
+http://property/	http://instanceb_local/
+
+* Refer to https://github.com/DDMAL/linkedmusic-datalake/issues/100
