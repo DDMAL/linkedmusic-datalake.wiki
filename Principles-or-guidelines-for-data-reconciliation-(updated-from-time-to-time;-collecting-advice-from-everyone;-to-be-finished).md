@@ -1,6 +1,11 @@
 ### 1. Q and P in WikiData
 Don't mix them in using.
-
+#### 1.1 Q
+##### 1.1.1 Find the class/type for the entities/instances
+> Such as `<entity> rdf:type <entity>.` or `<entity> wdt:P31 <entity>.`
+##### 1.1.2 Reconcile each instances with those of Wikidata(see below)
+#### 1.2 P
+It can only be done manually.
 ### 2. Ask ChatGPT to recommend properties or types for entities
 
 ### 3. Check the context where the property is used in Wikidata
