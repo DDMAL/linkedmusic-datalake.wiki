@@ -1,8 +1,11 @@
 ### 1. Q and P in WikiData
 Don't mix them in using.
+Be cautious of ambiguity of some term.
+> For example, the "recording" entity of TheSession is not a "recorded music"(Q49017950) but a "album"(Q482994); but in MusicBrainz, "recorded music" and "album" coexist and are different.
 #### 1.1 Q
 ##### 1.1.1 Find the class/type for the entities/instances
-> Such as `<entity> rdf:type <entity>.` or `<entity> wdt:P31 <entity>.`
+> Such as `<entity> rdf:type <entity>.` or `<entity> wdt:P31 <entity>.`<br>
+
 ##### 1.1.2 Reconcile each instances with those of Wikidata(see below)
 #### 1.2 P
 It can only be done manually.
