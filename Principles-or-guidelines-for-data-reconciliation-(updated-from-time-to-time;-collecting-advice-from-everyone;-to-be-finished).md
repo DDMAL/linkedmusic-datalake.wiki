@@ -9,6 +9,7 @@
 ##### 1.1.2 Reconcile each instances with those of Wikidata(see below)
 #### 1.2 P
 It can only be done manually.
+> We can also refer to this: https://www.wikidata.org/wiki/Wikidata:WikiProject_Music
 ### 2. Ask ChatGPT to recommend properties or types for entities
 
 ### 3. Check the context where the property is used in Wikidata
