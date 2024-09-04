@@ -5,6 +5,8 @@
 #### 1.1 Q
 ##### 1.1.1 Find the class/type for the entities/instances
 > Such as `<entity> rdf:type <entity>.` or `<entity> wdt:P31 <entity>.`<br>
+>> In the future, we may add semantics like `rdf:type owl:equivalentProperty wdt:P31`.
+
 
 ##### 1.1.2 Reconcile each instances with those of Wikidata(see below)
 #### 1.2 P
