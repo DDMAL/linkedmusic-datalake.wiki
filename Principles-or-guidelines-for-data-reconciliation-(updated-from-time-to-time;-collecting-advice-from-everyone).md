@@ -15,7 +15,8 @@ Since the coming out of RDFS, property can be substantially divided into 2 types
 > (1)object property:the data type is another item which has URI, for example, see [day of week (P2894)](https://www.wikidata.org/wiki/Property:P2894)<br>
 (2)data property:the data type is not URI but rdfs:Literal...
 
-Perhaps, consistency of properties type is recommended.
+Perhaps, consistency of properties type is recommended. Till now, it's also because a clear distinction between object property and data property will contribute to the accuracy of LLM2SPARQL.
+
 ##### 1.2.2 Wikidata:WikiProject_Music
 > We can also refer to this: https://www.wikidata.org/wiki/Wikidata:WikiProject_Music to get a lot of recommended properties for LinkedMusic.
 ### 2. Ask ChatGPT to recommend properties or types for entities
