@@ -12,7 +12,7 @@
 It can only be done manually.
 ##### 1.2.1 Note the type of property values
 Since the coming out of RDFS, property can be substantially divided into 2 types: 
-> (1)object property:the data type is another item which has URI<br>, for example, see [day of week (P2894)](https://www.wikidata.org/wiki/Property:P2894)
+> (1)object property:the data type is another item which has URI, for example, see [day of week (P2894)](https://www.wikidata.org/wiki/Property:P2894)<br>
 (2)data property:the data type is not URI but rdfs:Literal...
 
 Perhaps, consistency of properties type is recommended.
