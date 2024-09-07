@@ -7,10 +7,16 @@
 > Such as `<entity> rdf:type <entity>.` or `<entity> wdt:P31 <entity>.`<br>
 >> In the future, we may add semantics like `rdf:type owl:equivalentProperty wdt:P31.`.
 
-
 ##### 1.1.2 Reconcile each instances with those of Wikidata(see below)
 #### 1.2 P
 It can only be done manually.
+##### 1.2.1 Note the type of property values
+Since the coming out of RDFS, property can be substantially divided into 2 types: 
+> (1)object property:the data type is another item which has URI<br>, for example, see [day of week (P2894)](https://www.wikidata.org/wiki/Property:P2894)
+(2)data property:the data type is not URI but rdfs:Literal...
+
+Perhaps, consistency of properties type is recommended.
+##### 1.2.2 Wikidata:WikiProject_Music
 > We can also refer to this: https://www.wikidata.org/wiki/Wikidata:WikiProject_Music to get a lot of recommended properties for LinkedMusic.
 ### 2. Ask ChatGPT to recommend properties or types for entities
 
