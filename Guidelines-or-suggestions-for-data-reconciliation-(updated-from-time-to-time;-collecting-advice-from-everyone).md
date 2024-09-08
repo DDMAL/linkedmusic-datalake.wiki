@@ -10,6 +10,8 @@
 ##### 1.1.2 Reconcile each instances with those of Wikidata(see below)
 #### 1.2 P
 It can only be done manually.
+##### 1.2.0 About `rdfs:label`
+Some properties[such as name(wdt:P2561), title(wdt:title)] are basically similar to `rdfs:label`, which is preferably recommended for the convenience of LLM2SPARQL.
 ##### 1.2.1 Note the type of property values
 Since the coming out of RDFS, property can be substantially divided into 2 types: 
 > (1)object property:the data type is another item which has URI, for example, see [day of week (P2894)](https://www.wikidata.org/wiki/Property:P2894)<br>
