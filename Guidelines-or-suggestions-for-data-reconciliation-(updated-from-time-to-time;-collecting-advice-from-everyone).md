@@ -1,4 +1,8 @@
 ### 1. Q and P in WikiData
+#### 1.0 Basic attention
+* clarification of name space:
+> `wd:http://www.wikidata.org/entity/` not `wd:https://www.wikidata.org/wiki/`<br>
+> `wdt:http://www.wikidata.org/prop/direct/` not `wdt:https://www.wikidata.org/wiki/Property:`
 * Don't mix them in using.
 * Be cautious of ambiguity of some term:
 > For example, the "recording" entity of TheSession is not a "recorded music"(Q49017950) but indeed an "album"(Q482994); but in MusicBrainz, "recorded music" and "album" coexist and are different.
