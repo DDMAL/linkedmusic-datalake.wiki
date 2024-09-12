@@ -37,11 +37,13 @@ The recommended list of schema/ontology sorted in descending order based on prio
 
 ### 5. Reconciliation for entities:
 All the entities' format should abide by the ones denoted by namespace prefixes `wd` and `wdt`
-> `@preifx wd:http://www.wikidata.org/entity/`
+> `@preifx wd:http://www.wikidata.org/entity/`<br>
 > `@preifx wdt:http://www.wikidata.org/prop/direct/`
 
 Be very careful that it's "http" instead of "https"; for `wd`, it's `/entity/` instead of `/wiki/`...<br>
 Or the reconciled URI won't be recognized by Wikidata SPARQL Endpoint.
+#### 5.0 Keep records for reconciliation
+Especially for those that you have to reconciled manually on OpenRefine, you had better have a spreadsheet to record the mapped entities from Wikidata.
 
 ### 6. For those not easy to be mapped to an exact property or type, we prepare two methods as substitute:
 #### 1. Add to Wikidata
