@@ -22,7 +22,25 @@ Since the coming out of RDFS, property can be substantially divided into 2 types
 (2)data property:the data type is not URI but rdfs:Literal...
 
 Perhaps, consistency of properties type is recommended. Till now, it's also because a clear distinction between object property and data property will contribute to the accuracy of LLM2SPARQL. For example:
-> If you ask a question to ChatGPT, it usually render any property as either an object property or a data property...
+> If you ask a question to ChatGPT, it usually render any property as either an object property or a data property. To clarify, you probably have to use `isIRI(?x)`. For example:
+>> See a specific question "Find in TheSession performers who are Canadians. And find the recordings they performed in TheSession".<br>
+>> The expected SPARQL can be:
+```
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wd: <http://www.wikidata.org/entity/>
+
+SELECT distinct ?recording ?performer 
+WHERE {
+  GRAPH <http://sample/thesession/reconciled> {
+    ?recording a wd:Q482994 ;
+               wdt:P175 ?performer .
+    FILTER isIRI(?performer)# Without the FILTER, it will report "Virtuoso S1TAT Error Query did not complete due to ANYTIME timeout."
+  }
+  SERVICE <https://query.wikidata.org/sparql> { 
+    ?performer wdt:P27 wd:Q16
+  }
+}
+```
 
 ##### 1.2.2 Wikidata:WikiProject_Music
 > We can also refer to this: https://www.wikidata.org/wiki/Wikidata:WikiProject_Music to get a lot of recommended properties for LinkedMusic.
