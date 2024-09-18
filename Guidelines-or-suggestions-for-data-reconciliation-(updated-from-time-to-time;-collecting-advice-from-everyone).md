@@ -1,6 +1,6 @@
-### 0. Regarding the latent Schema behind the data
-#### 0.1 Detect the relation set in the CSV files
-#### 0.2 Detect the redundancy among the CSV files
+### 0. Regarding the latent Schema behind the data (to be finished)
+#### 0.1 Detect the relation set in the CSV files (to be finished)
+#### 0.2 Detect the redundancy among the CSV files (to be finished)
 ### 1. Q and P in WikiData
 #### 1.0 Basic attention
 * clarification of name space:
