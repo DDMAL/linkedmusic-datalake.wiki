@@ -1,4 +1,4 @@
-Others: controlled vocabularies; mode; distinguish the intended DataProperty; make a list for properties to be added on Wiki...
+Others: mode; distinguish the intended DataProperty; make a list for properties to be added on Wiki...
 ### 0. Regarding the latent Schema behind the data (to be finished)
 #### 0.1 Detect the relation set in the CSV files (to be finished)
 #### 0.2 Detect the redundancy among the CSV files (to be finished)
@@ -67,6 +67,8 @@ Or the reconciled URI won't be recognized by Wikidata SPARQL Endpoint.
 #### 5.0 Keep records for reconciliation
 Especially for those that you have to reconciled manually on OpenRefine, you had better have a spreadsheet to record the mapped entities from Wikidata.
 > Some records can be regarded as "controlled vocabularies". For example, in MusicBrainz, an type of entity usually has several sub-types, such as the sub-type of label, which contains `Bootleg Production`,`Original Production`,`Production`,`Imprint`...
+
+Refer to https://github.com/DDMAL/linkedmusic-datalake/wiki/Wikidata:-Things-we-should-add
 
 ### 6. For those not easy to be mapped to an exact property or type, we prepare two methods as substitute:
 #### 1. Add to Wikidata
