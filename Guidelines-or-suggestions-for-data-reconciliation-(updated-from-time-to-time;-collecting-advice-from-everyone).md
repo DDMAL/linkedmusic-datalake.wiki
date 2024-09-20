@@ -66,6 +66,7 @@ Be very careful that it's "http" instead of "https"; for `wd`, it's `/entity/` i
 Or the reconciled URI won't be recognized by Wikidata SPARQL Endpoint.
 #### 5.0 Keep records for reconciliation
 Especially for those that you have to reconciled manually on OpenRefine, you had better have a spreadsheet to record the mapped entities from Wikidata.
+> Some records can be regarded as "controlled vocabularies". For example, in MusicBrainz, an type of entity usually has several sub-types, such as the sub-type of label, which contains `Bootleg Production`,`Original Production`,`Production`,`Imprint`...
 
 ### 6. For those not easy to be mapped to an exact property or type, we prepare two methods as substitute:
 #### 1. Add to Wikidata
