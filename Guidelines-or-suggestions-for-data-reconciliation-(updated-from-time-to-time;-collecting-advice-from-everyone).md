@@ -45,7 +45,8 @@ WHERE {
   }
 }
 ```
-
+* Caution:
+Sometimes, the original database intentionally render some attributes as DataProperty, for example... 
 ##### 1.2.2 Wikidata:WikiProject_Music
 > We can also refer to this: https://www.wikidata.org/wiki/Wikidata:WikiProject_Music to get a lot of recommended properties for LinkedMusic.
 ### 2. Ask ChatGPT to recommend properties or types for entities
