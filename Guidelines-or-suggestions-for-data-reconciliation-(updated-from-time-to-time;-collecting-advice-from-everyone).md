@@ -1,4 +1,4 @@
-Others: mode; distinguish the intended DataProperty; make a list for properties to be added on Wiki...
+
 ### 0. Regarding the latent Schema behind the data (to be finished)
 #### 0.1 Detect the relation set in the CSV files (to be finished)
 #### 0.2 Detect the redundancy among the CSV files (to be finished)
@@ -46,7 +46,7 @@ WHERE {
 }
 ```
 * Caution:
-Sometimes, the original database intentionally render some attributes as DataProperty, for example... 
+Sometimes, the original database intentionally treats certain attributes as DataProperties rather than structured entities(ObjectProperty). For example, the wdt:P175(performer)'s value for recording of TheSession is more like DataProperty, meaning the values are not well-structured. This can lead to ambiguity, such as the same name referring to different individuals, causing more difficulties for reconciliation. 
 ##### 1.2.2 Wikidata:WikiProject_Music
 > We can also refer to this: https://www.wikidata.org/wiki/Wikidata:WikiProject_Music to get a lot of recommended properties for LinkedMusic.
 ### 2. Ask ChatGPT to recommend properties or types for entities
