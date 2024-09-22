@@ -49,6 +49,7 @@ WHERE {
 Sometimes, the original database intentionally treats certain attributes as DataProperties rather than structured entities(ObjectProperty). For example, the wdt:P175(performer)'s value for recording of TheSession is more like DataProperty, meaning the values are not well-structured. This can lead to ambiguity, such as the same name referring to different individuals, causing more difficulties for reconciliation. 
 ##### 1.2.2 Wikidata:WikiProject_Music
 > We can also refer to this: https://www.wikidata.org/wiki/Wikidata:WikiProject_Music to get a lot of recommended properties for LinkedMusic.
+
 ### 2. Ask ChatGPT to recommend properties or types for entities
 
 ### 3. Check the context where the property is used in Wikidata
@@ -65,7 +66,10 @@ All the entities' format should abide by the ones denoted by namespace prefixes 
 
 Be very careful that it's "http" instead of "https"; for `wd`, it's `/entity/` instead of `/wiki/`...<br>
 Or the reconciled URI won't be recognized by Wikidata SPARQL Endpoint.
-#### 5.0 Keep records for reconciliation
+#### 5.1 Suggestion for preferred entities
+When faced with similar candidates and it's difficult to decide which one to be mapped to preferentially, it's suggested to choose the entity with comparatively Smaller Q ID number or P ID number. Generally, a smaller ID number indicates that the entity is more widely used.
+
+#### 5.2 Keep records for reconciliation
 Especially for those that you have to reconciled manually on OpenRefine, you had better have a spreadsheet to record the mapped entities from Wikidata.
 > Some records can be regarded as "controlled vocabularies". For example, in MusicBrainz, an type of entity usually has several sub-types, such as the sub-type of label, which contains `Bootleg Production`,`Original Production`,`Production`,`Imprint`...
 
