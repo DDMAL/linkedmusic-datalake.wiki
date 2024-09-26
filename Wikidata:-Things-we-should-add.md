@@ -4,3 +4,4 @@ We'll keep a list here for Properties (Ps) and Items (Qs) we should add to Wikid
 * Saint's Days
 * Musical instrument names
 * Transposing modes: e.g., A Dorian, D Mixolydian
+* Festival stage
