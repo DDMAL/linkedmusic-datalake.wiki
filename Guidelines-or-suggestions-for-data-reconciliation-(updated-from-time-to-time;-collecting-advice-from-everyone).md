@@ -57,7 +57,7 @@ Sometimes, the original database intentionally treats certain attributes as Data
 ### 2. Ask ChatGPT to recommend properties or types for entities
 
 ### 3. Check the context where the property is used in Wikidata
-> 3.1 Especially the context of subject->property->object
+> 3.1 Especially the context of subject->property->object <br>
 > 3.2 Checking the "subclass of" or "instance of" property is also useful
 >> This intrigues another notable issue: A word has different meanings. For example, in terms of reconciliation of the sub-type "**Club**" of the entity "Place" in MusicBrainz, there are 2 candidates from Wikidata: "**club** (Q988108), which is subclass of **organization**" and "**nightclub** (Q622425), which is subclass of **music venue**", we would rather choose Q622425 which more aligns with the type of "Place".
 
