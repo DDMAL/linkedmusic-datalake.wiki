@@ -12,6 +12,7 @@
 > For example, the "recording" entity of TheSession is not a "recorded music"(Q49017950) but indeed an "album"(Q482994); but in MusicBrainz, "recorded music" and "album" coexist and are different.
 #### 1.1 Q
 ##### 1.1.1 Find the class/type for the entities/instances
+It's worth manual reconciliation for classes
 ###### 1.1.1.1 For the first column
 > Such as `<entity> rdf:type <entity>.` or `<entity> wdt:P31 <entity>.`<br>
 >> In the future, we may add semantics like `rdf:type owl:equivalentProperty wdt:P31.`.
