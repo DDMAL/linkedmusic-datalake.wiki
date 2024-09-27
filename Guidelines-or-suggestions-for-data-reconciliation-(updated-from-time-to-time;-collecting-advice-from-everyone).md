@@ -62,7 +62,7 @@ https://thesession.org/recordings/4 | 1 | 1 | Johnny Boyle's
 </body>
 
 </html>
-The values for the track and the number are in context of the value of tune and of recording_id
+The values for the track and the number are in context of the value of tune and of recording_id...
 
 #### 0.2 Detect the redundancy among the CSV files (to be finished)
 
