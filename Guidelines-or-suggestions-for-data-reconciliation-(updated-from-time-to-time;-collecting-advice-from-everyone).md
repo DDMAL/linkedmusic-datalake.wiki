@@ -1,7 +1,70 @@
-
 ### 0. Regarding the latent Schema behind the data (to be finished)
-#### 0.1 Detect the relation set in the CSV files (to be finished)
+Currently, data reconciliation is performed on the CSV files, so we cannot have a clear look on the general schema. We had better pay extra attention in 2 aspects:
+#### 0.1 Detect the "attributes for relationship instead of any individual entity" in the CSV files (to be finished)
+There are some attributes which are not associated with any single entity but with more than one entities. To put it in another way, they are attributes for a relationship. For example:
+<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta name=Generator content="Microsoft Excel">
+<!--[if !mso]>
+<style>
+v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+x\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style>
+<![endif]-->
+<style>
+<!--.font0
+	{color:#000000;
+	font-size:11.0pt;
+	font-family:Calibri;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-left:1px;
+	padding-right:1px;
+	mso-ignore:padding;
+	color:#000000;
+	font-size:11.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Calibri;
+	mso-generic-font-family:auto;
+	mso-font-charset:134;
+	mso-number-format:General;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	text-align:general;
+	vertical-align:middle;
+	white-space:nowrap;
+	mso-rotate:0;
+	mso-protection:locked visible;}
+-->
+</style>
+</head>
+<body>
+<!--StartFragment-->
+
+recording_id | track | number | tune
+-- | -- | -- | --
+https://thesession.org/recordings/626 | 1 | 1 | Beidh Aonach Amarach
+https://thesession.org/recordings/626 | 1 | 2 | Bean An Ti Ar Lar
+https://thesession.org/recordings/4 | 1 | 1 | Johnny Boyle's
+
+
+<!--EndFragment-->
+</body>
+
+</html>
+The values for the track and the number are in context of the value of tune and of recording_id
 #### 0.2 Detect the redundancy among the CSV files (to be finished)
+
 ### 1. Q and P in WikiData
 #### 1.0 Basic attention
 * clarification of name space:
