@@ -83,7 +83,7 @@ It's worth manual reconciliation for classes
 ###### 1.1.1.2 For columns other than the first column
 > Such as type for entities of MusicBrainz
 There is type on the spreadsheet header of certain entity files, which type can be sub-type of the entity.
->> * Note: The type among the spreadsheet headers of series is not the type of series (see: https://musicbrainz.org/doc/Series). So we should change it to another saying, for example, "typeOfContainedEntity", corresponding to https://musicbrainz.org/doc/Series#Type.
+>> * Note: The type among the spreadsheet headers of series does not refer to the actual type of series (see: https://musicbrainz.org/doc/Series). To avoid confusion and contradiction (in the mapping relationship), we should rename it to something more descriptive, such as "typeOfContainedEntity", mapping to <https://musicbrainz.org/doc/Series#Type>.
 ##### 1.1.2 Reconcile each instances with those of Wikidata(see below)
 Issue to be discussed: Should we reconcile the type for the property values?
 > At present, seemingly we don't have to. But If we do that, there will be a more comprehensive ontology including `rdfs:domain` and `rdfs:range` for every property, which may be helpful for natural language question to SPARQL.
