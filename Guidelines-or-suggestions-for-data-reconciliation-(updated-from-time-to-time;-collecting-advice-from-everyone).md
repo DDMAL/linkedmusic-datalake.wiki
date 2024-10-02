@@ -1,4 +1,4 @@
-### 0. Regarding the latent Schema behind the data (to be finished)
+### 0. Regarding the latent "Schema" behind the data (to be finished)
 Currently, data reconciliation is performed on the CSV files, so we cannot have a clear look on the general schema. We had better pay extra attention in 2 aspects:
 #### 0.1 Detect the "attributes for relationship instead of any individual entity" in the CSV files (to be finished)
 There are some attributes which are not associated with any single entity but with more than one entities. To put it in another way, they are attributes for a relationship. For example:
@@ -82,6 +82,8 @@ It's worth manual reconciliation for classes
 >> In the future, we may add semantics like `rdf:type owl:equivalentProperty wdt:P31.`.
 ###### 1.1.1.2 For columns other than the first column
 > Such as type for entities of MusicBrainz
+There is type on the spreadsheet header of certain entity files, which type can be sub-type of the entity.
+>> * Note: The type among the spreadsheet headers of series is not the type of series (see: https://musicbrainz.org/doc/Series). So we should change it to another saying, for example, "typeOfContainedEntity", corresponding to https://musicbrainz.org/doc/Series#Type.
 ##### 1.1.2 Reconcile each instances with those of Wikidata(see below)
 Issue to be discussed: Should we reconcile the type for the property values?
 > At present, seemingly we don't have to. But If we do that, there will be a more comprehensive ontology including `rdfs:domain` and `rdfs:range` for every property, which may be helpful for natural language question to SPARQL.
