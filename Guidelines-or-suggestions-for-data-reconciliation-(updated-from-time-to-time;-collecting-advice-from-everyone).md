@@ -88,7 +88,8 @@ There is type on the spreadsheet header of certain entity files, which type can 
 Issue to be discussed: Should we reconcile the type for the property values?
 > At present, seemingly we don't have to. But If we do that, there will be a more comprehensive ontology including `rdfs:domain` and `rdfs:range` for every property, which may be helpful for natural language question to SPARQL.
 #### 1.2 P
-It can only be done manually.
+(1) Reconciliation for Properties can only be done manually.
+(2) Reconciliation for Property values can be mostly done automatically on OpenRefine.
 ##### 1.2.0 About `rdfs:label`
 Some properties[such as name(wdt:P2561), title(wdt:title)] are basically similar to `rdfs:label`, which is preferably recommended for the convenience of LLM2SPARQL.
 ##### 1.2.1 Note the type of property values
@@ -121,6 +122,8 @@ Sometimes, the original database intentionally treats certain attributes as Data
 ##### 1.2.2 Wikidata:WikiProject_Music
 > We can also refer to this: https://www.wikidata.org/wiki/Wikidata:WikiProject_Music to get a lot of recommended properties for LinkedMusic.
 
+##### 1.2.3 Whether it's worth reconciliation for any property values?
+It involves a consideration of avoiding "Super Nodes", referring to https://github.com/DDMAL/linkedmusic-datalake/discussions/205
 ### 2. Ask ChatGPT to recommend properties or types for entities
 
 ### 3. Check the context where the property is used in Wikidata
