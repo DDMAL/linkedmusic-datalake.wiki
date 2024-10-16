@@ -65,6 +65,7 @@ https://thesession.org/recordings/4 | 1 | 1 | Johnny Boyle's
 The values for the track and the number are in context of the value of tune and of recording_id...
 
 #### 0.2 Detect the redundancy among the CSV files (to be finished)
+Sometimes, the CSV files provided by the database webpage have duplicated properties. Just be cautious of this.
 
 ### 1. Q and P in WikiData
 #### 1.0 Basic attention
