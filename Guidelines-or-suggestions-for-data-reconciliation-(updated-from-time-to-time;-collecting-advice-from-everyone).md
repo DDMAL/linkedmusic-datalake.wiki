@@ -1,6 +1,6 @@
 ### 0. Regarding the latent "Schema" behind the data (to be finished)
 Currently, data reconciliation is performed on the CSV files, so we cannot have a clear look on the general schema. We had better pay extra attention in 2 aspects:
-#### 0.1 Detect the "attributes for relationship instead of any individual entity" in the CSV files (to be finished)
+#### 0.1 Detect the "attributes for relationship instead of any individual entity" in the CSV files (I am not sure if it's suitable to put this here)
 There are some attributes which are not associated with any single entity but with more than one entities. To put it in another way, they are attributes for a relationship. For example:
 <html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
 <head>
