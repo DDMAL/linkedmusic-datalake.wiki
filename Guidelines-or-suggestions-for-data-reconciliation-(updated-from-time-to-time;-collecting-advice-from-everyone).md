@@ -62,7 +62,7 @@ https://thesession.org/recordings/4 | 1 | 1 | Johnny Boyle's
 </body>
 
 </html>
-The values for the track and the number are in context of the value of tune and of recording_id...
+The values for the track and the number are in context of the value both of tune and of recording_id which may make the reconciliation a bit...
 
 #### 0.2 Detect the redundancy among the CSV files
 Sometimes, the CSV files provided by the database webpage have duplicated properties. Just be cautious of this.
