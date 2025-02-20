@@ -205,4 +205,4 @@ Here is a case from RISM, with the original data including blank nodes:
 ns1:hasRelationship [ dcterms:relation <https://rism.online/people/40005939> ;
                       ns1:hasRole <http://id.loc.gov/vocabulary/relators/arr> ] .
 ```
-The `ns1:hasRole` serves as an adverbial to describe the relation. I am not sure if it's worthwhile for reconciliation.
+The `ns1:hasRole` serves as an adverbial to describe the relation. I am not sure: is it worthwhile for reconciling `ns1:hasRole`?
