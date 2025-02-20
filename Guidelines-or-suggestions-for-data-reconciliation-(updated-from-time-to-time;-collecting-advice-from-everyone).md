@@ -194,3 +194,15 @@ http://www.w3.org/2002/07/owl#sameAs	http://instancea_wiki/
 http://property/	http://instanceb_local/
 
 * Refer to https://github.com/DDMAL/linkedmusic-datalake/issues/100
+
+#### 7.3 About a property nested in another property
+Here is a case from RISM, with the original data including blank nodes:
+```
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ns1: <https://rism.online/api/v1#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+<https://rism.online/sources/1000000001> a ns1:Source ;
+ns1:hasRelationship [ dcterms:relation <https://rism.online/people/40005939> ;
+                      ns1:hasRole <http://id.loc.gov/vocabulary/relators/arr> ] .
+```
+The `ns1:hasRole` serves as an adverbial to describe the relation. I am not sure if it's worthwhile for reconciliation.
