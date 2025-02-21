@@ -90,6 +90,8 @@ Issue to be discussed: Should we reconcile the type for the property values?
 > At present, seemingly we don't have to. But If we do that, there will be a more comprehensive ontology including `rdfs:domain` and `rdfs:range` for every property, which may be helpful for natural language question to SPARQL.
 #### 1.2 P
 (1) Reconciliation for Properties can only be done manually.
+> It's advised that in addition to the reference to the literal description of the property, the reconciliation for a property should also refer to the comparison of the `rdfs:domain` & `rdfs:range` between both the local property and the targeted property of Wikidata.
+
 (2) Reconciliation for Property values can be mostly done automatically on OpenRefine.
 ##### 1.2.0 About `rdfs:label`
 Some properties[such as name(wdt:P2561), title(wdt:title)] are basically similar to `rdfs:label`, which is preferably recommended for the convenience of LLM2SPARQL.
