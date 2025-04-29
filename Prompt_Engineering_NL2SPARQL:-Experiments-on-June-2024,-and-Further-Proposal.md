@@ -95,9 +95,17 @@ I took numerous trials on the context by adding little by little--guidance, inst
 
 
 ## 2.Secondary Suggestion for Refinement/ Future TODO
-### 2.0 Keep on trying over different databases like including MusicBrainz. Use high level GPT.
+### 2.0 Keep on trying over different databases like including MusicBrainz. Use high level GPT (As of April 2025, Claude 3.7 is greatly recommended)
+
 ### 2.1 We can use a “iteration” approach to prompt GPT to persist in generation of SPARQL ultimately with correct syntax and yielding expected results rather than yielding errors. The goal is to obtain at least one right result or or similarly right ones.
-### 2.2 We can prompt GPT to generate “relation patterns” or ontology for a database being queiried against, and determine the weights of properties and even classes--that is to simultaneously extract a sub-graph of schema corresponding to any arbitrary natural language question, so as to generate more accurate SPARQL. Additionally we can illustrate examples to instruct it. In fact, we have the capability to utilize certain tools to analyze the structure of Wikidata comprehensively.
+
+### 2.2 We can prompt GPT to generate “relation patterns” or ontology for a database being queried against, and determine the weights of properties and even classes--that is to simultaneously extract a **sub-graph of schema** (subgraph of ontology) corresponding to any arbitrary natural language question, so as to generate more accurate SPARQL. Additionally we can illustrate examples to instruct it. In fact, we have the capability to utilize certain tools to analyze the structure of Wikidata comprehensively.
+For the method of sub-graph of schema, please refer to https://github.com/DDMAL/linkedmusic-queries
+
 ### 2.3 We be inspired by recommendation algorithm--in case there is not exact answer for a particular question. Anyway it’s better to feed back sth. instead of nothing.
+Please refer to https://github.com/DDMAL/linkedmusic-queries/blob/main/ChineseTraditionalMusicKnowledgeBase/NLQ2SPARQLworkflow/2_subGraphAssemblyFromOntology_3_SPARQLgeneration.py where a "ontology-based recommendation" is trialed.
+
 ### 2.4 Use data Visualization so as the user can navigate better.
-### 2.5 Otherwise, we can apply for adding-properties onto Wiki. 
+Especially in regard of visualization of network analysis.
+
+### 2.5 Otherwise, we can apply for adding-properties onto Wiki.
