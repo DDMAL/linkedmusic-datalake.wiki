@@ -100,7 +100,7 @@ I took numerous trials on the context by adding little by little--guidance, inst
 ### 2.1 We can use a “iteration” approach to prompt GPT to persist in generation of SPARQL ultimately with correct syntax and yielding expected results rather than yielding errors. The goal is to obtain at least one right result or or similarly right ones.
 
 ### 2.2 We can prompt GPT to generate “relation patterns” or ontology for a database being queried against, and determine the weights of properties and even classes--that is to simultaneously extract a **sub-graph of schema** (subgraph of ontology) corresponding to any arbitrary natural language question, so as to generate more accurate SPARQL. Additionally we can illustrate examples to instruct it. In fact, we have the capability to utilize certain tools to analyze the structure of Wikidata comprehensively.
-For the method of sub-graph of schema, please refer to https://github.com/DDMAL/linkedmusic-queries
+For the method of sub-graph of schema, please refer to https://github.com/DDMAL/linkedmusic-queries.
 
 ### 2.3 We be inspired by recommendation algorithm--in case there is not exact answer for a particular question. Anyway it’s better to feed back sth. instead of nothing.
 Please refer to https://github.com/DDMAL/linkedmusic-queries/blob/main/ChineseTraditionalMusicKnowledgeBase/NLQ2SPARQLworkflow/2_subGraphAssemblyFromOntology_3_SPARQLgeneration.py where a "ontology-based recommendation" is trialed.
