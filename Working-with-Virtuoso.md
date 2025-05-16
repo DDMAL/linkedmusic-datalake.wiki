@@ -10,3 +10,4 @@ These are some notes for the future developers of LinkedMusic.
 ### Quirks
 - Documentations on their website might be outdated or incomplete. If you come into a road block, make sure to ask the developers on their GitHub. 
 - I also came across deprecated Virtuoso add-ons, or a problem they said they fix in a release but actually did not. Again, ask them.
+- Role-less users can only log in via isql (command line). So, when making new users, make sure to assign them a role.
