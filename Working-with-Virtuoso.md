@@ -11,3 +11,6 @@ These are some notes for the future developers of LinkedMusic.
 - Documentations on their website might be outdated or incomplete. If you come into a road block, make sure to ask the developers on their GitHub. 
 - I also came across deprecated Virtuoso add-ons, or a problem they said they fix in a release but actually did not. Again, ask them.
 - Role-less users can only log in via isql (command line). So, when making new users, make sure to assign them a role.
+
+### Common Issues
+- Virtuoso Conductor 502 Bad Gateway: See [#292](https://github.com/DDMAL/linkedmusic-datalake/issues/292)
