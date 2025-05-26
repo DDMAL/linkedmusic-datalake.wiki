@@ -13,4 +13,4 @@ These are some notes for the future developers of LinkedMusic.
 - Role-less users can only log in via isql (command line). So, when making new users, make sure to assign them a role.
 
 ### Common Issues
-- Virtuoso Conductor 502 Bad Gateway: See [#292](https://github.com/DDMAL/linkedmusic-datalake/issues/292)
+- Virtuoso Conductor 502 Bad Gateway: See [#292](https://github.com/DDMAL/linkedmusic-datalake/issues/292#issuecomment-2910200383)
