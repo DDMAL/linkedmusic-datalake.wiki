@@ -19,7 +19,7 @@ This Home page explains the purpose of LinkedMusic and shows how the Wiki is org
 
 ### The Challenge of Scattered Metadata
 
-Today, music metadata is stored in over a hundred independent databases like [MusicBrainz](https://musicbrainz.org/), [RISM](https://rism.info/), [TheSession](https://thesession.org/), university archives, and more. Each system has its own set of fields, unique identifiers, and access methods. As a result:
+Today, music metadata is stored in over a hundred independent databases like [MusicBrainz](https://musicbrainz.org/), [RISM](https://rism.info/), [TheSession](https://thesession.org/), university archives, and more. Each system has its own set of fields, unique identifiers, and access methods. As a result, musicologists wanting to conduct in-depth research face a number of challenges:
 
 * **Fragmented Research**: Scholars must switch between many interfaces and manually combine results to comprehensively study a single composer or piece.
 * **Varying Standards**: Different naming conventions (e.g., “Mozart, W\.A.” vs. “Wolfgang Amadeus Mozart”) and data formats cause confusion and mismatches.
