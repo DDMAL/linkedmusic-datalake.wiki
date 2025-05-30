@@ -17,7 +17,8 @@ This Home page explains the purpose of LinkedMusic and shows how the Wiki is org
 
 ## Completed Work
 
-Currently, we have finished reconciling the following databases to Wikidata, and have exported them to RDF:
+Currently, we have finished reconciling the following databases to Wikidata:
+* [**RISM**](https://rism.info/)
 * [**DIAMM**](https://www.diamm.ac.uk/)
 * [**TheSession**](https://thesession.org/)
 * [**SIMSSA Database**](https://db.simssa.ca/)
