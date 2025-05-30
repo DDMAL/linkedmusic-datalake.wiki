@@ -15,6 +15,29 @@ This Home page explains the purpose of LinkedMusic and shows how the Wiki is org
 * **Export & Loading**: How we export reconciled data in RDF formats (Turtle, RDF/XML) and load it into our Virtuoso quad store.
 * **Querying**: Future plans for querying the database via our SPARQL endpoint and how we plan to use LLMs to convert natural language queries to SPARQL (NLQ2SPARQL)
 
+## Completed Work
+
+Currently, we have finished reconciling the following databases to Wikidata, and have exported them to RDF:
+* [**DIAMM**](https://www.diamm.ac.uk/)
+* [**TheSession**](https://thesession.org/)
+* [**SIMSSA Database**](https://db.simssa.ca/)
+
+In-progress:
+* [**MusicBrainz**](https://musicbrainz.org/)
+* [**CantusDB**](https://cantusdatabase.org/)
+* [**The Global Jukebox**](https://theglobaljukebox.org/)
+* [**Dig That Lick 1000**](https://dig-that-lick.eecs.qmul.ac.uk/)
+* [**Weimar Jazz Database**](https://jazzomat.hfm-weimar.de/dbformat/dboverview.html)
+
+Near future:
+* [**AcousticBrainz**](https://acousticbrainz.org/)
+* [**CritiqueBrainz**](https://critiquebrainz.org/)
+* [**ListenBrainz**](https://listenbrainz.org/)
+* [**Covert Art Archive**](https://coverartarchive.org/)
+* [**Digital Analysis of Chant Transmission**](https://dact-chant.ca/)
+
+For a more detailed outline of future work, see the [Future Work](https://github.com/DDMAL/linkedmusic-datalake/wiki/Future-Work) Wiki page.
+
 ## Why LinkedMusic?
 
 ### The Challenge of Scattered Metadata
