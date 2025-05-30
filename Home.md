@@ -1,6 +1,6 @@
 ## What is LinkedMusic?
 
-Welcome to **LinkedMusic**, an open-source platform that combines detailed music metadata from many different databases into one searchable graph. It collects information about musical works, performances, recordings, composers, performers, and much more from various online databases and converts them into a unified RDF-based structure. This means you can access and explore relationships, history, and annotations across all these sources through a single endpoint.
+Welcome to the Wiki for [**LinkedMusic**](https://linkedmusic.ca/), an open-source platform that combines detailed music metadata from many different databases into one searchable graph. It collects information about musical works, performances, recordings, composers, performers, and much more from various online databases and converts them into a unified RDF-based structure. This means you can access and explore relationships, history, and annotations across all these sources through a single endpoint.
 
 To link our data, we reconcile entities to [**Wikidata**](https://www.wikidata.org/wiki/Wikidata:Main_Page) using [**OpenRefine**](https://openrefine.org/). Finally, all reconciled RDF data is loaded into a [**Virtuoso**](https://virtuoso.openlinksw.com/) quad store, providing robust SPARQL querying performance and graph management. Eventually, this graph will be queried using a Large Language Model-based (LLM) interface, which will convert user inputs to a SPARQL query.
 
