@@ -73,7 +73,7 @@ ISQL is a powerful tool for interacting with the OpenLink Virtuoso database. It 
 
 # Uploading CSV Data to Virtuoso with ISQL
 
-This process will likely change when we switch to using the bulk RDF loader instead ([#312](https://github.com/DDMAL/linkedmusic-datalake/issues/312)).
+This process will likely change when we switch to using the bulk RDF loader instead ([#312](https://github.com/DDMAL/linkedmusic-datalake/issues/312)). This section was written by ChatGPT o4-mini.
 
 ### 1. Environment Overview
 
