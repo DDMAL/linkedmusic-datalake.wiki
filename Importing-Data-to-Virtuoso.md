@@ -16,3 +16,5 @@
 ### 1. Uploading to Virtuoso from Local
 
 First, you will need to upload your data to the `/srv/webapps/virtuoso/my_virtdb/data/` directory on Virtuoso. In the docker container, this folder is visible at `/database/data`. 
+
+### TODO: Finish documentation (See [#315](https://github.com/DDMAL/linkedmusic-datalake/issues/315))
