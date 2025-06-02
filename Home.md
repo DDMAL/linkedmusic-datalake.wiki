@@ -6,7 +6,7 @@ To link our data, we reconcile entities to [**Wikidata**](https://www.wikidata.o
 
 Currently, we have a staging Virtuoso instance running at [https://virtuoso.staging.simssa.ca/](https://virtuoso.staging.simssa.ca/). A [McGill VPN](https://www.mcgill.ca/it/files/it/channels/attach/working_remotely_setup_guide.pdf) is required to access the site remotely.
 
-## Structure of This Wiki (UNDER CONSTRUCTION)
+## [UNDER CONSTRUCTION] Structure of This Wiki
 
 This Home page explains the purpose of LinkedMusic and shows how the Wiki is organized. The following pages cover each part of our process in more depth:
 
