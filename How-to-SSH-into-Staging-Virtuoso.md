@@ -1,12 +1,9 @@
-Sometimes, you need to access staging virtuoso's internal folder, where the input/output files are stored, so you need to get to the Terminal for it. 
+[This guide](https://wiki.internal.simssa.ca/wiki/Network#SSH_Configurations) in the DDMAL Wiki provides step-by-step instructions to SSH into all of our servers. Note that you will need a [McGill VPN](https://www.mcgill.ca/it/files/it/channels/attach/working_remotely_setup_guide.pdf) to access the DDMAL Wiki **and** SSH into our servers if you are not connected to McGill Wi-Fi.
 
-1. Make sure under the home directory, there is an invisible folder ".ssh" and its child-file named "config":
-![image](https://github.com/user-attachments/assets/b6e20508-d8ba-4822-87d2-71144f7a9077)
+Once everything is set up, you can connect with:
 
-2. In your own computer, execute `ssh ddmal.stage.virtuoso`
-![image](https://github.com/user-attachments/assets/6ed5c9b1-1790-41c9-861a-644e3aadb56d)
---As you can see in the screenshot, there is a list of "ansible anthony david...junjun...". For example, `cd junjun` and go to the tmp4 folder, you may find the linked data files stored there.
+```
+ssh ddmal.staging_virtuoso
+```
 
-3. Regarding how to unload a local RDF files to ...
-
-Please also refer to "HowToRunSSH_forStagingOfVirtuoso_docs.txt".
+Note that some people configure it to `ssh ddmal.stage.virtuoso`.
