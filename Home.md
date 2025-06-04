@@ -34,7 +34,7 @@ Near future:
 * [**AcousticBrainz**](https://acousticbrainz.org/)
 * [**CritiqueBrainz**](https://critiquebrainz.org/)
 * [**ListenBrainz**](https://listenbrainz.org/)
-* [**Covert Art Archive**](https://coverartarchive.org/)
+* [**Cover Art Archive**](https://coverartarchive.org/)
 * [**Digital Analysis of Chant Transmission**](https://dact-chant.ca/)
 
 For a more detailed outline of future work, see the [Future Work](https://github.com/DDMAL/linkedmusic-datalake/wiki/Future-Work) Wiki page.
