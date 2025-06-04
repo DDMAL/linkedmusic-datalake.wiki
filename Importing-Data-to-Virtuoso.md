@@ -169,6 +169,6 @@ This could happen for a number of reasons. However, it means that no RDF files w
 
 # Future Work
 
-* There is a way to load `.csv` files instead of RDF directly. However, as of 4 June 2025, Liam has not investigated how to do this (see [#319](https://github.com/DDMAL/linkedmusic-datalake/issues/319)).
+* There is a way to load `.csv` files instead of RDF directly. However, as of 4 June 2025, Liam has not investigated how to do this (see [#294](https://github.com/DDMAL/linkedmusic-datalake/issues/294) and [#319](https://github.com/DDMAL/linkedmusic-datalake/issues/319)).
 
 * We should find a way to do the entire data import process without needing `sudo` so that less-experienced users can still upload data to Virtuoso (see [#317](https://github.com/DDMAL/linkedmusic-datalake/issues/317)). For Docker permissions, we may be able to use Docker groups. a `dba` admin user (Liam, Dylan, Hanwen) can make a Docker group, then add users with `sudo usermod -aG docker <username>`.
