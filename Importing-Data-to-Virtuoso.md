@@ -1,15 +1,10 @@
-## NOTICE: This page is under construction.
-
-# Using the Bulk Loader
-
-### Overview
-This document shows how to:
+# Overview
+This document shows how to use the bulk loader to:
 1. Prepare your host folders and Virtuoso container
-2. Whitelist the import paths in `virtuoso.ini`
-3. Transfer RDF files (Turtle `.ttl`) from your local machine into two separate subfolders
-4. Create per-folder `.graph` files to assign each set of TTLs to its own graph IRI
-5. Use `isql` to register and bulk-load each subfolder into Virtuoso
-6. Verify that both graphs contain data
+2. Transfer RDF files (i.e., Turtle `.ttl`) from your local machine to Virtuoso
+3. Create per-folder `.graph` files to assign each set of TTLs to its own graph IRI
+4. Use `isql` to register and bulk-load each subfolder into Virtuoso
+5. Verify that both graphs contain data
 
 
 We will be following the process outlined in [this guide](https://vos.openlinksw.com/owiki/wiki/VOS/VirtBulkRDFLoader), which describes how to use Virtuoso's bulk loader for data import. Note that it requires the data to already be in one of the following RDF formats:
@@ -25,22 +20,155 @@ We will be following the process outlined in [this guide](https://vos.openlinksw
 
 For this project, we are currently mainly using `.ttl` for its efficiency, readablility, and general ease-of-use.
 
-### 1. Docker Permissions
+## 1. Docker Permissions
 
-First, you will need Docker permissions to add to the database. The easiest way is for a `dba` admin user (Liam, Dylan, Hanwen) to add you to the Docker group. They should run this command (Note: this process still needs to be tested (see [#317](https://github.com/DDMAL/linkedmusic-datalake/issues/317)):
+First, you will need Docker permission to add to the database. You can verify this by running `docker ps`. Alternatively, if you have `sudo` permissions, you can prepend `sudo` to your Docker commands to run them (use with extreme caution).
 
-`sudo usermod -aG docker <username>`
+## 2. Create and Organize Host Directories
 
-You can verify your Docker permissions by running `docker ps`. Alternatively, if you have `sudo` permissions, you can prepend `sudo` to your Docker commands to run them (use with extreme caution).
+Next, SSH into the Virtuoso server (see [How to SSH into Staging Virtuoso](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-SSH-into-Staging-Virtuoso)).
 
-### 2. Create and Organize Host Directories
+Then, create a new directory under `/srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>` with:
 
-Next, SSH into the Virtuoso server (see [How to SSH into Staging Virtuoso](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-SSH-into-Staging-Virtuoso).
+```
+sudo mkdir -p /srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
+sudo chown -R $USER:$USER /srv/webapps/virtuoso/my_virtdb/data
+```
 
-### TODO: Finish documentation (See [#315](https://github.com/DDMAL/linkedmusic-datalake/issues/315))
+Remember to replace <NEW_DATABASE_NAME> with the name of your new database, and as always, be very cautious when using `sudo`!
 
-### 3. Uploading to Virtuoso from Local
+## 3. Transfer RDF Files from Local Machine
 
-Next, you will need to upload your data to the `/srv/webapps/virtuoso/my_virtdb/data/` directory on Virtuoso. In the docker container, this folder is visible at `/database/data`. 
+Next, from your **local machine** (i.e., Terminal), use `rsync` or `scp` to transfer your RDF files from your local machine to Virtuoso. The data are located in the `/srv/webapps/virtuoso/my_virtdb/data/` directory. In the docker container, this folder is visible at `/database/data`. 
 
-### TODO: Finish documentation (See [#315](https://github.com/DDMAL/linkedmusic-datalake/issues/315))
+```
+rsync -avz -e ssh \
+  "LOCAL_PATH_TO_DATA" \
+  ddmal.staging_virtuoso:/srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
+```
+
+Then, confirm it's on the server.
+
+```
+ssh ddmal.staging_virtuoso
+ls /srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
+```
+
+## 4. Create Per-Folder `.graph` Files
+
+Virtuoso uses `.graph` files to assign uploaded data to its target graph IRI.
+
+```
+nano /srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>/global.graph
+```
+
+Then, paste the link to the homepage of the new database. Make sure there are no extra spaces or newlines. For example, for DIAMM, this would be:
+
+```
+https://www.diamm.ac.uk/
+```
+
+When you run the bulk loader, it will by default look for a `global.graph` file in the same directory as the data and assign the `global.graph` file's IRI to all data found in that directory. If you would like to override this default, you can create a separate `.graph` file. For example, if you have `SAMPLE_SPECIAL_DATA.ttl`, you can make a `SAMPLE_SPECIAL_DATA.ttl.graph` file and specify a different IRI in that `.graph` file. Ensure that the names of the files are identical except for the `.graph` file extension.
+
+## 5. Run the Bulk Loader
+
+1. Enter the `isql` shell. Note that your account will need `dba` permissions. Contact Liam, Dylan, or Hanwen for access.
+
+```
+sudo docker exec -it my_virtdb isql 1111 <YourDBAUsername> <YourDBAPassword>
+```
+
+2. Register the new data. If you get "Access denied," see [Troubleshooting](#troubleshooting).
+
+```
+ld_dir(
+  '/database/data/<NEW_DATABASE_NAME>',  -- container path
+  '*.ttl',                               -- match all TTLs in that folder (replace with desired extension)
+  NULL                                   -- NULL ⇒ look for <NEW_DATABASE_NAME>.ttl.graph
+);
+```
+
+3. Run the bulk loader
+
+```
+rdf_loader_run();
+```
+
+4. Verify the status of the new database
+
+```
+SELECT ll_file, ll_graph, ll_state, ll_error
+  FROM DB.DBA.load_list
+ WHERE ll_file LIKE '%/<NEW_DATABASE_NAME>/%';
+```
+
+5. Commit loaded triples
+
+```
+checkpoint;
+```
+
+## 6. Verify Graph Contents with SPARQL
+
+At the `SQL>` prompt, run the following. Remember to replace both `<NEW_DATABASE_NAME>` and `<GRAPH_IRI>`.
+
+```
+SPARQL
+  SELECT (COUNT(*) AS ?<NEW_DATABASE_NAME>Count)
+    WHERE { GRAPH <GRAPH_IRI> { ?s ?p ?o } };
+```
+
+For example, for DIAMM, this would be:
+
+```
+SPARQL
+  SELECT (COUNT(*) AS ?diammCount)
+    WHERE { GRAPH <https://www.diamm.ac.uk/> { ?s ?p ?o } };
+```
+
+You should see a non-zero number representing the number of triples in your new database.
+
+# Troubleshooting
+
+- ### "Access denied" when running `ld_dir()`
+
+This is likely because Virtuoso restricts directories via `DirsAllowed`. To fix it, you need to modify `virtuoso.ini` on the host.
+
+```
+sudo -i
+nano /srv/webapps/virtuoso/my_virtdb/virtuoso.ini
+```
+
+Find the `[Parameters]` section and make sure it has:
+
+```
+[Parameters]
+  ...
+  DirsAllowed = ., ../vad, /usr/share/proj, /database, /database/data
+  ...
+```
+
+Save (`Ctrl+O`, `Enter`, `Ctrl+X`) and restart the Docker container:
+
+```
+sudo docker restart my_virtdb
+```
+
+If this still doesn't work, try whitelisting `my_virtdb` instead:
+
+```
+[Parameters]
+  ...
+  DirsAllowed = ., ../vad, /usr/share/proj, /`my_virtdb`, /`my_virtdb`/data
+  ...
+```
+
+- ### Number of triples is zero when running `DB.DBA.load_list`
+
+This could happen for a number of reasons. However, it means that no RDF files were registered. Double check that your `.graph` files are not missing, misnamed, or in the wrong place. The filenames must either be <NEW_DATABASE_NAME>.<EXTENSION>.graph (i.e., `musicbrainz.ttl.graph`) for per-file `.graph` loading, or you must have a single `global.graph` file in the root directory for your new database.
+
+# Future Work
+
+* There is a way to load `.csv` files instead of RDF directly. However, as of 4 June 2025, Liam has not investigated how to do this (see [#319](https://github.com/DDMAL/linkedmusic-datalake/issues/319)).
+
+* We should find a way to do the entire data import process without needing `sudo` so that less-experienced users can still upload data to Virtuoso (see [#317](https://github.com/DDMAL/linkedmusic-datalake/issues/317)). For Docker permissions, we may be able to use Docker groups. a `dba` admin user (Liam, Dylan, Hanwen) can make a Docker group, then add users with `sudo usermod -aG docker <username>`.
