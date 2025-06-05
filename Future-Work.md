@@ -4,6 +4,8 @@ Currently, we have plans to add the following databases:
 * [**ListenBrainz**](https://listenbrainz.org/)
 * [**Covert Art Archive**](https://coverartarchive.org/)
 * [**Digital Analysis of Chant Transmission**](https://dact-chant.ca/)
+* [**Printed Sacred Music Database**](http://www.printed-sacred-music.org/)
+* [**Renaissance Liturgical Imprints: A Census**](https://quod.lib.umich.edu/r/relics/)
 
 Additionally, we have the following tasks:
 * Store data in Virtuoso and write the corresponding documentation
