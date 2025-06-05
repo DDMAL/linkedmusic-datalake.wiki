@@ -26,7 +26,7 @@ First, you will need Docker permission to add to the database. You can verify th
 
 ## 2. Create and Organize Host Directories
 
-Next, SSH into the Virtuoso server (see [How to SSH into Staging Virtuoso](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-SSH-into-Staging-Virtuoso)).
+Next, SSH into the Virtuoso server (see [How to SSH into Virtuoso](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-SSH-into-Virtuoso)).
 
 Then, create a new directory under `/srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>` with:
 
@@ -39,20 +39,22 @@ Remember to replace <NEW_DATABASE_NAME> with the name of your new database, and 
 
 ## 3. Transfer RDF Files from Local Machine
 
-Next, from your **local machine** (i.e., Terminal), use `rsync` or `scp` to transfer your RDF files from your local machine to Virtuoso. The data are located in the `/srv/webapps/virtuoso/my_virtdb/data/` directory. In the docker container, this folder is visible at `/database/data`. 
+Next, from your **local machine** (i.e., Terminal), use `rsync` or `scp` to transfer your RDF files from your local machine to Virtuoso. The data are located in the `/srv/webapps/virtuoso/my_virtdb/data/` directory. In the docker container, this folder is visible at `/database/data`. Remember to switch `ddmal.prod_virtuoso` to `ddmal.staging_virtuoso` for the staging server.
 
 ```
 rsync -avz -e ssh \
   "LOCAL_PATH_TO_DATA" \
-  ddmal.staging_virtuoso:/srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
+  ddmal.prod_virtuoso:/srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
 
 Then, confirm it's on the server.
 
 ```
-ssh ddmal.staging_virtuoso
+ssh ddmal.prod_virtuoso
 ls /srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
+
+Again, switch `ddmal.prod_virtuoso` to `ddmal.staging_virtuoso` for the staging server.
 
 ## 4. Create Per-Folder `.graph` Files
 
@@ -167,7 +169,7 @@ If this still doesn't work, try whitelisting `my_virtdb` instead:
 
 - ### Number of triples is zero when running `DB.DBA.load_list`
 
-This could happen for a number of reasons. However, it means that no RDF files were registered. Double check that your `.graph` files are not missing, misnamed, or in the wrong place. The filenames must either be <NEW_DATABASE_NAME>.<EXTENSION>.graph (i.e., `musicbrainz.ttl.graph`) for per-file `.graph` loading, or you must have a single `global.graph` file in the root directory for your new database.
+This could happen for a number of reasons. However, it means that no RDF files were registered. Double check that your `.graph` files are not missing, misnamed, or in the wrong place. The filenames must either be `<NEW_DATABASE_NAME>.<EXTENSION>.graph` (i.e., `musicbrainz.ttl.graph`) for per-file `.graph` loading, or you must have a single `global.graph` file in the root directory for your new database.
 
 # Future Work
 
