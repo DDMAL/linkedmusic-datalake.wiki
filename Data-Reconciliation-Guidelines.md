@@ -1,5 +1,3 @@
-# Schema Reconciliation Guide
-
 ## 1. Overview of Schema Considerations
 
 When reconciling data from CSV files, we lack a unified view of the underlying schema. This makes it essential to:
@@ -120,11 +118,6 @@ When mapping local entities and properties to Wikidata, follow these guidelines:
 * Some local properties essentially duplicate `rdfs:label` (e.g., "name," "title"). It is often simpler to map them directly to `rdfs:label` instead of a specialized property.
 * Benefit: LLM-driven SPARQL generation (LLM2SPARQL) often expects labels to be under `rdfs:label`.
 
-### 6.4 Avoiding "Super Nodes"
-
-* Overly generic nodes—where thousands of items link through the same property—can slow queries and complicate reconciliation.
-* Balance completeness with query performance. See discussion: https://github.com/DDMAL/linkedmusic-datalake/discussions/205
-
 ## 7. Leveraging Wikidata:WikiProject Music
 
 Consult the [Wikidata:WikiProject Music](https://www.wikidata.org/wiki/Wikidata:WikiProject_Music) page for:
@@ -173,7 +166,7 @@ Some sources (e.g., RISM) embed details in blank nodes. Example:
   1. A standalone property on an intermediate node, or
   2. A nested structure that remains within the blank node.
 
-Record your choice and document reasoning in the reconciliation sheet.
+Record your choice and document reasoning in your database's [documentation folder](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc).
 
 ### 9.2 Exact Matches and `owl:sameAs`
 
@@ -197,18 +190,7 @@ INSERT {
 * When querying with reasoning (`DEFINE input:same-as "yes"`), you will retrieve inferred triples from both direct and `owl:sameAs` relationships.
 * See [Issue #100](https://github.com/DDMAL/linkedmusic-datalake/issues/100) for details.
 
-## 10. Guidelines for Generating SPARQL with LLMs
-
-* **Explicitly check for IRIs** when filtering object properties:
-
-  ```sparql
-  FILTER(isIRI(?performer))
-  ```
-
-* **Verify property types** (object vs. data) to prevent runtime errors or timeouts.
-* **Reference context**: Always inspect how Wikidata uses a property (subject → property → object) and what classes appear in the context.
-
-## 11. Documentation and Audit Trail
+## 10. Documentation and Audit Trail
 
 Maintain clear documentation for all reconciliation decisions:
 
