@@ -18,7 +18,7 @@ We will be following the process outlined in [this guide](https://vos.openlinksw
 * `.ttl` –	[Turtle](http://dbpedia.org/resource/Turtle_(syntax))
 * `.xml` –	[RDF/XML](http://dbpedia.org/resource/RDF/XML)
 
-For this project, we are currently mainly using `.ttl` for its efficiency, readablility, and general ease-of-use.
+For this project, we are currently mainly using `.ttl` for its general ease-of-use, although other formats have not been extensively tested.
 
 ## 1. Docker Permissions
 
