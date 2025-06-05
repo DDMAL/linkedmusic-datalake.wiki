@@ -75,8 +75,10 @@ When you run the bulk loader, it will by default look for a `global.graph` file 
 1. Enter the `isql` shell. Note that your account will need `dba` permissions. Contact Liam, Dylan, or Hanwen for access.
 
 ```
-sudo docker exec -it my_virtdb isql 1111 <YourDBAUsername> <YourDBAPassword>
+sudo docker exec -it my_virtdb isql 1111 <YourDBAUsername>
 ```
+
+Then enter your password.
 
 2. Register the new data. If you get "Access denied," see [Troubleshooting](#troubleshooting).
 
