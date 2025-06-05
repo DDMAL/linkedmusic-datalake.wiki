@@ -1,3 +1,5 @@
+*For database-specific documentation, see the [documentation folder](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc) in the repo.*
+
 ## 1. Overview of Schema Considerations
 
 When reconciling data from CSV files, we lack a unified view of the underlying schema. This makes it essential to:
