@@ -86,8 +86,7 @@ When mapping local entities and properties to Wikidata, follow these guidelines:
 
 ### 5.2 Choose Preferred Wikidata Item
 
-* **When multiple candidates match**: Pick the one with the smaller Q-ID. Lower IDs tend to be more widely used and stable.
-* **Log manual mappings**: Maintain a spreadsheet of local IDs → Wikidata Q-IDs, especially for items reconciled manually.
+For the initial data ingestion phase, do **NOT** spend more than ~1 minute on any single item. If the correct entity is not immediately apparent, leave the entry as a string literal, but document the item. You should have a running document of unclear entities. These will be investigated more thoroughly at a later stage. If you end up making a judgement call, you should record this as well. It may be useful to keep in mind that when multiple candidates match, the Q-ID that's more widely used and more stable tends to be correct. This is often the smaller Q-ID.
 
 ### 5.3 Record Keeping
 
