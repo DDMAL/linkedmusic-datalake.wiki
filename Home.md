@@ -36,6 +36,8 @@ Near future:
 * [**ListenBrainz**](https://listenbrainz.org/)
 * [**Cover Art Archive**](https://coverartarchive.org/)
 * [**Digital Analysis of Chant Transmission**](https://dact-chant.ca/)
+* [**Printed Sacred Music Database**](http://www.printed-sacred-music.org/)
+* [**Renaissance Liturgical Imprints: A Census**](https://quod.lib.umich.edu/r/relics/)
 
 For a more detailed outline of future work, see the [Future Work](https://github.com/DDMAL/linkedmusic-datalake/wiki/Future-Work) Wiki page.
 
