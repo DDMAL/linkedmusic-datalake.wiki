@@ -20,13 +20,13 @@ We will be following the process outlined in [this guide](https://vos.openlinksw
 
 For this project, we are currently mainly using `.ttl` for its general ease-of-use, although other formats have not been extensively tested.
 
-## 1. Docker Permissions
+## 1. SSH into Virtuoso and Verify Docker Permissions
 
-First, you will need Docker permission to add to the database. You can verify this by running `docker ps`. Alternatively, if you have `sudo` permissions, you can prepend `sudo` to your Docker commands to run them (use with extreme caution).
+First, SSH into the Virtuoso server (see [How to SSH into Virtuoso](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-SSH-into-Virtuoso)).
+
+Next, you will need Docker permission to add to the database. You can verify this by running `docker ps`. Alternatively, if you have `sudo` permissions, you can prepend `sudo` to your Docker commands to run them (use with extreme caution).
 
 ## 2. Create and Organize Host Directories
-
-Next, SSH into the Virtuoso server (see [How to SSH into Virtuoso](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-SSH-into-Virtuoso)).
 
 Then, create a new directory under `/srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>` with:
 
