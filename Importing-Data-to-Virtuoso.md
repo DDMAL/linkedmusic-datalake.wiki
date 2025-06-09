@@ -57,6 +57,15 @@ rsync -avz -e ssh \
   ddmal.prod_virtuoso:/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
 
+Note, you may need to add `--rsync-path="sudo rsync"` if it says you don't have the right permissions.
+
+```
+rsync -avz -e ssh \
+  "LOCAL_PATH_TO_DATA" \
+  --rsync-path="sudo rsync" \
+  ddmal.prod_virtuoso:/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
+```
+
 Then, confirm it's on the server.
 
 ```
@@ -167,6 +176,15 @@ Next, from your **local machine** (i.e., Terminal), use `rsync` or `scp` to tran
 ```
 rsync -avz -e ssh \
   "LOCAL_PATH_TO_DATA" \
+  ddmal.staging_virtuoso:/srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
+```
+
+Note, you may need to add `--rsync-path="sudo rsync"` if it says you don't have the right permissions.
+
+```
+rsync -avz -e ssh \
+  "LOCAL_PATH_TO_DATA" \
+  --rsync-path="sudo rsync" \
   ddmal.staging_virtuoso:/srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
 
