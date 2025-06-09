@@ -28,6 +28,7 @@ Next, you will need Docker permission to add to the database. You can verify thi
 
 ## 2. Create and Organize Host Directories
 
+### **Staging**
 Then, create a new directory under `/srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>` with:
 
 ```
@@ -35,7 +36,19 @@ sudo mkdir -p /srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 sudo chown -R $USER:$USER /srv/webapps/virtuoso/my_virtdb/data
 ```
 
-Remember to replace <NEW_DATABASE_NAME> with the name of your new database, and as always, be very cautious when using `sudo`!
+Remember to replace <NEW_DATABASE_NAME> with the name of your new database, and as always, be very cautious when using `sudo`! 
+
+### **Production**
+Create a new directory under `/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>` with:
+
+```
+sudo mkdir -p /srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
+sudo chown -R $USER:$USER /srv/virtuoso/my_virtdb/data
+```
+
+Remember to replace <NEW_DATABASE_NAME> with the name of your new database, and as always, be very cautious when using `sudo`! 
+
+Note: As of 9 June 2025, Liam is not sure why the directory structure is different on staging and production. This should be investigated. See [#347](https://github.com/DDMAL/linkedmusic-datalake/issues/347).
 
 ## 3. Transfer RDF Files from Local Machine
 
