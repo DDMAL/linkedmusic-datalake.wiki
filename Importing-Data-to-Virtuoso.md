@@ -6,6 +6,14 @@ This document shows how to use the bulk loader to:
 4. Use `isql` to register and bulk-load each subfolder into Virtuoso
 5. Verify that both graphs contain data
 
+## Table of Contents:
+* [Overview](#Overview)
+* [Production](#Production)
+* [Staging](#Staging)
+* [Troubleshooting](#Troubleshooting)
+* [Future Work](#Future-Work)
+
+This guide is divided in two sections. The first applies to the production server only. For staging, see the [Staging section](#Staging). Note: As of 9 June 2025, Liam is not sure why the directory structure is different on staging and production. This should be investigated. See [#347](https://github.com/DDMAL/linkedmusic-datalake/issues/347).
 
 We will be following the process outlined in [this guide](https://vos.openlinksw.com/owiki/wiki/VOS/VirtBulkRDFLoader), which describes how to use Virtuoso's bulk loader for data import. Note that it requires the data to already be in one of the following RDF formats:
 
@@ -19,6 +27,120 @@ We will be following the process outlined in [this guide](https://vos.openlinksw
 * `.xml` –	[RDF/XML](http://dbpedia.org/resource/RDF/XML)
 
 For this project, we are currently mainly using `.ttl` for its general ease-of-use, although other formats have not been extensively tested.
+
+# Production
+
+## 1. SSH into Virtuoso and Verify Docker Permissions
+
+First, SSH into the Virtuoso server (see [How to SSH into Virtuoso](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-SSH-into-Virtuoso)).
+
+Next, you will need Docker permission to add to the database. You can verify this by running `docker ps`. Alternatively, if you have `sudo` permissions, you can prepend `sudo` to your Docker commands to run them (use with extreme caution).
+
+## 2. Create and Organize Host Directories
+
+Create a new directory under `/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>` with:
+
+```
+sudo mkdir -p /srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
+sudo chown -R $USER:$USER /srv/virtuoso/my_virtdb/data
+```
+
+Remember to replace <NEW_DATABASE_NAME> with the name of your new database, and as always, be very cautious when using `sudo`! 
+
+## 3. Transfer RDF Files from Local Machine
+
+Next, from your **local machine** (i.e., Terminal), use `rsync` or `scp` to transfer your RDF files from your local machine to Virtuoso. The data are located in the `/srv/webapps/virtuoso/my_virtdb/data/` directory. In the docker container, this folder is visible at `/database/data`.
+
+```
+rsync -avz -e ssh \
+  "LOCAL_PATH_TO_DATA" \
+  ddmal.prod_virtuoso:/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
+```
+
+Then, confirm it's on the server.
+
+```
+ssh ddmal.prod_virtuoso
+ls /srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
+```
+
+## 4. Create Per-Folder `.graph` Files
+
+Virtuoso uses `.graph` files to assign uploaded data to its target graph IRI.
+
+```
+nano /srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>/global.graph
+```
+
+Then, paste the link to the homepage of the new database. Make sure there are no extra spaces or newlines. For example, for DIAMM, this would be:
+
+```
+https://www.diamm.ac.uk/
+```
+
+When you run the bulk loader, it will by default look for a `global.graph` file in the same directory as the data and assign the `global.graph` file's IRI to all data found in that directory. If you would like to override this default, you can create a separate `.graph` file. For example, if you have `SAMPLE_SPECIAL_DATA.ttl`, you can make a `SAMPLE_SPECIAL_DATA.ttl.graph` file and specify a different IRI in that `.graph` file. Ensure that the names of the files are identical except for the `.graph` file extension.
+
+## 5. Run the Bulk Loader
+
+1. Enter the `isql` shell. Note that your account will need `dba` permissions. Contact Liam, Dylan, or Hanwen for access.
+
+```
+sudo docker exec -it my_virtdb isql 1111 <YourDBAUsername>
+```
+
+Then enter your password.
+
+2. Register the new data. If you get "Access denied," see [Troubleshooting](#troubleshooting).
+
+```
+ld_dir(
+  '/database/data/<NEW_DATABASE_NAME>',  -- container path
+  '*.ttl',                               -- match all TTLs in that folder (replace with desired extension)
+  NULL                                   -- NULL ⇒ look for <NEW_DATABASE_NAME>.ttl.graph
+);
+```
+
+3. Run the bulk loader
+
+```
+rdf_loader_run();
+```
+
+4. Verify the status of the new database
+
+```
+SELECT ll_file, ll_graph, ll_state, ll_error
+  FROM DB.DBA.load_list
+ WHERE ll_file LIKE '%/<NEW_DATABASE_NAME>/%';
+```
+
+5. Commit loaded triples
+
+```
+checkpoint;
+```
+
+## 6. Verify Graph Contents with SPARQL
+
+At the `SQL>` prompt, run the following. Remember to replace both `<NEW_DATABASE_NAME>` and `<GRAPH_IRI>`.
+
+```
+SPARQL
+  SELECT (COUNT(*) AS ?<NEW_DATABASE_NAME>Count)
+    WHERE { GRAPH <GRAPH_IRI> { ?s ?p ?o } };
+```
+
+For example, for DIAMM, this would be:
+
+```
+SPARQL
+  SELECT (COUNT(*) AS ?diammCount)
+    WHERE { GRAPH <https://www.diamm.ac.uk/> { ?s ?p ?o } };
+```
+
+You should see a non-zero number representing the number of triples in your new database.
+
+# Staging
 
 ## 1. SSH into Virtuoso and Verify Docker Permissions
 
@@ -38,36 +160,22 @@ sudo chown -R $USER:$USER /srv/webapps/virtuoso/my_virtdb/data
 
 Remember to replace <NEW_DATABASE_NAME> with the name of your new database, and as always, be very cautious when using `sudo`! 
 
-### **Production**
-Create a new directory under `/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>` with:
-
-```
-sudo mkdir -p /srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
-sudo chown -R $USER:$USER /srv/virtuoso/my_virtdb/data
-```
-
-Remember to replace <NEW_DATABASE_NAME> with the name of your new database, and as always, be very cautious when using `sudo`! 
-
-Note: As of 9 June 2025, Liam is not sure why the directory structure is different on staging and production. This should be investigated. See [#347](https://github.com/DDMAL/linkedmusic-datalake/issues/347).
-
 ## 3. Transfer RDF Files from Local Machine
 
-Next, from your **local machine** (i.e., Terminal), use `rsync` or `scp` to transfer your RDF files from your local machine to Virtuoso. The data are located in the `/srv/webapps/virtuoso/my_virtdb/data/` directory. In the docker container, this folder is visible at `/database/data`. Remember to switch `ddmal.prod_virtuoso` to `ddmal.staging_virtuoso` for the staging server.
+Next, from your **local machine** (i.e., Terminal), use `rsync` or `scp` to transfer your RDF files from your local machine to Virtuoso. The data are located in the `/srv/webapps/virtuoso/my_virtdb/data/` directory. In the Docker container, this folder is visible at `/database/data`.
 
 ```
 rsync -avz -e ssh \
   "LOCAL_PATH_TO_DATA" \
-  ddmal.prod_virtuoso:/srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
+  ddmal.staging_virtuoso:/srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
 
 Then, confirm it's on the server.
 
 ```
-ssh ddmal.prod_virtuoso
+ssh ddmal.staging_virtuoso
 ls /srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
-
-Again, switch `ddmal.prod_virtuoso` to `ddmal.staging_virtuoso` for the staging server.
 
 ## 4. Create Per-Folder `.graph` Files
 
@@ -151,6 +259,13 @@ You should see a non-zero number representing the number of triples in your new 
 
 This is likely because Virtuoso restricts directories via `DirsAllowed`. To fix it, you need to modify `virtuoso.ini` on the host.
 
+### Production:
+```
+sudo -i
+nano /srv/virtuoso/my_virtdb/virtuoso.ini
+```
+
+### Staging:
 ```
 sudo -i
 nano /srv/webapps/virtuoso/my_virtdb/virtuoso.ini
