@@ -4,7 +4,7 @@
 - These guidelines were written after initial reconciliation exploration, and so any reconciliation done before the creations of these guidelines may not match all guidelines. Going forward, it is recommended to follow these guidelines for consistency.
 
 # OpenRefine Tips and Tricks
-> Note: Make sure you are in "rows" mode when reconciling!
+> Note: [Here is a good tutorial](https://youtu.be/sAS0_RQSmms?si=eN39Hd8qy3QNo65S) for OpenRefine reconciliation
 
 ## 1. Splitting columns
 - Determine how to split columns based off of the data type/predicate used, if possible
@@ -25,6 +25,7 @@
   - Name the column by using the original column name and adding "_original"
 
 ## 4. Choosing QIDs for reconciliation
+- Make sure you are in "rows" mode when reconciling!
 - Start with the most specific applicable category to reconcile against
 - If performing multiple passes, re-reconcile against only remaining unreconciled cells
   - Use `Reconcile > Facet > By judgment` and select "None" to filter for only unreconciled cells
