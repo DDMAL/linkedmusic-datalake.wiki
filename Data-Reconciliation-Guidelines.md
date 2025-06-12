@@ -1,6 +1,7 @@
 # General Notes
 - These guidelines were written with the main goal of creating a first pass of the datalake. As such, the focus is on broad, not thorough reconciliation.
 - Our current focus is on gathering as many databases as possible into our datalake, so focus on automatic over manual reconciliation.
+- These guidelines were written after initial reconciliation exploration, and so any reconciliation done before the creations of these guidelines may not match all guidelines. Going forward, it is recommended to follow these guidelines for consistency.
 
 # OpenRefine Tips and Tricks
 > Note: Make sure you are in "rows" mode when reconciling!
