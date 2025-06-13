@@ -102,7 +102,7 @@ Then enter your password.
 2. Register the new data. If you get "Access denied," see [Troubleshooting](#troubleshooting).
 
 ```
-ld_dir(
+DB.DBA.ld_dir(
   '/database/data/<NEW_DATABASE_NAME>',  -- container path
   '*.ttl',                               -- match all TTLs in that folder (replace with desired extension)
   NULL                                   -- NULL ⇒ look for <NEW_DATABASE_NAME>.ttl.graph
@@ -112,7 +112,7 @@ ld_dir(
 3. Run the bulk loader
 
 ```
-rdf_loader_run();
+DB.DBA.rdf_loader_run();
 ```
 
 4. Verify the status of the new database
