@@ -55,7 +55,7 @@ Remember to replace <NEW_DATABASE_NAME> with the name of your new database.
 
 ## 3. Transfer RDF Files from Local Machine
 
-Next, from your **local machine** (i.e., Terminal), use `rsync` or `scp` to transfer your RDF files from your local machine to Virtuoso. The data are located in the `/srv/webapps/virtuoso/my_virtdb/data/` directory. In the docker container, this folder is visible at `/database/data`.
+Next, from your **local machine** (i.e., Terminal), use `rsync` or `scp` to transfer your RDF files from your local machine to Virtuoso. The data are located in the `/srv/webapps/virtuoso/my_virtdb/data/` directory. In the Docker container, this folder is visible at `/database/data`.
 
 ```bash
 rsync -avz -e ssh \
@@ -182,7 +182,7 @@ Remember to replace <NEW_DATABASE_NAME> with the name of your new database.
 
 ## 3. Transfer RDF Files from Local Machine
 
-Next, from your **local machine** (i.e., Terminal), use `rsync` or `scp` to transfer your RDF files from your local machine to Virtuoso. The data are located in the `/srv/webapps/virtuoso/my_virtdb/data/` directory. In the docker container, this folder is visible at `/database/data`.
+Next, from your **local machine** (i.e., Terminal), use `rsync` or `scp` to transfer your RDF files from your local machine to Virtuoso. The data are located in the `/srv/webapps/virtuoso/my_virtdb/data/` directory. In the Docker container, this folder is visible at `/database/data`.
 
 ```bash
 rsync -avz -e ssh \
