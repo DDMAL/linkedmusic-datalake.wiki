@@ -34,32 +34,38 @@ For this project, we are currently mainly using `.ttl` for its general ease-of-u
 
 First, SSH into the Virtuoso server (see [How to SSH into Virtuoso](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-SSH-into-Virtuoso)).
 
-Next, you will need Docker permission to add to the database. You can verify this by running `docker ps`. Alternatively, if you have `sudo` permissions, you can prepend `sudo` to your Docker commands to run them (use with extreme caution).
+Next, you will need Docker permission to add to the database. Reach out to the Virtuoso admin (Liam) and give him your username. This is the same username you use to SSH into the server. Alternatively, a system admin (Hanwen, Dylan) can add you using the following commands:
+
+```bash
+sudo usermod -aG docker <username>
+sudo usermod -aG virtuoso-users <username>
+```
+
+You can verify everything is working by running `docker ps`.
 
 ## 2. Create and Organize Host Directories
 
 Create a new directory under `/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>` with:
 
-```
-sudo mkdir -p /srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
-sudo chown -R $USER:$USER /srv/virtuoso/my_virtdb/data
+```bash
+mkdir -p /srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
 
-Remember to replace <NEW_DATABASE_NAME> with the name of your new database, and as always, be very cautious when using `sudo`! 
+Remember to replace <NEW_DATABASE_NAME> with the name of your new database.
 
 ## 3. Transfer RDF Files from Local Machine
 
 Next, from your **local machine** (i.e., Terminal), use `rsync` or `scp` to transfer your RDF files from your local machine to Virtuoso. The data are located in the `/srv/webapps/virtuoso/my_virtdb/data/` directory. In the docker container, this folder is visible at `/database/data`.
 
-```
+```bash
 rsync -avz -e ssh \
   "LOCAL_PATH_TO_DATA" \
   ddmal.prod_virtuoso:/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
 
-Note, you may need to add `--rsync-path="sudo rsync"` if it says you don't have the right permissions.
+Note, you may need to add `--rsync-path="sudo rsync"` if it says you don't have the right permissions. If this is the case, let an admin know to create an issue for it.
 
-```
+```bash
 rsync -avz -e ssh \
   "LOCAL_PATH_TO_DATA" \
   --rsync-path="sudo rsync" \
@@ -68,7 +74,7 @@ rsync -avz -e ssh \
 
 Then, confirm it's on the server.
 
-```
+```bash
 ssh ddmal.prod_virtuoso
 ls /srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
@@ -77,7 +83,7 @@ ls /srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 
 Virtuoso uses `.graph` files to assign uploaded data to its target graph IRI.
 
-```
+```bash
 nano /srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>/global.graph
 ```
 
@@ -91,17 +97,17 @@ When you run the bulk loader, it will by default look for a `global.graph` file 
 
 ## 5. Run the Bulk Loader
 
-1. Enter the `isql` shell. Note that your account will need `dba` permissions. Contact Liam, Dylan, or Hanwen for access.
+1. Enter the `isql` shell. Note that your Virtuoso account will need `dba` permissions. Contact Liam, Dylan, or Hanwen for access.
 
-```
-sudo docker exec -it my_virtdb isql 1111 <YourDBAUsername>
+```bash
+docker exec -it my_virtdb isql 1111 <YourDBAUsername>
 ```
 
 Then enter your password.
 
 2. Register the new data. If you get "Access denied," see [Troubleshooting](#troubleshooting).
 
-```
+```SQL
 DB.DBA.ld_dir(
   '/database/data/<NEW_DATABASE_NAME>',  -- container path
   '*.ttl',                               -- match all TTLs in that folder (replace with desired extension)
@@ -111,13 +117,13 @@ DB.DBA.ld_dir(
 
 3. Run the bulk loader
 
-```
+```SQL
 DB.DBA.rdf_loader_run();
 ```
 
 4. Verify the status of the new database
 
-```
+```SQL
 SELECT ll_file, ll_graph, ll_state, ll_error
   FROM DB.DBA.load_list
  WHERE ll_file LIKE '%/<NEW_DATABASE_NAME>/%';
@@ -125,7 +131,7 @@ SELECT ll_file, ll_graph, ll_state, ll_error
 
 5. Commit loaded triples
 
-```
+```SQL
 checkpoint;
 ```
 
@@ -133,7 +139,7 @@ checkpoint;
 
 At the `SQL>` prompt, run the following. Remember to replace both `<NEW_DATABASE_NAME>` and `<GRAPH_IRI>`.
 
-```
+```SQL
 SPARQL
   SELECT (COUNT(*) AS ?<NEW_DATABASE_NAME>Count)
     WHERE { GRAPH <GRAPH_IRI> { ?s ?p ?o } };
@@ -141,7 +147,7 @@ SPARQL
 
 For example, for DIAMM, this would be:
 
-```
+```SQL
 SPARQL
   SELECT (COUNT(*) AS ?diammCount)
     WHERE { GRAPH <https://www.diamm.ac.uk/> { ?s ?p ?o } };
@@ -155,33 +161,38 @@ You should see a non-zero number representing the number of triples in your new 
 
 First, SSH into the Virtuoso server (see [How to SSH into Virtuoso](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-SSH-into-Virtuoso)).
 
-Next, you will need Docker permission to add to the database. You can verify this by running `docker ps`. Alternatively, if you have `sudo` permissions, you can prepend `sudo` to your Docker commands to run them (use with extreme caution).
+Next, you will need Docker permission to add to the database. Reach out to the Virtuoso admin (Liam) and give him your username. This is the same username you use to SSH into the server. Alternatively, a system admin (Hanwen, Dylan) can add you using the following commands:
+
+```bash
+sudo usermod -aG docker <username>
+sudo usermod -aG virtuoso-users <username>
+```
+
+You can verify everything is working by running `docker ps`.
 
 ## 2. Create and Organize Host Directories
 
-### **Staging**
-Then, create a new directory under `/srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>` with:
+Create a new directory under `/srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>` with:
 
-```
-sudo mkdir -p /srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
-sudo chown -R $USER:$USER /srv/webapps/virtuoso/my_virtdb/data
+```bash
+mkdir -p /srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
 
-Remember to replace <NEW_DATABASE_NAME> with the name of your new database, and as always, be very cautious when using `sudo`! 
+Remember to replace <NEW_DATABASE_NAME> with the name of your new database.
 
 ## 3. Transfer RDF Files from Local Machine
 
-Next, from your **local machine** (i.e., Terminal), use `rsync` or `scp` to transfer your RDF files from your local machine to Virtuoso. The data are located in the `/srv/webapps/virtuoso/my_virtdb/data/` directory. In the Docker container, this folder is visible at `/database/data`.
+Next, from your **local machine** (i.e., Terminal), use `rsync` or `scp` to transfer your RDF files from your local machine to Virtuoso. The data are located in the `/srv/webapps/virtuoso/my_virtdb/data/` directory. In the docker container, this folder is visible at `/database/data`.
 
-```
+```bash
 rsync -avz -e ssh \
   "LOCAL_PATH_TO_DATA" \
   ddmal.staging_virtuoso:/srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
 
-Note, you may need to add `--rsync-path="sudo rsync"` if it says you don't have the right permissions.
+Note, you may need to add `--rsync-path="sudo rsync"` if it says you don't have the right permissions. If this is the case, let an admin know to create an issue for it.
 
-```
+```bash
 rsync -avz -e ssh \
   "LOCAL_PATH_TO_DATA" \
   --rsync-path="sudo rsync" \
@@ -190,7 +201,7 @@ rsync -avz -e ssh \
 
 Then, confirm it's on the server.
 
-```
+```bash
 ssh ddmal.staging_virtuoso
 ls /srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
@@ -199,7 +210,7 @@ ls /srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 
 Virtuoso uses `.graph` files to assign uploaded data to its target graph IRI.
 
-```
+```bash
 nano /srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>/global.graph
 ```
 
@@ -213,18 +224,18 @@ When you run the bulk loader, it will by default look for a `global.graph` file 
 
 ## 5. Run the Bulk Loader
 
-1. Enter the `isql` shell. Note that your account will need `dba` permissions. Contact Liam, Dylan, or Hanwen for access.
+1. Enter the `isql` shell. Note that your Virtuoso account will need `dba` permissions. Contact Liam, Dylan, or Hanwen for access.
 
-```
-sudo docker exec -it my_virtdb isql 1111 <YourDBAUsername>
+```bash
+docker exec -it my_virtdb isql 1111 <YourDBAUsername>
 ```
 
 Then enter your password.
 
 2. Register the new data. If you get "Access denied," see [Troubleshooting](#troubleshooting).
 
-```
-ld_dir(
+```SQL
+DB.DBA.ld_dir(
   '/database/data/<NEW_DATABASE_NAME>',  -- container path
   '*.ttl',                               -- match all TTLs in that folder (replace with desired extension)
   NULL                                   -- NULL ⇒ look for <NEW_DATABASE_NAME>.ttl.graph
@@ -233,13 +244,13 @@ ld_dir(
 
 3. Run the bulk loader
 
-```
-rdf_loader_run();
+```SQL
+DB.DBA.rdf_loader_run();
 ```
 
 4. Verify the status of the new database
 
-```
+```SQL
 SELECT ll_file, ll_graph, ll_state, ll_error
   FROM DB.DBA.load_list
  WHERE ll_file LIKE '%/<NEW_DATABASE_NAME>/%';
@@ -247,7 +258,7 @@ SELECT ll_file, ll_graph, ll_state, ll_error
 
 5. Commit loaded triples
 
-```
+```SQL
 checkpoint;
 ```
 
@@ -255,7 +266,7 @@ checkpoint;
 
 At the `SQL>` prompt, run the following. Remember to replace both `<NEW_DATABASE_NAME>` and `<GRAPH_IRI>`.
 
-```
+```SQL
 SPARQL
   SELECT (COUNT(*) AS ?<NEW_DATABASE_NAME>Count)
     WHERE { GRAPH <GRAPH_IRI> { ?s ?p ?o } };
@@ -263,7 +274,7 @@ SPARQL
 
 For example, for DIAMM, this would be:
 
-```
+```SQL
 SPARQL
   SELECT (COUNT(*) AS ?diammCount)
     WHERE { GRAPH <https://www.diamm.ac.uk/> { ?s ?p ?o } };
