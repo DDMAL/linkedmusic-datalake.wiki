@@ -1,7 +1,7 @@
 # Overview
 This document shows how to use the bulk loader to:
 1. Prepare your host folders and Virtuoso container
-2. Transfer RDF files (i.e., Turtle `.ttl`) from your local machine to Virtuoso
+2. Transfer RDF files (e.g., Turtle `.ttl`) from your local machine to Virtuoso
 3. Create per-folder `.graph` files to assign each set of TTLs to its own graph IRI
 4. Use `isql` to register and bulk-load each subfolder into Virtuoso
 5. Verify that both graphs contain data
