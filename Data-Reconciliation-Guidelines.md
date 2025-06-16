@@ -51,3 +51,8 @@
 
 # After reconciliation
 - See [RDF Conversion Guidelines](https://github.com/DDMAL/linkedmusic-datalake/wiki/RDF-Conversion-Guidelines) for converting reconciled CSV files into the desired RDF format
+
+## TO ADD
+- Do not fill down 
+- Prepend URI or prefix
+(Reminder for Sichen to add these points later)
