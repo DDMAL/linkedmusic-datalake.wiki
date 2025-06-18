@@ -2,7 +2,9 @@
 
 ## 1. Find anything you can find via the database's website. ##
 
-- Anything in The Session taking place in Montreal
+| Query | SPARQL | Notes |
+| -------- | ------- | ------- |
+| Anything in The Session taking place in Montreal |
 
 ```
 PREFIX wd: <http://www.wikidata.org/entity/>
@@ -16,7 +18,7 @@ WHERE {
   }
 }
 LIMIT 100
-```
+``` |
     
 ## 2. Find anything you can find beyond what you can find on the website because you have a full access to the database. ##
     
