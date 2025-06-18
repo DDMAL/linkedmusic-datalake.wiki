@@ -77,8 +77,31 @@ Dig That Lick only allows searching for musical patterns. It is impossible to fi
 <td> Query </td> <td> SPARQL </td> <td> Notes </td>
 </tr>
 <tr>
-<td> Recordings and transcriptions of solos by the same performer  </td>
+<td> Full recordings of songs with Charlie Parker as soloist </td>
 <td>
+
+```
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+
+SELECT DISTINCT ?trackname ?recording ?label
+WHERE {
+  GRAPH <http://www.DTL.org/> {
+    ?solo wdt:P175 wd:Q103767 .
+    ?solo wdt:P361 ?track .
+    ?track rdfs:label ?trackname .
+    ?track wdt:P2888 ?trackID
+  }
+  GRAPH <https://musicbrainz.org/>{
+    ?recording wdt:P2888 ?trackID .
+    ?recording wdt:P264 ?label .
+  }
+}
+LIMIT 100
+```
+
 </td>
 <td>
 Targets MusicBrainz (recordings), Dig That Lick (jazz solos)
