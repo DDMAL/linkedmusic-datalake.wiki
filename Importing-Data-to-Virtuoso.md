@@ -142,7 +142,7 @@ At the `SQL>` prompt, run the following. Remember to replace both `<NEW_DATABASE
 ```SQL
 SPARQL
   SELECT (COUNT(*) AS ?<NEW_DATABASE_NAME>Count)
-    WHERE { GRAPH <GRAPH_IRI> { ?s ?p ?o } };
+    WHERE { GRAPH <<GRAPH_IRI>> { ?s ?p ?o } };
 ```
 
 For example, for DIAMM, this would be:
@@ -269,7 +269,7 @@ At the `SQL>` prompt, run the following. Remember to replace both `<NEW_DATABASE
 ```SQL
 SPARQL
   SELECT (COUNT(*) AS ?<NEW_DATABASE_NAME>Count)
-    WHERE { GRAPH <GRAPH_IRI> { ?s ?p ?o } };
+    WHERE { GRAPH <<GRAPH_IRI>> { ?s ?p ?o } };
 ```
 
 For example, for DIAMM, this would be:
