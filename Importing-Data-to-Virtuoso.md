@@ -37,8 +37,8 @@ First, SSH into the Virtuoso server (see [How to SSH into Virtuoso](https://gith
 Next, you will need Docker permission to add to the database. Reach out to the Virtuoso admin (Liam) and give him your username. This is the same username you use to SSH into the server. Alternatively, a system admin (Hanwen, Dylan) can add you using the following commands:
 
 ```bash
-sudo usermod -aG docker <username>
-sudo usermod -aG virtuoso-users <username>
+sudo usermod -aG docker <USERNAME>
+sudo usermod -aG virtuoso-users <USERNAME>
 ```
 
 You can verify everything is working by running `docker ps`.
@@ -100,7 +100,7 @@ When you run the bulk loader, it will by default look for a `global.graph` file 
 1. Enter the `isql` shell. The credentials here are the same as what you use for Virtuoso Conductor on the web. Note that your Virtuoso account will need `dba` permissions. Contact Liam, Dylan, or Hanwen for access or to make a new account.
 
 ```bash
-docker exec -it my_virtdb isql 1111 <YourDBAUsername>
+docker exec -it my_virtdb isql 1111 <DBA_USERNAME>
 ```
 
 Then enter your password.
@@ -137,7 +137,7 @@ checkpoint;
 
 ## 6. Verify Graph Contents with SPARQL
 
-At the `SQL>` prompt, run the following. Remember to replace both `<NEW_DATABASE_NAME>` and `<GRAPH_IRI>`.
+At the `SQL>` prompt, run the following. Remember to replace both `<NEW_DATABASE_NAME>` and `<GRAPH_IRI>`. Note that the graph IRI should remain enclosed in `< >` brackets. 
 
 ```SQL
 SPARQL
@@ -164,8 +164,8 @@ First, SSH into the Virtuoso server (see [How to SSH into Virtuoso](https://gith
 Next, you will need Docker permission to add to the database. Reach out to the Virtuoso admin (Liam) and give him your username. This is the same username you use to SSH into the server. Alternatively, a system admin (Hanwen, Dylan) can add you using the following commands:
 
 ```bash
-sudo usermod -aG docker <username>
-sudo usermod -aG virtuoso-users <username>
+sudo usermod -aG docker <USERNAME>
+sudo usermod -aG virtuoso-users <USERNAME>
 ```
 
 You can verify everything is working by running `docker ps`.
@@ -227,7 +227,7 @@ When you run the bulk loader, it will by default look for a `global.graph` file 
 1. Enter the `isql` shell. The credentials here are the same as what you use for Virtuoso Conductor on the web. Note that your Virtuoso account will need `dba` permissions. Contact Liam, Dylan, or Hanwen for access or to make a new account.
 
 ```bash
-docker exec -it my_virtdb isql 1111 <YourDBAUsername>
+docker exec -it my_virtdb isql 1111 <DBA_USERNAME>
 ```
 
 Then enter your password.
@@ -264,7 +264,7 @@ checkpoint;
 
 ## 6. Verify Graph Contents with SPARQL
 
-At the `SQL>` prompt, run the following. Remember to replace both `<NEW_DATABASE_NAME>` and `<GRAPH_IRI>`.
+At the `SQL>` prompt, run the following. Remember to replace both `<NEW_DATABASE_NAME>` and `<GRAPH_IRI>`. Note that the graph IRI should remain enclosed in `< >` brackets. 
 
 ```SQL
 SPARQL
