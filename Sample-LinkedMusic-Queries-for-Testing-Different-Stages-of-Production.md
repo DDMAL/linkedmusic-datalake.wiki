@@ -43,14 +43,16 @@ LIMIT 100
 <td>
 
 ```
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 
 
-SELECT DISTINCT ?track
+SELECT DISTINCT ?trackname
 WHERE {
   GRAPH <http://www.DTL.org/> {
     ?track wdt:P8546 wd:Q60 .
+    ?track rdfs:label ?trackname .
   }
 }
 LIMIT 100
