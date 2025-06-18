@@ -2,9 +2,13 @@
 
 ## 1. Find anything you can find via the database's website. ##
 
-| Query | SPARQL | Notes |
-| -------- | ------- | ------- |
-| Anything in The Session taking place in Montreal |
+<table>
+<tr>
+<td> Query </td> <td> SPARQL </td> <td> Notes </td>
+</tr>
+<tr>
+<td> Anything in The Session taking place in Montreal  </td>
+<td>
 
 ```
 PREFIX wd: <http://www.wikidata.org/entity/>
@@ -18,7 +22,14 @@ WHERE {
   }
 }
 LIMIT 100
-``` |
+```
+
+</td>
+<td>
+</td>
+</tr>
+<tr>
+</table>
     
 ## 2. Find anything you can find beyond what you can find on the website because you have a full access to the database. ##
     
