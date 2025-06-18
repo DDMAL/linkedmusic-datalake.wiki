@@ -1,5 +1,32 @@
 *For database-specific documentation, see the [documentation folder](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc) in the repo.*
 
+# General guidelines #
+
+- Subjects are *always* URIs from the database, never WD URIs or strings
+- No blank nodes/statements/point-in-time structures
+- No qualifiers
+- If a property points to another entity in the dataset, always point to it, never to the QID
+- If a property is backwards, that's fine so long as the subject is a URI
+- For data that has multiple values in multiple languages, specify the language when possible
+
+# Methods to find properties #
+
+- Use P2888 (exact match) when the entity itself is reconciled
+- Use rdfs:label for entity name/label
+- Use SPARQL query on to entities that have that relation to verify
+- An LLM can help to double-check results
+- Use WD search to search properties
+- for large datasets, use the search API
+	- LLMs can be useful for rewording property names
+
+# Determining which property to use #
+
+- Not everything is a WD property
+- Direction matters!
+- Use the most precise/specific property unless it is rarely used
+- Respect domain/range
+- For dates/coordinates/etc, use the same data types as WD
+
 ## 1. Overview of Schema Considerations
 
 When reconciling data from CSV files, we lack a unified view of the underlying schema. This makes it essential to:
