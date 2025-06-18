@@ -56,3 +56,46 @@
 - Do not fill down 
 - Prepend URI or prefix  
 (Reminder for Sichen to add these points later)
+
+## Other Miscellaneous Points (to be reworked)
+
+### Detecting Redundant Properties Across Files
+
+Multiple CSV downloads or exports from the same source can sometimes contain properties whose values overlap. For example, two spreadsheets might each include a "label_name" column for releases, and 2 releases might have the same label_name value.
+
+This matters because there might be inconsistent values, where one release's label_name value might be slightly different from another's, despite being the same label. These inconsistent values would then affect reconciliation by duplicating efforts, and potentially causing subtle differences in mappings due to the different values.
+
+To handle this, follow these steps:
+
+1. **Compare column names and data types** across all CSV files for a given entity or dataset.
+2. **Consolidate overlapping columns**: Choose one canonical column to represent a property (e.g., "release_label"), and ignore or merge others.
+3. **Record exceptions**: If two columns are semantically distinct (e.g., "label_name" vs. "label_organization"), keep both but clarify their difference in a metadata note.
+
+### Handling Ambiguous Entity Types
+
+* **Example**: In TheSession, "recording" refers to an album, which is `wd:Q482994`. In Wikidata, "recorded music" is `wd:Q49017950`.
+* **MusicBrainz** has both "recorded music" and "album" as separate concepts. Choose the Wikidata class that best matches your local meaning.
+
+### Reconciling Entities (Q Items)
+
+#### Determine Entity Class/Type
+
+1. **Identify each entity's class** using SPARQL on interim RDF:
+
+   ```sparql
+   # Check the entity's type
+   ?entity wdt:P31 ?wikidataClass .
+   ```
+
+2. **Map local "type" columns** (if present) to appropriate Wikidata subclasses or instances.
+   * If a CSV header lists "type" (e.g., "SeriesType"), treat it as a subtype of the main entity.
+   * Rename ambiguous header names (e.g., "type" in MusicBrainz Series) to `typeOfContainedEntity` to avoid confusion with RDF's `rdf:type`.
+
+#### Choose Preferred Wikidata Item
+
+For the initial data ingestion phase, do **NOT** spend more than ~1 minute on any single item. If the correct entity is not immediately apparent, leave the entry as a string literal, but document the item. You should have a running document of unclear entities. These will be investigated more thoroughly at a later stage. If you end up making a judgement call, you should record this as well. It may be useful to keep in mind that when multiple candidates match, the Q-ID that's more widely used and more stable tends to be correct. This is often the smaller Q-ID.
+
+#### Record Keeping
+
+* Create a reconciliation sheet with columns: `local_id`, `local_label`, `chosen_QID`, `reason_for_choice`.
+* For controlled vocabularies (e.g., MusicBrainz label types like "Bootleg Production," "Original Production," etc.), record each term's mapping explicitly.
