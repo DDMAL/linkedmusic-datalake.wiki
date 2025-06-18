@@ -86,17 +86,16 @@ PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 
 
-SELECT DISTINCT ?trackname ?recording ?label
+SELECT DISTINCT ?trackname ?song ?solo
 WHERE {
   GRAPH <http://www.DTL.org/> {
     ?solo wdt:P175 wd:Q103767 .
     ?solo wdt:P361 ?track .
     ?track rdfs:label ?trackname .
-    ?track wdt:P2888 ?trackID
+    ?track wdt:P2888 ?trackID .
   }
   GRAPH <https://musicbrainz.org/>{
-    ?recording wdt:P2888 ?trackID .
-    ?recording wdt:P264 ?label .
+    ?song wdt:P2888 ?trackID .
   }
 }
 LIMIT 100
