@@ -32,6 +32,37 @@ LIMIT 100
 </table>
     
 ## 2. Find anything you can find beyond what you can find on the website because you have a full access to the database. ##
+
+
+<table>
+<tr>
+<td> Query </td> <td> SPARQL </td> <td> Notes </td>
+</tr>
+<tr>
+<td> Songs in Dig That Lick recorded in New York City  </td>
+<td>
+
+```
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+
+SELECT DISTINCT ?track
+WHERE {
+  GRAPH <http://www.DTL.org/> {
+    ?track wdt:P8546 wd:Q60 .
+  }
+}
+LIMIT 100
+```
+
+</td>
+<td>
+Dig That Lick only allows searching for musical patterns. It is impossible to filter by location.
+</td>
+</tr>
+<tr>
+</table>
     
 ## 3. Find anything you can find with the database plus using the information in Wikidata, e.g., the gender of the musician. ##
     
