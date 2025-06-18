@@ -103,7 +103,7 @@ LIMIT 100
 
 </td>
 <td>
-Targets MusicBrainz (recordings), Dig That Lick (jazz solos)
+Targets MusicBrainz (recordings) and Dig That Lick (jazz solos). Caveat: you still have to look through the various recordings of each song to find the one with the target solo.
 </td>
 </tr>
 </table>
