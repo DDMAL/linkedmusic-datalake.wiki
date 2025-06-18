@@ -39,8 +39,19 @@ LIMIT 100
 
 ### 4.1 Across two databases ###
 
-- Recordings and transcriptions of solos by the same performer
-	- Targets MusicBrainz (recordings), Dig That Lick (jazz solos)
+<table>
+<tr>
+<td> Query </td> <td> SPARQL </td> <td> Notes </td>
+</tr>
+<tr>
+<td> Recordings and transcriptions of solos by the same performer  </td>
+<td>
+</td>
+<td>
+Targets MusicBrainz (recordings), Dig That Lick (jazz solos)
+</td>
+</tr>
+</table>
 
 ### 4.2 Across three or more databases ###
 
