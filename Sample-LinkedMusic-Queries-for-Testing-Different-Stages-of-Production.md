@@ -1,6 +1,22 @@
 # Benchmark Testing Queries
 
 ## 1. Find anything you can find via the database's website. ##
+
+- Anything in The Session taking place in Montreal
+
+```
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+
+SELECT DISTINCT ?session
+WHERE {
+  GRAPH <https://thesession.org/> {
+    ?session wdt:P276 wd:Q340 .
+  }
+}
+LIMIT 100
+```
     
 ## 2. Find anything you can find beyond what you can find on the website because you have a full access to the database. ##
     
@@ -9,6 +25,9 @@
 ## 4. Find anything across different databases and Wikidata. ##
 
 ### 4.1 Across two databases ###
+
+- Recordings and transcriptions of solos by the same performer
+	- Targets MusicBrainz (recordings), Dig That Lick (jazz solos)
 
 ### 4.2 Across three or more databases ###
 
