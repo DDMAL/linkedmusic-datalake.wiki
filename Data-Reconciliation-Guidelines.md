@@ -2,6 +2,7 @@
 - These guidelines were written with the main goal of creating a first pass of the datalake. As such, the focus is on broad, not thorough reconciliation.
 - Our current focus is on gathering as many databases as possible into our datalake, so focus on automatic over manual reconciliation.
 - These guidelines were written after initial reconciliation exploration, and so any reconciliation done before the creations of these guidelines may not match all guidelines. Going forward, it is recommended to follow these guidelines for consistency.
+- In the future, it is recommended to base WikiData reconciliation off of MusicBrainz's reconciliation, as it is a large, already-reconciled database, and so can provide a good baseline for standardization. MusicBrainz has also already compiled lists of [instruments](https://musicbrainz.org/instruments) and [music genres](https://musicbrainz.org/genres).
 
 # OpenRefine Tips and Tricks
 > Note: [Here is a good tutorial](https://youtu.be/sAS0_RQSmms?si=eN39Hd8qy3QNo65S) for OpenRefine reconciliation
