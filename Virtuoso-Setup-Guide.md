@@ -166,4 +166,23 @@ WHERE {
 };
 ```
 
+# `virtuoso.ini` Configurations
+
+Below is a complete list of modifications made to the default `virtuoso.ini` file on the **Production** server. Staging is using default settings as of 18 June 2025 (with the exception of the `DirsAllowed` change). Referenced documentation was found on [this page](https://docs.openlinksw.com/virtuoso/ch-server/). However, it appears to be significantly out of date. The default `virtuoso.ini` file is much smaller in the documentation than the default that was on Production. Some of the parameters have been changed or removed and many of the default values are different.
+
+| Parameter | Default Value | New Value | Reason |
+| --------- | ------------- | --------- | ------ |
+| `DirsAllowed` | `., ../vad, /usr/share/proj` | `., ../vad, /usr/share/proj, /database, /database/data` | In order to use the bulk loader, you must enable access to the database directory. Resolves "Access denied" issue when running `ld_dir`. See [this Wiki page](https://github.com/DDMAL/linkedmusic-datalake/wiki/Importing-Data-to-Virtuoso#access-denied-when-running-ld_dir). |
+| `NumberOfBuffers` | `10000` | `510000` | `virtuoso.ini` suggests the following: `when running with large data sets, one should configure the Virtuoso process to use between 2/3 to 3/5 of free system memory`. For 4 GB of system memory, it suggests a value of `340000`, and `680000` for 8 GB. We used linear interpolation to get `510000` for the 6 GB we have available on Production. Resolves [#383](https://github.com/DDMAL/linkedmusic-datalake/issues/383). |
+| `MaxDirtyBuffers` | `6000` | `375000` | `virtuoso.ini` suggests the following: `when running with large data sets, one should configure the Virtuoso process to use between 2/3 to 3/5 of free system memory`. For 4 GB of system memory, it suggests a value of `250000`, and `500000` for 8 GB. We used linear interpolation to get `375000` for the 6 GB we have available on Production. Resolves [#383](https://github.com/DDMAL/linkedmusic-datalake/issues/383). |
+| `FileExtend` | `100` | `5000` | Increased FileExtend to improve performance during database growth. This reduces the frequency of small I/O operations by allocating additional space in larger 40 MB chunks, which is more efficient for large or growing RDF datasets. |
+| `CheckpointAuditTrail` | `0` | `1` | Enabled `CheckpointAuditTrail` to ensure that each checkpoint generates a new transaction log file, preserving a complete history of database changes. This provides a reliable audit trail and improves recovery options in the event of system failure or data corruption. |
+| `FreeTextBatchSize` | `100000` | `10000000` | `FreeTextBatchSize` controls how much text data (in bytes) is processed per indexing batch. Increased to allow larger chunks of text data to be indexed per batch during full-text indexing, reducing overhead and improving performance for large RDF loads and reindexing operations. |
+
+Below is a list of parameters that were **not** modified from the default, but could be considered in the future.
+
+| Parameter | Default Value | Reason |
+| --------- | ------------- | ------ |
+| `MaxClientConnections` | `10` | A maximum of 10 users can connect to Virtuoso at once |
+| `O_DIRECT` | `0` | See [#388](https://github.com/DDMAL/linkedmusic-datalake/issues/388) |
 
