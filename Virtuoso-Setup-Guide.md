@@ -123,9 +123,10 @@ Note: Make sure to rerun these lines after loading a new JSON-LD (for text index
 
 ### Other configurations:
 ## 1. Add the Name Space Prefix to facilitate the SPARQL query
-- Set prefixes under "Conductor">"Namespaces" (for example: setting "wdt" and "wd" for wikidata prefixes to assist SPARQL querying)<br>
-> wd:http://www.wikidata.org/entity/<br>
-> wdt:http://www.wikidata.org/prop/direct/<br>
+- From Conductor, navigate to "Linked Data">"Namespaces" to view the list of configured prefixes and to add your own
+
+> `wd:` <http://www.wikidata.org/entity/>  
+> `wdt:` <http://www.wikidata.org/prop/direct/>
 
 ## 2. Sponger
 #### Optional: Sponge urls within the json-ld
