@@ -4,6 +4,8 @@ One thing to keep in mind is that slashes (`/`) cannot be used with prefixes, so
 
 For thesession, URIs for tunebooks are of the form `https://thesession.org/members/{user_id}/sets/{set_id}`, thus making prefixes unusable for this entity type.
 
+For instructions on how to add prefixes, see [this section](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide) of the Virtuoso setup guide.
+
 | Prefix | Value |
 | --- | --- |
 | `wd:` | <http://www.wikidata.org/entity/> |
