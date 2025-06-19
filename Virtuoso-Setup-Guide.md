@@ -168,21 +168,35 @@ WHERE {
 
 # `virtuoso.ini` Configurations
 
-Below is a complete list of modifications made to the default `virtuoso.ini` file on the **Production** server. Staging is using default settings as of 18 June 2025 (with the exception of the `DirsAllowed` change). Referenced documentation was found on [this page](https://docs.openlinksw.com/virtuoso/ch-server/). However, it appears to be significantly out of date. The default `virtuoso.ini` file is much smaller in the documentation than the default that was on Production. Some of the parameters have been changed or removed and many of the default values are different.
+Below is a complete list of modifications made to the default `virtuoso.ini` file on the **production** server. Staging is using default settings as of 18 June 2025 (with the exception of the `DirsAllowed` change). Referenced documentation was found on [this page](https://docs.openlinksw.com/virtuoso/ch-server/). However, it appears to be significantly out of date. The default `virtuoso.ini` file is much smaller in the documentation than the default that was on production. Some of the parameters have been changed or removed and many of the default values are different.
 
 | Parameter | Default Value | New Value | Reason |
 | --------- | ------------- | --------- | ------ |
-| `DirsAllowed` | `., ../vad, /usr/share/proj` | `., ../vad, /usr/share/proj, /database, /database/data` | In order to use the bulk loader, you must enable access to the database directory. Resolves "Access denied" issue when running `ld_dir`. See [this Wiki page](https://github.com/DDMAL/linkedmusic-datalake/wiki/Importing-Data-to-Virtuoso#access-denied-when-running-ld_dir). |
+| `DirsAllowed` | `., ../vad, /usr/share/proj` | `., ../vad, /usr/share/proj, /database, /database/data` | In order to use the bulk loader, you must enable access to the database directory. Resolves "access denied" issue when running `ld_dir`. See [this Wiki page](https://github.com/DDMAL/linkedmusic-datalake/wiki/Importing-Data-to-Virtuoso#access-denied-when-running-ld_dir). |
 | `NumberOfBuffers` | `10000` | `510000` | `virtuoso.ini` suggests the following: `when running with large data sets, one should configure the Virtuoso process to use between 2/3 to 3/5 of free system memory`. For 4 GB of system memory, it suggests a value of `340000`, and `680000` for 8 GB. We used linear interpolation to get `510000` for the 6 GB we have available on Production. Resolves [#383](https://github.com/DDMAL/linkedmusic-datalake/issues/383). |
 | `MaxDirtyBuffers` | `6000` | `375000` | `virtuoso.ini` suggests the following: `when running with large data sets, one should configure the Virtuoso process to use between 2/3 to 3/5 of free system memory`. For 4 GB of system memory, it suggests a value of `250000`, and `500000` for 8 GB. We used linear interpolation to get `375000` for the 6 GB we have available on Production. Resolves [#383](https://github.com/DDMAL/linkedmusic-datalake/issues/383). |
-| `FileExtend` | `100` | `5000` | Increased FileExtend to improve performance during database growth. This reduces the frequency of small I/O operations by allocating additional space in larger 40 MB chunks, which is more efficient for large or growing RDF datasets. |
+| `FileExtend` | `100` | `5000` | Increased FileExtend to improve performance during database growth. This reduces the frequency of small I/O operations by allocating additional space in larger 40 MB chunks (8 KB per buffer), which is more efficient for large or growing RDF datasets. |
 | `CheckpointAuditTrail` | `0` | `1` | Enabled `CheckpointAuditTrail` to ensure that each checkpoint generates a new transaction log file, preserving a complete history of database changes. This provides a reliable audit trail and improves recovery options in the event of system failure or data corruption. |
-| `FreeTextBatchSize` | `100000` | `10000000` | `FreeTextBatchSize` controls how much text data (in bytes) is processed per indexing batch. Increased to allow larger chunks of text data to be indexed per batch during full-text indexing, reducing overhead and improving performance for large RDF loads and reindexing operations. |
+| `FreeTextBatchSize` | `100000` | `10000000` | `FreeTextBatchSize` controls how much text data (in bytes) is processed per indexing batch. Increased to allow larger chunks of text data to be indexed per batch during full-text indexing, reducing overhead and improving performance for large RDF loads and reindexing operations. Increase further to speed up indexing at the cost of RAM. ChatGPT 4o recommended 30 MB instead of 10 MB, but I know we're generally tight on RAM and don't care too much about speed, so I lowered this number. |
+| `AdjustVectorSize` | `0` | `1` | Enabled `AdjustVectorSize` to allow Virtuoso to dynamically increase the number of rows processed per batch during query execution. This improves performance in large or fragmented queries by reducing random I/O and increasing cache and disk locality, even when using a single disk. It allows the engine to respond adaptively to the data access pattern without wasting resources on small queries. |
+| `HTTPLogFile` | `logs/http.log` (commented out) | `logs/http.log` | This enables logging to `logs/http.log`. This is the default path, although it is commented out by default. |
+| `HTTPLogFormat` | N/A (new variable) | `%h %u %t "%r" %s %b "%{Referer}i" "%{User-agent}i" "%{NetId}e"` | This logging format is the default suggested in [this page](https://docs.openlinksw.com/virtuoso/loggingandrecording/#loggingandrecordingfr). |
+| `SQL_PREFETCH_ROWS` | `100` | `1000` | The maximum number of rows the server will send in response to a single fetch call. For example, if the query returns 5000 rows, the client will now send 5 requests instead of 50. This should be adjusted once we know how large the average query is. |
+| `SQL_PREFETCH_BYTES` | `16000` | `131072` (~128 KB) | Same as `SQL_PREFETCH_ROWS` above but for bytes. |
+| `MaxQueryExecutionTime` | `60` (seconds) | `900` | Maximum execution time for one query. Increased to 15 minutes since queries may be large. |
+| `MaxMemInUse` | `0` (Unlimited) | `1000000000` | 1 GB is an arbitrarily large but bounded number that caps the size of result structures (e.g. intermediate hash tables or construct dictionaries). `MaxQueryExecutionTime` would likely kick in first but this should be bounded just in case. |
+
 
 Below is a list of parameters that were **not** modified from the default, but could be considered in the future.
 
 | Parameter | Default Value | Reason |
 | --------- | ------------- | ------ |
-| `MaxClientConnections` | `10` | A maximum of 10 users can connect to Virtuoso at once |
-| `O_DIRECT` | `0` | See [#388](https://github.com/DDMAL/linkedmusic-datalake/issues/388) |
+| `MaxClientConnections` | `10` | A maximum of 10 users can connect through SPARQL, HTTP, or SQL at once. |
+| `ServerThreads` | `10` | Same as `MaxClientConnections` above. |
+| `O_DIRECT` | `0` | Potential performance improvements. See [#388](https://github.com/DDMAL/linkedmusic-datalake/issues/388). |
+| `IndexTreeMaps` | `64` | Potential performance improvements. See [#389](https://github.com/DDMAL/linkedmusic-datalake/issues/389). |
+| `ResultSetMaxRows` | `10000` | Cuts off results at this value. Increase to allow users to make very large queries. |
+| `MaxConstructTriples` | `10000` | Similar as above, restricts the maximum size of a `CONSTRUCT` result. |
+| `MaxQueryCostEstimationTime` | `400` (seconds) | This caps how long Virtuoso will spend estimating a query’s cost before execution. Reduce to reject costly queries faster. Raise if we have have very complex federated/inference rules that legitimately take longer to plan. |
+| `SQL_QUERY_TIMEOUT` | `0` (unlimited) | Same as `MaxQueryExecutionTime` above (adjusted from 60 to 900 seconds) but client side. Leaving it as unlimited because `MaxQueryExecutionTime` should kick in first. Don't feel strongly either way about this one. |
 
