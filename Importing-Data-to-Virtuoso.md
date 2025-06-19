@@ -135,7 +135,11 @@ SELECT ll_file, ll_graph, ll_state, ll_error
 checkpoint;
 ```
 
-## 6. Verify Graph Contents with SPARQL
+## 6. Add Prefixes for all Entity Types
+
+Add a prefix for each entity type in the database. See [this section](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide) of the Virtuoso setup guide for instructions.
+
+## 7. Verify Graph Contents with SPARQL
 
 At the `SQL>` prompt, run the following. Remember to replace both `<NEW_DATABASE_NAME>` and `<GRAPH_IRI>`. Note that the graph IRI should remain enclosed in `< >` brackets. 
 
@@ -262,7 +266,11 @@ SELECT ll_file, ll_graph, ll_state, ll_error
 checkpoint;
 ```
 
-## 6. Verify Graph Contents with SPARQL
+## 6. Add Prefixes for all Entity Types
+
+Add a prefix for each entity type in the database. See [this section](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide) of the Virtuoso setup guide for instructions.
+
+## 7. Verify Graph Contents with SPARQL
 
 At the `SQL>` prompt, run the following. Remember to replace both `<NEW_DATABASE_NAME>` and `<GRAPH_IRI>`. Note that the graph IRI should remain enclosed in `< >` brackets. 
 
