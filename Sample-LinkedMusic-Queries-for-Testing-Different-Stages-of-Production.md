@@ -110,6 +110,42 @@ Targets MusicBrainz (recordings) and Dig That Lick (jazz solos). Caveat: you sti
 
 ### 4.2 Across three or more databases ###
 
+<table>
+<tr>
+<td> Query </td> <td> SPARQL </td> <td> Notes </td>
+</tr>
+<tr>
+<td> Recordings of songs found in Irish and Jazz circles.  </td>
+<td>
+
+```
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT ?trackTitle ?track ?solo ?work
+WHERE {
+  GRAPH <https://thesession.org/> {
+     ?track rdfs:label ?trackTitle .
+  }
+  GRAPH <http://www.DTL.org/> {
+     ?lick rdfs:label ?trackTitle .
+     ?lick wdt:P2888 ?trackID .
+     ?solo wdt:P361 ?lick .
+  }
+  GRAPH <https://musicbrainz.org/> {
+    ?work wdt:P2888 ?trackID .
+ }
+}
+```
+
+</td>
+<td>
+Targets MusicBrainz (recordings) and Dig That Lick (jazz) and The Session (Irish music). Caveat: due to current limitations with reconciliation, some results display different songs of the same name.
+</td>
+</tr>
+</table>
+
 ### 4.3 Across two or more databases and Wikidata ###
 
 
