@@ -2,9 +2,9 @@ The following is a list of prefixes that can be used in SPARQL queries without n
 
 One thing to keep in mind is that slashes (`/`) cannot be used with prefixes, so things like `diamm:archives/12` or `diamm/archives:12` are invalid.
 
-For thesession, URIs for tunebooks are of the form `https://thesession.org/members/{user_id}/sets/{set_id}`, thus making prefixes unusable for this entity type.
+For TheSession, URIs for tunebooks are of the form `https://thesession.org/members/{user_id}/sets/{set_id}`, thus making prefixes unusable for this entity type.
 
-For instructions on how to add prefixes, see [this section](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide) of the Virtuoso setup guide.
+For instructions on how to add prefixes, see [this section](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide#1-add-the-name-space-prefix-to-facilitate-the-sparql-query) of the Virtuoso setup guide.
 
 | Prefix | Value |
 | --- | --- |
@@ -37,4 +37,4 @@ For instructions on how to add prefixes, see [this section](https://github.com/D
 | `tst:` | <https://thesession.org/tunes/> |
 | `tsr:` | <https://thesession.org/recordings/> |
 | `tse:` | <https://thesession.org/events/> |
-| `tss:` | < https://thesession.org/sessions/> |
+| `tss:` | <https://thesession.org/sessions/> |
