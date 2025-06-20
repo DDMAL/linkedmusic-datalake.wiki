@@ -11,13 +11,9 @@
 <td>
 
 ```
-PREFIX wd: <http://www.wikidata.org/entity/>
-PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-
-
 SELECT DISTINCT ?session
 WHERE {
-  GRAPH <https://thesession.org/> {
+  GRAPH <https://linkedmusic.ca/graphs/thesession/> {
     ?session wdt:P276 wd:Q340 .
   }
 }
@@ -43,14 +39,9 @@ LIMIT 100
 <td>
 
 ```
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX wd: <http://www.wikidata.org/entity/>
-PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-
-
 SELECT DISTINCT ?trackname
 WHERE {
-  GRAPH <http://www.DTL.org/> {
+  GRAPH <https://linkedmusic.ca/graphs/dig-that-lick/> {
     ?track wdt:P8546 wd:Q60 .
     ?track rdfs:label ?trackname .
   }
@@ -81,14 +72,9 @@ Dig That Lick only allows searching for musical patterns. It is impossible to fi
 <td>
 
 ```
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX wd: <http://www.wikidata.org/entity/>
-PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-
-
 SELECT DISTINCT ?trackname ?song ?solo
 WHERE {
-  GRAPH <http://www.DTL.org/> {
+  GRAPH <https://linkedmusic.ca/graphs/dig-that-lick/> {
     ?solo wdt:P175 wd:Q103767 .
     ?solo wdt:P361 ?track .
     ?track rdfs:label ?trackname .
@@ -119,16 +105,12 @@ Targets MusicBrainz (recordings) and Dig That Lick (jazz solos). Caveat: you sti
 <td>
 
 ```
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX wd: <http://www.wikidata.org/entity/>
-PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-
 SELECT DISTINCT ?trackTitle ?track ?solo ?work
 WHERE {
-  GRAPH <https://thesession.org/> {
+  GRAPH <https://linkedmusic.ca/graphs/thesession/> {
      ?track rdfs:label ?trackTitle .
   }
-  GRAPH <http://www.DTL.org/> {
+  GRAPH <https://linkedmusic.ca/graphs/dig-that-lick/> {
      ?lick rdfs:label ?trackTitle .
      ?lick wdt:P2888 ?trackID .
      ?solo wdt:P361 ?lick .
