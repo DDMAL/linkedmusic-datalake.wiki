@@ -4,7 +4,7 @@ Welcome to the Wiki for [**LinkedMusic**](https://linkedmusic.ca/), an open-sour
 
 To link our data, we reconcile entities to [**Wikidata**](https://www.wikidata.org/wiki/Wikidata:Main_Page) using [**OpenRefine**](https://openrefine.org/). Finally, all reconciled RDF data is loaded into a [**Virtuoso**](https://virtuoso.openlinksw.com/) quad store, providing robust SPARQL querying performance and graph management. Eventually, this graph will be queried using a Large Language Model-based (LLM) interface, which will convert user inputs to a SPARQL query.
 
-Currently, we have a staging Virtuoso instance running at [https://virtuoso.staging.simssa.ca/](https://virtuoso.staging.simssa.ca/). A [McGill VPN](https://www.mcgill.ca/it/files/it/channels/attach/working_remotely_setup_guide.pdf) is required to access the site remotely.
+There is a production Virtuoso server running at [https://virtuoso.simssa.ca/](https://virtuoso.simssa.ca/) and a staging server at [https://virtuoso.staging.simssa.ca/](https://virtuoso.staging.simssa.ca/). A [McGill VPN](https://www.mcgill.ca/it/files/it/channels/attach/working_remotely_setup_guide.pdf) is required to access the site remotely.
 
 ## [UNDER CONSTRUCTION] Structure of This Wiki
 
