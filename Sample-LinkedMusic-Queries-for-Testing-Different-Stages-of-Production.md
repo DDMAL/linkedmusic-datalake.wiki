@@ -177,5 +177,11 @@ This section contains a list of sample queries that could not be done without Li
 | Give me a list of Sessions that took place in Greece. | As of 16 June 2025, The Session does not support location-based queries. When you filter sessions with the keyword 'Greece,' sessions in the USA and Austria are returned as well. |
 | Find all album cover arts for albums released in 1959 that were released by surf rock bands. | Cover Art Archive + MusicBrainz (and others) |
 | Return all Proper chants composed in Southern France that are in mixolydian mode | The LLM may have to clarify the definition of 'Southern France' |
+| Are there manuscripts on DIAMM and Cantus Database? | ... |
+| What genres are on Cantus Database as well as DIAMM? | DIAMM considers a number of things genres that CDB doesn't, or is folded in specifically under another CDB genre, ex. propers | 
+| What items from [Seville/Spain] are affiliated with women? | (nunnery, scribe, matroness) |
+| What items in DIAMM and Cantus DB are related in any way to [place]? | Will net origin, holding, transmission, selling, etc. |
+| What items have external links on both databases? What items have IIIF manifests? | not all pages have both, etc | 
+
 
 ***
