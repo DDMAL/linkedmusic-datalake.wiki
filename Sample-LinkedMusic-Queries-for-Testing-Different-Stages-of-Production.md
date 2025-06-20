@@ -59,6 +59,40 @@ Dig That Lick only allows searching for musical patterns. It is impossible to fi
     
 ## 3. Find anything you can find with the database plus using the information in Wikidata, e.g., the gender of the musician. ##
     
+<table>
+<tr>
+<td> Query </td> <td> SPARQL </td> <td> Notes </td>
+</tr>
+<tr>
+<td> Archives in DIAMM with an inception after 1900  </td>
+<td>
+
+```
+SELECT ?archive ?archiveName ?archiveID ?archiveInception
+WHERE {
+  GRAPH <https://linkedmusic.ca/graphs/diamm/> {
+    ?archive wdt:P2888 ?archiveID .
+    ?archive rdfs:label ?archiveName .
+  FILTER (STRSTARTS(STR(?archive), "https://www.diamm.ac.uk/archives/"))
+  }
+
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?archiveID wdt:P571 ?archiveInception .
+  }
+
+  FILTER (?archiveInception >= "1900-01-01T00:00:00Z"^^xsd:dateTime)
+}
+LIMIT 100
+```
+
+</td>
+<td>
+Queries involving WikiData take a long time. This query currently times out when run through the Virtuoso SPARQL endpoint and must be run in the ISQL prompt in the terminal.
+</td>
+</tr>
+<tr>
+</table>
+
 ## 4. Find anything across different databases and Wikidata. ##
 
 ### 4.1 Across two databases ###
