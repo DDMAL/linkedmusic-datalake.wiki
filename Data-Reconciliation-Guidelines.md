@@ -100,3 +100,6 @@ For the initial data ingestion phase, do **NOT** spend more than ~1 minute on an
 
 * Create a reconciliation sheet with columns: `local_id`, `local_label`, `chosen_QID`, `reason_for_choice`.
 * For controlled vocabularies (e.g., MusicBrainz label types like "Bootleg Production," "Original Production," etc.), record each term's mapping explicitly.
+
+# To Elaborate On
+- Processing dates and datetimes to be conform to xsd:date and xsd:dateTime requirements
