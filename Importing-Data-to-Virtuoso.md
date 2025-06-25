@@ -87,10 +87,10 @@ Virtuoso uses `.graph` files to assign uploaded data to its target graph IRI.
 nano /srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>/global.graph
 ```
 
-Then, paste the link to the homepage of the new database. Make sure there are no extra spaces or newlines. For example, for DIAMM, this would be:
+Then, paste the new database's graph name. This should be `https://linkedmusic.ca/graphs/<NEW_DATABASE_NAME>`. Make sure there are no extra spaces or newlines. For example, for DIAMM, this would be:
 
 ```
-https://www.diamm.ac.uk/
+https://linkedmusic.ca/graphs/diamm/
 ```
 
 When you run the bulk loader, it will by default look for a `global.graph` file in the same directory as the data and assign the `global.graph` file's IRI to all data found in that directory. If you would like to override this default, you can create a separate `.graph` file. For example, if you have `SAMPLE_SPECIAL_DATA.ttl`, you can make a `SAMPLE_SPECIAL_DATA.ttl.graph` file and specify a different IRI in that `.graph` file. Ensure that the names of the files are identical except for the `.graph` file extension.
@@ -154,7 +154,7 @@ For example, for DIAMM, this would be:
 ```SQL
 SPARQL
   SELECT (COUNT(*) AS ?diammCount)
-    WHERE { GRAPH <https://www.diamm.ac.uk/> { ?s ?p ?o } };
+    WHERE { GRAPH <https://linkedmusic.ca/graphs/diamm/> { ?s ?p ?o } };
 ```
 
 You should see a non-zero number representing the number of triples in your new database.
@@ -218,10 +218,10 @@ Virtuoso uses `.graph` files to assign uploaded data to its target graph IRI.
 nano /srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>/global.graph
 ```
 
-Then, paste the link to the homepage of the new database. Make sure there are no extra spaces or newlines. For example, for DIAMM, this would be:
+Then, paste the new database's graph name. This should be `https://linkedmusic.ca/graphs/<NEW_DATABASE_NAME>`. Make sure there are no extra spaces or newlines. For example, for DIAMM, this would be:
 
 ```
-https://www.diamm.ac.uk/
+https://linkedmusic.ca/graphs/diamm/
 ```
 
 When you run the bulk loader, it will by default look for a `global.graph` file in the same directory as the data and assign the `global.graph` file's IRI to all data found in that directory. If you would like to override this default, you can create a separate `.graph` file. For example, if you have `SAMPLE_SPECIAL_DATA.ttl`, you can make a `SAMPLE_SPECIAL_DATA.ttl.graph` file and specify a different IRI in that `.graph` file. Ensure that the names of the files are identical except for the `.graph` file extension.
@@ -285,7 +285,7 @@ For example, for DIAMM, this would be:
 ```SQL
 SPARQL
   SELECT (COUNT(*) AS ?diammCount)
-    WHERE { GRAPH <https://www.diamm.ac.uk/> { ?s ?p ?o } };
+    WHERE { GRAPH <https://linkedmusic.ca/graphs/diamm/> { ?s ?p ?o } };
 ```
 
 You should see a non-zero number representing the number of triples in your new database.
