@@ -22,6 +22,23 @@ LIMIT 100
 
 </td>
 <td>
+</tr>
+<td> All African cultures represented in The Global Jukebox  </td>
+<td>
+
+```
+SELECT DISTINCT ?cultureLabel ?culture
+WHERE {
+  GRAPH <https://linkedmusic.ca/graphs/theglobaljukebox/> {
+    ?culture wdt:P2341 wd:Q15 .
+    ?culture rdfs:label ?cultureLabel .
+  }
+}
+LIMIT 100
+```
+
+</td>
+<td>
 </td>
 </tr>
 <tr>
