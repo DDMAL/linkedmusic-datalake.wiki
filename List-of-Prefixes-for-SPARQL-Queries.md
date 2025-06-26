@@ -16,7 +16,7 @@ For example:
 ```
 SELECT DISTINCT ?s ?p ?o
 WHERE {
-  GRAPH thesession: {
+  GRAPH ts: {
     ?s ?p ?o .
   }
 }
