@@ -6,6 +6,8 @@ This document shows how to use the bulk loader to:
 4. Use `isql` to register and bulk-load each subfolder into Virtuoso
 5. Verify that both graphs contain data
 
+It also contains information on updating/reuploading RDF files into Virtuoso.
+
 ## Table of Contents:
 * [Overview](#Overview)
 * [Production](#Production)
@@ -159,6 +161,136 @@ SPARQL
 
 You should see a non-zero number representing the number of triples in your new database.
 
+## Updating data
+
+You should have 2 terminals, one where you SSH into the server, and on just on your local machine. Starting in step 2, all commands will be run on the server.
+
+1. Clear the Turtle files on Virtuoso and upload the new ones
+
+Run the following command on the server to delete all Turtle files for the database:
+
+```bash
+rm /srv/virtuoso/my_virtdb/data/<DATABASE_NAME>/*.ttl
+```
+
+Then, run the following command on your machine to upload the new Turtle files:
+
+```bash
+rsync -avz -e ssh \
+  "LOCAL_PATH_TO_DATA" \
+  ddmal.prod_virtuoso:/srv/virtuoso/my_virtdb/data/<DATABASE_NAME>
+```
+
+And confirm it's on the server by running the following command on the server:
+
+```bash
+ls /srv/virtuoso/my_virtdb/data/<DATABASE_NAME>
+```
+
+2. Enter the `isql` shell.
+
+From now on, all commands will be run on the server.
+
+The credentials here are the same as what you use for Virtuoso Conductor on the web. Note that your Virtuoso account will need `dba` permissions. Contact Liam, Dylan, or Hanwen for access or to make a new account.
+
+```bash
+docker exec -it my_virtdb isql 1111 <DBA_USERNAME>
+```
+
+Then enter your password.
+
+3. Remove the Turtle files from the list of loaded files on Virtuoso
+
+Virtuoso keeps a list of Turtle files that it's loaded to avoid re-loading files, but we need to remove the files for the database that we want to update from that list so that they actually get imported. Run the following command in the `isql` prompt to clear all files for the graph that you want to update:
+
+```SQL
+DELETE FROM DB.DBA.LOAD_LIST WHERE ll_file LIKE '%/<DATABASE_NAME>/%';
+```
+
+Ensure that `DATABASE_NAME` follows the same capitalization as the folder name for that database (ideally all lowercase). For DIAMM, this would be:
+
+```SQL
+DELETE FROM DB.DBA.LOAD_LIST WHERE ll_file LIKE '%/diamm/%';
+```
+
+4. Delete the graph on Virtuoso if you're modifying existing data
+
+When you will run the bulk loader, Virtuoso will skip any triples that already exist in the database. If all you're doing is adding new triples, skip this step. However, if you're modifying any triples in the graph, you need to clear the graph on Virtuoso to get rid of the old data.
+
+To do this, you'll need to grant yourself permission to update the graph. To give yourself this permission, run the following command:
+
+```SQL
+DB.DBA.RDF_GRAPH_USER_PERMS_SET('<GRAPH_IRI>', '<DBA_USERNAME>', 7);
+```
+
+`DBA_USERNAME` is the same username that you use on Conductor and that you used to enter the `isql` shell in step 2. For DIAMM and for Simon's user, this would be:
+
+```SQL
+DB.DBA.RDF_GRAPH_USER_PERMS_SET('https://linkedmusic.ca/graphs/diamm/', 'sngassam', 7);
+```
+
+Then, delete the graph:
+
+```SQL
+SPARQL CLEAR GRAPH <<GRAPH_IRI>>;
+```
+
+For DIAMM, this would be:
+
+```SQL
+SPARQL CLEAR GRAPH <https://linkedmusic.ca/graphs/diamm/>;
+```
+
+5. Run the bulk loader
+
+First, register the new data. If you get "Access denied," see [Troubleshooting](#troubleshooting).
+
+```SQL
+DB.DBA.ld_dir(
+  '/database/data/<DATABASE_NAME>',      -- container path
+  '*.ttl',                               -- match all TTLs in that folder
+  NULL                                   -- NULL ⇒ look for <DATABASE_NAME>.ttl.graph
+);
+```
+
+Then, run the bulk loader
+
+```SQL
+DB.DBA.rdf_loader_run();
+```
+
+Then, verify the status of the new database. You should see `ll_state` having a value of 2 if the files were loaded correctly.
+
+```SQL
+SELECT ll_file, ll_graph, ll_state, ll_error
+  FROM DB.DBA.load_list
+ WHERE ll_file LIKE '%/<NEW_DATABASE_NAME>/%';
+```
+
+Then, commit the loaded triples
+
+```SQL
+checkpoint;
+```
+
+6. Verify that the data was successfully imported
+
+Run the following command to count the triples for the database, you should see a non-zero number.
+
+```SQL
+SPARQL
+  SELECT (COUNT(*) AS ?<DATABASE_NAME>Count)
+    WHERE { GRAPH <<GRAPH_IRI>> { ?s ?p ?o } };
+```
+
+For example, for DIAMM, this would be:
+
+```SQL
+SPARQL
+  SELECT (COUNT(*) AS ?diammCount)
+    WHERE { GRAPH <https://linkedmusic.ca/graphs/diamm/> { ?s ?p ?o } };
+```
+
 # Staging
 
 ## 1. SSH into Virtuoso and Verify Docker Permissions
@@ -289,6 +421,136 @@ SPARQL
 ```
 
 You should see a non-zero number representing the number of triples in your new database.
+
+## Updating data
+
+You should have 2 terminals, one where you SSH into the server, and on just on your local machine. Starting in step 2, all commands will be run on the server.
+
+1. Clear the Turtle files on Virtuoso and upload the new ones
+
+Run the following command on the server to delete all Turtle files for the database:
+
+```bash
+rm /srv/webapps/virtuoso/my_virtdb/data/<DATABASE_NAME>/*.ttl
+```
+
+Then, run the following command on your machine to upload the new Turtle files:
+
+```bash
+rsync -avz -e ssh \
+  "LOCAL_PATH_TO_DATA" \
+  ddmal.prod_virtuoso:/srv/webapps/virtuoso/my_virtdb/data/<DATABASE_NAME>
+```
+
+And confirm it's on the server by running the following command on the server:
+
+```bash
+ls /srv/webapps/virtuoso/my_virtdb/data/<DATABASE_NAME>
+```
+
+2. Enter the `isql` shell.
+
+From now on, all commands will be run on the server.
+
+The credentials here are the same as what you use for Virtuoso Conductor on the web. Note that your Virtuoso account will need `dba` permissions. Contact Liam, Dylan, or Hanwen for access or to make a new account.
+
+```bash
+docker exec -it my_virtdb isql 1111 <DBA_USERNAME>
+```
+
+Then enter your password.
+
+3. Remove the Turtle files from the list of loaded files on Virtuoso
+
+Virtuoso keeps a list of Turtle files that it's loaded to avoid re-loading files, but we need to remove the files for the database that we want to update from that list so that they actually get imported. Run the following command in the `isql` prompt to clear all files for the graph that you want to update:
+
+```SQL
+DELETE FROM DB.DBA.LOAD_LIST WHERE ll_file LIKE '%/<DATABASE_NAME>/%';
+```
+
+Ensure that `DATABASE_NAME` follows the same capitalization as the folder name for that database (ideally all lowercase). For DIAMM, this would be:
+
+```SQL
+DELETE FROM DB.DBA.LOAD_LIST WHERE ll_file LIKE '%/diamm/%';
+```
+
+4. Delete the graph on Virtuoso if you're modifying existing data
+
+When you will run the bulk loader, Virtuoso will skip any triples that already exist in the database. If all you're doing is adding new triples, skip this step. However, if you're modifying any triples in the graph, you need to clear the graph on Virtuoso to get rid of the old data.
+
+To do this, you'll need to grant yourself permission to update the graph. To give yourself this permission, run the following command:
+
+```SQL
+DB.DBA.RDF_GRAPH_USER_PERMS_SET('<GRAPH_IRI>', '<DBA_USERNAME>', 7);
+```
+
+`DBA_USERNAME` is the same username that you use on Conductor and that you used to enter the `isql` shell in step 2. For DIAMM and for Simon's user, this would be:
+
+```SQL
+DB.DBA.RDF_GRAPH_USER_PERMS_SET('https://linkedmusic.ca/graphs/diamm/', 'sngassam', 7);
+```
+
+Then, delete the graph:
+
+```SQL
+SPARQL CLEAR GRAPH <<GRAPH_IRI>>;
+```
+
+For DIAMM, this would be:
+
+```SQL
+SPARQL CLEAR GRAPH <https://linkedmusic.ca/graphs/diamm/>;
+```
+
+5. Run the bulk loader
+
+First, register the new data. If you get "Access denied," see [Troubleshooting](#troubleshooting).
+
+```SQL
+DB.DBA.ld_dir(
+  '/database/data/<DATABASE_NAME>',      -- container path
+  '*.ttl',                               -- match all TTLs in that folder
+  NULL                                   -- NULL ⇒ look for <DATABASE_NAME>.ttl.graph
+);
+```
+
+Then, run the bulk loader
+
+```SQL
+DB.DBA.rdf_loader_run();
+```
+
+Then, verify the status of the new database. You should see `ll_state` having a value of 2 if the files were loaded correctly.
+
+```SQL
+SELECT ll_file, ll_graph, ll_state, ll_error
+  FROM DB.DBA.load_list
+ WHERE ll_file LIKE '%/<NEW_DATABASE_NAME>/%';
+```
+
+Then, commit the loaded triples
+
+```SQL
+checkpoint;
+```
+
+6. Verify that the data was successfully imported
+
+Run the following command to count the triples for the database, you should see a non-zero number.
+
+```SQL
+SPARQL
+  SELECT (COUNT(*) AS ?<DATABASE_NAME>Count)
+    WHERE { GRAPH <<GRAPH_IRI>> { ?s ?p ?o } };
+```
+
+For example, for DIAMM, this would be:
+
+```SQL
+SPARQL
+  SELECT (COUNT(*) AS ?diammCount)
+    WHERE { GRAPH <https://linkedmusic.ca/graphs/diamm/> { ?s ?p ?o } };
+```
 
 # Troubleshooting
 
