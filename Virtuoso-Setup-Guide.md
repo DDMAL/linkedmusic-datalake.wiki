@@ -122,11 +122,16 @@ Note: Make sure to rerun these lines after loading a new JSON-LD (for text index
 ```
 
 ### Other configurations:
-## 1. Add the Name Space Prefix to facilitate the SPARQL query
-- From Conductor, navigate to "Linked Data">"Namespaces" to view the list of configured prefixes and to add your own
+## 1. Add Namespace Prefixes to facilitate SPARQL queries
+
+From Conductor, navigate to "Linked Data">"Namespaces" to view the list of configured prefixes and to add your own, adding for example these prefixes for Wikidata:
 
 > `wd:` <http://www.wikidata.org/entity/>  
 > `wdt:` <http://www.wikidata.org/prop/direct/>
+
+When adding prefixes on the webpage, do not include the `:` in the prefix name, and do not include the angle brackets (`<>`) in the URI.
+
+Once you have added all prefixes, run a checkpoint. To do this, log into the `isql` prompt and run the `checkpoint;` command. Without the checkpoint command, the changes might not be properly saved next time Virtuoso restarts.
 
 ## 2. Sponger
 #### Optional: Sponge urls within the json-ld
