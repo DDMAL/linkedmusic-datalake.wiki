@@ -11,6 +11,19 @@ For instructions on how to add prefixes, see [this section](https://github.com/D
 
 The following prefixes may be used when selecting graphs to query within. Clicking the name of the graph in the table below will bring you to a list of graph-specific prefixes that may be helpful when crafting queries.
 
+Usage: When defining a graph in SPARQL using the `GRAPH` keyword, you may use a prefix instead of manually defining a graph.
+For example:
+```
+SELECT DISTINCT ?s ?p ?o
+WHERE {
+  GRAPH thesession: {
+    ?s ?p ?o .
+  }
+}
+LIMIT 100
+
+```
+
 | Database Name | Graph Prefix | Value |
 | --- | --- | --- |
 | [DIAMM](#diamm) | `diamm:` | <https://linkedmusic.ca/graphs/diamm/> |
