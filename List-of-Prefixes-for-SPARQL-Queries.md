@@ -19,6 +19,8 @@ For instructions on how to add prefixes, see [this section](https://github.com/D
 | `dp:` | <https://www.diamm.ac.uk/people/> |
 | `dr:` | <https://www.diamm.ac.uk/regions/> |
 | `ds:` | <https://www.diamm.ac.uk/sources/> |
+| `dtls:` | <https://dig-that-lick.hfm-weimar.de/similarity_search/details?melid=> |
+| `dtlt:` | <http://www.dtl.org/JE/tracks/> |
 | `mbae:` | <https://musicbrainz.org/area/> |
 | `mbat:` | <https://musicbrainz.org/artist/> |
 | `mbcd:` | <https://musicbrainz.org/cdtoc/> |
@@ -32,8 +34,14 @@ For instructions on how to add prefixes, see [this section](https://github.com/D
 | `mbrl:` | <https://musicbrainz.org/release/> |
 | `mbse:` | <https://musicbrainz.org/series/> |
 | `mbwo:` | <https://musicbrainz.org/work/> |
-| `dtls:` | <https://dig-that-lick.hfm-weimar.de/similarity_search/details?melid=> |
-| `dtlt:` | <http://www.dtl.org/JE/tracks/> |
+| `gjb:` | <https://linkedmusic.ca/graphs/theglobaljukebox/sources/> |
+| `gjc:` | <https://theglobaljukebox.org/culture/> |
+| `gje:` | <https://linkedmusic.ca/graphs/theglobaljukebox/ensembles/> |
+| `gjh:` | <https://linkedmusic.ca/graphs/theglobaljukebox/phonotactics/> |
+| `gji:` | <https://linkedmusic.ca/graphs/theglobaljukebox/instruments/> |
+| `gjm:` | <https://linkedmusic.ca/graphs/theglobaljukebox/minutage/> |
+| `gjp:` | <https://linkedmusic.ca/graphs/theglobaljukebox/parlametrics/> |
+| `gjs:` | <https://theglobaljukebox.org/song/> |
 | `tst:` | <https://thesession.org/tunes/> |
 | `tsr:` | <https://thesession.org/recordings/> |
 | `tse:` | <https://thesession.org/events/> |
