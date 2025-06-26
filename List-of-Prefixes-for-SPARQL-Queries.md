@@ -65,10 +65,10 @@ The following prefixes may be used when selecting graphs to query within. Clicki
 | `mbwo:` | <https://musicbrainz.org/work/> | Work |
 
 ### The Global Jukebox ###
-| Prefix | Value |
-| --- | --- |
+| Prefix | Value | Description |
+| --- | --- | --- |
 | `gjb:` | <https://linkedmusic.ca/graphs/theglobaljukebox/sources/> | Source |
-| `gjc:` | <https://theglobaljukebox.org/culture/> | Culture or Society |
+| `gjc:` | <https://theglobaljukebox.org/culture/> | Culture or Society (often mixed within this dataset) |
 | `gje:` | <https://linkedmusic.ca/graphs/theglobaljukebox/ensembles/> | Ensemble |
 | `gjh:` | <https://linkedmusic.ca/graphs/theglobaljukebox/phonotactics/> | Phonotactics |
 | `gji:` | <https://linkedmusic.ca/graphs/theglobaljukebox/instruments/> | Instrument |
@@ -77,8 +77,8 @@ The following prefixes may be used when selecting graphs to query within. Clicki
 | `gjs:` | <https://theglobaljukebox.org/song/> | Song |
 
 ### The Session ###
-| Prefix | Value |
-| --- | --- |
+| Prefix | Value | Description |
+| --- | --- | --- |
 | `tst:` | <https://thesession.org/tunes/> | Tune |
 | `tsr:` | <https://thesession.org/recordings/> | Recording |
 | `tse:` | <https://thesession.org/events/> | Event |
