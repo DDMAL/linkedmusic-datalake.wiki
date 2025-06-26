@@ -6,10 +6,15 @@ For TheSession, URIs for tunebooks are of the form `https://thesession.org/membe
 
 For instructions on how to add prefixes, see [this section](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide#1-add-the-name-space-prefix-to-facilitate-the-sparql-query) of the Virtuoso setup guide.
 
+### WikiData ### 
 | Prefix | Value |
 | --- | --- |
 | `wd:` | <http://www.wikidata.org/entity/> |
 | `wdt:` | <http://www.wikidata.org/prop/direct/> |
+
+### DIAMM ###
+| Prefix | Value |
+| --- | --- |
 | `da:` | <https://www.diamm.ac.uk/archives/> |
 | `de:` | <https://www.diamm.ac.uk/sets/> |
 | `di:` | <https://www.diamm.ac.uk/cities/> |
@@ -19,8 +24,16 @@ For instructions on how to add prefixes, see [this section](https://github.com/D
 | `dp:` | <https://www.diamm.ac.uk/people/> |
 | `dr:` | <https://www.diamm.ac.uk/regions/> |
 | `ds:` | <https://www.diamm.ac.uk/sources/> |
+
+### Dig That Lick ###
+| Prefix | Value |
+| --- | --- |
 | `dtls:` | <https://dig-that-lick.hfm-weimar.de/similarity_search/details?melid=> |
 | `dtlt:` | <http://www.dtl.org/JE/tracks/> |
+
+### MusicBrainz ###
+| Prefix | Value |
+| --- | --- |
 | `mbae:` | <https://musicbrainz.org/area/> |
 | `mbat:` | <https://musicbrainz.org/artist/> |
 | `mbcd:` | <https://musicbrainz.org/cdtoc/> |
@@ -34,6 +47,10 @@ For instructions on how to add prefixes, see [this section](https://github.com/D
 | `mbrl:` | <https://musicbrainz.org/release/> |
 | `mbse:` | <https://musicbrainz.org/series/> |
 | `mbwo:` | <https://musicbrainz.org/work/> |
+
+### The Global Jukebox ###
+| Prefix | Value |
+| --- | --- |
 | `gjb:` | <https://linkedmusic.ca/graphs/theglobaljukebox/sources/> |
 | `gjc:` | <https://theglobaljukebox.org/culture/> |
 | `gje:` | <https://linkedmusic.ca/graphs/theglobaljukebox/ensembles/> |
@@ -42,6 +59,10 @@ For instructions on how to add prefixes, see [this section](https://github.com/D
 | `gjm:` | <https://linkedmusic.ca/graphs/theglobaljukebox/minutage/> |
 | `gjp:` | <https://linkedmusic.ca/graphs/theglobaljukebox/parlametrics/> |
 | `gjs:` | <https://theglobaljukebox.org/song/> |
+
+### The Session ###
+| Prefix | Value |
+| --- | --- |
 | `tst:` | <https://thesession.org/tunes/> |
 | `tsr:` | <https://thesession.org/recordings/> |
 | `tse:` | <https://thesession.org/events/> |
