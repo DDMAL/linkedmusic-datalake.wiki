@@ -57,7 +57,7 @@ LIMIT 100
 ### Dig That Lick ###
 | Prefix | Value | Description |
 | --- | --- | --- |
-| `dtls:` | <https://dig-that-lick.hfm-weimar.de/similarity_search/details?melid=> | Song |
+| `dtls:` | <https://dig-that-lick.hfm-weimar.de/similarity_search/details?melid=> | Solo |
 | `dtlt:` | <http://www.dtl.org/JE/tracks/> | Track |
 
 ### MusicBrainz ###
