@@ -39,6 +39,7 @@ LIMIT 100
 
 </td>
 <td>
+The `LIMIT 100` truncates results after the first 100 shown.
 </td>
 </tr>
 <tr>
