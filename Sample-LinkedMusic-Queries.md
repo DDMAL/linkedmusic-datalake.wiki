@@ -1,11 +1,12 @@
-# Benchmark Testing Queries
-
 ## 1. Find anything you can find via the database's website. ##
 
+### The Session
 <table>
+
 <tr>
 <td> Query </td> <td> SPARQL </td> <td> Notes </td>
 </tr>
+
 <tr>
 <td> Anything in The Session taking place in Montreal  </td>
 <td>
@@ -22,7 +23,19 @@ LIMIT 100
 
 </td>
 <td>
+</td>
 </tr>
+
+</table>
+
+### The Global Jukebox
+<table>
+
+<tr>
+<td> Query </td> <td> SPARQL </td> <td> Notes </td>
+</tr>
+
+<tr>
 <td> All African cultures represented in The Global Jukebox  </td>
 <td>
 
@@ -38,11 +51,61 @@ LIMIT 100
 ```
 
 </td>
-<td>
-The `LIMIT 100` truncates results after the first 100 shown.
-</td>
+<td> The `LIMIT 100` truncates results after the first 100 shown. </td>
 </tr>
+
+</table>
+
+### Dig That Lick (DTL1000)
+<table>
+
 <tr>
+<td> Query </td> <td> SPARQL </td> <td> Notes </td>
+</tr>
+
+<tr>
+<td></td> <td></td> <td></td>
+</tr>
+
+</table>
+
+### DIAMM
+<table>
+
+<tr>
+<td> Query </td> <td> SPARQL </td> <td> Notes </td>
+</tr>
+
+<tr>
+<td></td> <td></td> <td></td>
+</tr>
+
+</table>
+
+### SIMSSA Database
+<table>
+
+<tr>
+<td> Query </td> <td> SPARQL </td> <td> Notes </td>
+</tr>
+
+<tr>
+<td></td> <td></td> <td></td>
+</tr>
+
+</table>
+
+### MusicBrainz
+<table>
+
+<tr>
+<td> Query </td> <td> SPARQL </td> <td> Notes </td>
+</tr>
+
+<tr>
+<td></td> <td></td> <td></td>
+</tr>
+
 </table>
     
 ## 2. Find anything you can find beyond what you can find on the website because you have a full access to the database. ##
