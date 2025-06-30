@@ -18,7 +18,6 @@ WHERE {
     ?session wdt:P276 wd:Q340 .
   }
 }
-LIMIT 100
 ```
 
 </td>
@@ -47,11 +46,10 @@ WHERE {
     ?culture rdfs:label ?cultureLabel .
   }
 }
-LIMIT 100
 ```
 
 </td>
-<td> The `LIMIT 100` truncates results after the first 100 shown. </td>
+<td></td>
 </tr>
 
 </table>
