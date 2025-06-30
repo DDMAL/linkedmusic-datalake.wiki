@@ -6,14 +6,26 @@ To link our data, we reconcile entities to [**Wikidata**](https://www.wikidata.o
 
 There is a production Virtuoso server running at [https://virtuoso.simssa.ca/](https://virtuoso.simssa.ca/) and a staging server at [https://virtuoso.staging.simssa.ca/](https://virtuoso.staging.simssa.ca/). A [McGill VPN](https://www.mcgill.ca/it/files/it/channels/attach/working_remotely_setup_guide.pdf) is required to access the site remotely.
 
-## [UNDER CONSTRUCTION] Structure of This Wiki
+## Wiki Table of Contents
 
-This Home page explains the purpose of LinkedMusic and shows how the Wiki is organized. The following pages cover each part of our process in more depth:
-
-* **Data Ingestion**: How we gather raw metadata, whether through APIs, data dumps, or manual exports, and how we prepare it for the graph.
-* **Reconciliation**: How we use OpenRefine to reconcile entities with Wikidata.
-* **Export & Loading**: How we export reconciled data in RDF formats (Turtle, RDF/XML) and load it into our Virtuoso quad store.
-* **Querying**: Future plans for querying the database via our SPARQL endpoint and how we plan to use LLMs to convert natural language queries to SPARQL (NLQ2SPARQL)
+* [**Accessing the Virtuoso SPARQL Endpoint**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Accessing-the-Virtuoso-SPARQL-Endpoint): how to run SPARQL queries for our Virtuoso graph database
+* [**Backing Up Data**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Backing-Up-Data): how to back up Virtuoso data with Arbutus
+* [**Data Reconciliation Guidelines**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Data-Reconciliation-Guidelines): guidelines for reconciling imported data with Wikidata
+* [**Exporting an RDF Graph from Virtuoso**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Exporting-an-RDF-Graph-from-Virtuoso)
+* [**Future Work**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Future-Work)
+* [**How to Query Across Different Databases**](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-Query-across-different-Databases(Different-RDF-Data-Source))
+* [**How to SSH into Virtuoso**](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-SSH-into-Virtuoso)
+* [**Importing Data to Virtuoso**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Importing-Data-to-Virtuoso)
+* [**ISQL (Virtuoso)**](https://github.com/DDMAL/linkedmusic-datalake/wiki/ISQL-(Virtuoso)): information about ISQL, which allows you to run SQL and SPARQL queries for Virtuoso through the command line
+* [**List of Prefixes for SPARQL Queries**](https://github.com/DDMAL/linkedmusic-datalake/wiki/List-of-Prefixes-for-SPARQL-Queries)
+* [**NLQ2SPARQL**](https://github.com/DDMAL/linkedmusic-datalake/wiki/NLQ2SPARQL): information about NLQ2SPARQL, which aims to enable large language models (LLMs) to create a SPARQL query when given a natural language query (musicological question)
+* [**NLQ2SPARQL Q&A**](https://github.com/DDMAL/linkedmusic-datalake/wiki/NLQ2SPARQL-Q&A-(Unfinished)): similar as above
+* [**RDF Conversion Guidelines**](https://github.com/DDMAL/linkedmusic-datalake/wiki/RDF-Conversion-Guidelines)
+* [**Sample LinkedMusic Queries for Testing Different Stages of Production**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Sample-LinkedMusic-Queries-for-Testing-Different-Stages-of-Production): benchmark queries for testing the NLQ2SPARQL process
+* [**Virtuoso Setup Guide**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide): how to set up a new Virtuoso instance
+* [**Wikidata Uploading (Feast Day Project)**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Wikidata-Uploading-(Feast-Day-Project)):
+* [**Wikidata: Things we should add**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Wikidata:-Things-we-should-add): a list of entities that could be added to Wikidata
+* [**Working with Virtuoso**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Working-with-Virtuoso): miscellaneous advice for using Virtuoso
 
 ## Completed Work
 
