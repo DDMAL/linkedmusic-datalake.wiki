@@ -8,6 +8,10 @@
 - If a property points to another entity in the dataset, always point to it, never to the QID
 - If a property is backwards, that's fine so long as the subject is a URI
 - For data that has multiple values in multiple languages, specify the language when possible
+- When choosing what information to put in the graph, always put the most specific information, as you can query the rest
+	- This is Wikidata's philosophy; as a consequence, there may not be ideal property mappings when relying on less specific information
+	- E.g., If you have both the city and venue where a Session took place, then only store the venue, as you will be able to query the city from the venue. In this case, there are clear properties to match Session to venue (P276) and the venue to the city (P131), but there is no obvious property to match the Session to its city.
+
 
 # Methods to find properties #
 
