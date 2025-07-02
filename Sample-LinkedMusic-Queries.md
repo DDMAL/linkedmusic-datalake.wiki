@@ -154,8 +154,8 @@ Dig That Lick only allows searching for musical patterns. It is impossible to fi
 ```
 SELECT DISTINCT ?timeSigs 
 WHERE{
- ?reel wdt:P7937 wd:Q1079270. #find all jigs
- ?reel wdt:P3440 ?timeSigs    #find all time signatures
+ ?jig wdt:P7937 wd:Q1079270. #find all jigs
+ ?jig wdt:P3440 ?timeSigs    #find all time signatures
 } LIMIT 100
 ```
 
