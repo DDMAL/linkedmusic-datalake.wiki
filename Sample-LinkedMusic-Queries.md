@@ -16,8 +16,8 @@ As of 2 July 2025, this information is being recorded in a [Notion workspace](ht
 ```
 SELECT DISTINCT ?session
 WHERE {
-  GRAPH <https://linkedmusic.ca/graphs/thesession/> {
-    ?session wdt:P276 wd:Q340 .
+  GRAPH ts: {
+    ?session wdt:P131 wd:Q340 .
   }
 }
 ```
