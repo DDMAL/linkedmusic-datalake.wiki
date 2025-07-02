@@ -1,6 +1,6 @@
-## 1. Find anything you can find via the database's website. ##
-
 As of 2 July 2025, this information is being recorded in a [Notion workspace](https://www.notion.so/2224f7a37fcd80329694db0f0c5b0ef5?v=2224f7a37fcd80f38f94000cdbafdf9b&source=copy_link).
+
+## 1. Find anything you can find via the database's website. ##
 
 ### The Session
 <table>
