@@ -14,10 +14,10 @@ As of 2 July 2025, this information is being recorded in a [Notion workspace](ht
 <td>
 
 ```
-SELECT DISTINCT ?session
+SELECT DISTINCT ?x
 WHERE {
   GRAPH ts: {
-    ?session wdt:P131 wd:Q340 .
+    ?x wdt:P131 wd:Q340 .
   }
 }
 ```
