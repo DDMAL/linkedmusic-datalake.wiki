@@ -114,7 +114,7 @@ WHERE {
     
 ## 2. Find anything you can find beyond what you can find on the website because you have a full access to the database. ##
 
-
+### Dig That Lick (DTL1000)
 <table>
 <tr>
 <td> Query </td> <td> SPARQL </td> <td> Notes </td>
@@ -142,6 +142,7 @@ Dig That Lick only allows searching for musical patterns. It is impossible to fi
 <tr>
 </table>
 
+### The Session
 <table>
 <tr>
 <td> Query </td> <td> SPARQL </td> <td> Notes </td>
