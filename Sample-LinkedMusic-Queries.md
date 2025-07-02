@@ -141,6 +141,30 @@ Dig That Lick only allows searching for musical patterns. It is impossible to fi
 </tr>
 <tr>
 </table>
+
+<table>
+<tr>
+<td> Query </td> <td> SPARQL </td> <td> Notes </td>
+</tr>
+<tr>
+<td> Different time signatures for jigs in The Session  </td>
+<td>
+
+```
+SELECT DISTINCT ?timeSigs 
+WHERE{
+ ?reel wdt:P7937 wd:Q1079270. #find all jigs
+ ?reel wdt:P3440 ?timeSigs    #find all time signatures
+} LIMIT 100
+```
+
+</td>
+<td>
+The Session lets you search for tunes, and for genres such as jigs, but you can't search for time signatures.
+</td>
+</tr>
+<tr>
+</table>
     
 ## 3. Find anything you can find with the database plus using the information in Wikidata, e.g., the gender of the musician. ##
     
