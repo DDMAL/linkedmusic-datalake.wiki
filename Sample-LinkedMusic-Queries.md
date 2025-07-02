@@ -43,7 +43,7 @@ WHERE {
 ```
 SELECT DISTINCT ?cultureLabel ?culture
 WHERE {
-  GRAPH <https://linkedmusic.ca/graphs/theglobaljukebox/> {
+  GRAPH gj: {
     ?culture wdt:P2341 wd:Q15 .
     ?culture rdfs:label ?cultureLabel .
   }
