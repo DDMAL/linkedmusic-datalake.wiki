@@ -172,6 +172,25 @@ WHERE {
 };
 ```
 
+## 3. Move transaction log files to their own directory
+
+If you have `CheckpointAuditTrail` set to `1` in `virtuoso.ini`, you should also configure Virtuoso to put all transaction files in their own directory, otherwise it will fill up the main directory.
+
+To do this, first shut down Virtuoso by running `shutdown;` in the `isql` prompt.
+
+Then, in the `virtuoso.ini` file, change the `TransactionFile` setting to reflect the new path, keeping the same filename. As an example, change `../database/virtuoso20250702133900.trx` to `../database/transaction-logs/virtuoso20250702133900.trx`.
+
+Then, run the following commands to make the new folder and move all transaction files to it. The paths are written for the setup on the Virtuoso production server so change them if your paths are different.
+
+```bash
+sudo mkdir /srv/virtuoso/my_virtdb/transaction-logs
+sudo mv /srv/virtuoso/my_virtdb/*.ttl /srv/virtuoso/my_virtdb/transaction_logs/
+```
+
+The `sudo mkdir` and `sudo mv` are because the files and folders are all owned by the `root` user.
+
+Finally, restart Virtuoso with `docker restart my_virtdb`.
+
 # `virtuoso.ini` Configurations
 
 Below is a complete list of modifications made to the default `virtuoso.ini` file on the **production** server. Staging is using default settings as of 18 June 2025 (with the exception of the `DirsAllowed` change). Referenced documentation was found on [this page](https://docs.openlinksw.com/virtuoso/ch-server/). However, it appears to be significantly out of date. The default `virtuoso.ini` file is much smaller in the documentation than the default that was on production. Some of the parameters have been changed or removed and many of the default values are different.
