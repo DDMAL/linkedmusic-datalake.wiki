@@ -37,15 +37,19 @@ WHERE {
 </tr>
 
 <tr>
-<td> All African cultures represented in The Global Jukebox  </td>
+<td> All Songs in The Global Jukebox from cultures in Africa </td>
 <td>
 
 ```
-SELECT DISTINCT ?cultureLabel ?culture
+SELECT DISTINCT ?songLabel ?song ?cultureLabel ?culture
 WHERE {
   GRAPH gj: {
-    ?culture wdt:P2341 wd:Q15 .
+    ?song wdt:P2341 wd:Q15. #songs from Africa
+    ?song wdt:P2596 ?culture . #culture song is from
     ?culture rdfs:label ?cultureLabel .
+    ?song rdfs:label ?songLabel.
+    FILTER (STRSTARTS(STR(?culture), STR(gjc:)))
+     FILTER (STRSTARTS(STR(?song), STR(gjs:)))
   }
 }
 ```
