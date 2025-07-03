@@ -40,6 +40,7 @@ LIMIT 100
 | --- | --- | --- |
 | `wd:` | <http://www.wikidata.org/entity/> | Entity/QID |
 | `wdt:` | <http://www.wikidata.org/prop/direct/> | Property/PID |
+| `wikibase:` | <http://wikiba.se/ontology#> | Wikibase-specific items, useful when performing federated queries with Wikidata |
 
 ### DIAMM ###
 | Prefix | Value | Description |
