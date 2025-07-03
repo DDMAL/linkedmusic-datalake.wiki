@@ -13,6 +13,13 @@ WHERE {
     }
   } UNION {
     GRAPH <<GRAPH_IRI>> {
+      ?s rdfs:label ?o .
+      ?s rdf:type ?stype .
+      BIND(rdfs:label AS ?p)
+      BIND("label" as ?otype)
+    }
+  } UNION {
+    GRAPH <<GRAPH_IRI>> {
       ?s ?p ?o .
       ?s rdf:type ?stype .
       FILTER(isLiteral(?o) || STRSTARTS(STR(?o), STR(wd:)))
@@ -41,6 +48,13 @@ WHERE {
       ?s ?p ?o .
       ?s rdf:type ?stype .
       ?o rdf:type ?otype .
+    }
+  } UNION {
+    GRAPH diamm: {
+      ?s rdfs:label ?o .
+      ?s rdf:type ?stype .
+      BIND(rdfs:label AS ?p)
+      BIND("label" as ?otype)
     }
   } UNION {
     GRAPH diamm: {
@@ -84,12 +98,14 @@ Perform another replacement with `@en` as the regex pattern and nothing as the r
 Copy the output from [Step 2](#2-reformat-the-data-into-valid-rdf) and paste it into [RDF Grapher](https://www.ldf.fi/service/rdf-grapher). Add the following prefixes above the pasted data:
 ```ttl
 @prefix wdt: <http://www.wikidata.org/prop/direct/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix <GRAPH PREFIX>: <<GRAPH IRI>> .
 ``` 
 
 e.g., for DIAMM:
 ```ttl
 @prefix wdt: <http://www.wikidata.org/prop/direct/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix diamm: <https://linkedmusic.ca/graphs/diamm/> .
 ``` 
 
