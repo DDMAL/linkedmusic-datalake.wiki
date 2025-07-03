@@ -4,25 +4,63 @@ Having a visual of the relationships between entities within a graph is useful f
 Visualizing a graph first requires the general relationships between entities. In the Virtuoso SPARQL endpoint, use the command 
 ```SPARQL
 SELECT DISTINCT ?stype ?p ?otype
-     WHERE { 
-          GRAPH <<GRAPH IRI>> { 
-               ?s ?p ?o . 
-               ?s rdf:type ?stype .
-               ?o rdf:type ?otype 
-          }
-     }
+WHERE {
+  {
+    GRAPH <<GRAPH_IRI>> {
+      ?s ?p ?o .
+      ?s rdf:type ?stype .
+      ?o rdf:type ?otype .
+    }
+  } UNION {
+    GRAPH <<GRAPH_IRI>> {
+      ?s ?p ?o .
+      ?s rdf:type ?stype .
+      FILTER(isLiteral(?o) || STRSTARTS(STR(?o), STR(wd:)))
+    }
+
+    {
+      SELECT ?p ?otype
+      WHERE {
+        SERVICE <https://query.wikidata.org/sparql> {
+          ?prop wikibase:directClaim ?p .
+          ?prop rdfs:label ?otype .
+          FILTER(LANG(?otype) = "en")
+        }
+      }
+    }
+  }
+}
 ```
 
 e.g., for DIAMM:
 ```SPARQL
 SELECT DISTINCT ?stype ?p ?otype
-     WHERE { 
-          GRAPH diamm: { 
-               ?s ?p ?o . 
-               ?s rdf:type ?stype .
-               ?o rdf:type ?otype 
-          }
-     }
+WHERE {
+  {
+    GRAPH diamm: {
+      ?s ?p ?o .
+      ?s rdf:type ?stype .
+      ?o rdf:type ?otype .
+    }
+  } UNION {
+    GRAPH diamm: {
+      ?s ?p ?o .
+      ?s rdf:type ?stype .
+      FILTER(isLiteral(?o) || STRSTARTS(STR(?o), STR(wd:)))
+    }
+
+    {
+      SELECT ?p ?otype
+      WHERE {
+        SERVICE <https://query.wikidata.org/sparql> {
+          ?prop wikibase:directClaim ?p .
+          ?prop rdfs:label ?otype .
+          FILTER(LANG(?otype) = "en")
+        }
+      }
+    }
+  }
+}
 ```
 
 Download the results as a TSV.
@@ -39,6 +77,8 @@ Go to `Edit > Replace` to open the Find/Replace menu. Make sure "Use Regular Exp
 Use `$` as the regex pattern to find the end of each line.
 
 Use ` .` as the replacement to add a space and a period at the end of each line.
+
+Perform another replacement with `@en` as the regex pattern and nothing as the replacement to remove the `@en` from the end of literals.
 
 ## 3. Generate the graph visual
 Copy the output from [Step 2](#2-reformat-the-data-into-valid-rdf) and paste it into [RDF Grapher](https://www.ldf.fi/service/rdf-grapher). Add the following prefixes above the pasted data:
