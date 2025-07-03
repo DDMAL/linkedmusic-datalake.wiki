@@ -235,8 +235,36 @@ LIMIT 100
 <td>
 Targets MusicBrainz (recordings) and Dig That Lick (jazz solos). Caveat: you still have to look through the various recordings of each song to find the one with the target solo.
 </td>
+
+<td> Songs from countries where there are sessions </td>
+<td>
+
+```
+
+SELECT DISTINCT ?country ?song ?songLabel
+WHERE {
+
+?session wdt:P17 ?country.
+?session rdf:type ts:Session.
+?song wdt:P495 ?country.
+?song rdf:type gj:Song.
+?song rdfs:label ?songLabel.
+
+
+}
+```
+
+</td>
+<td>
+Targets The Session (sessions) and Global Jukebox (songs).
+</td>
+
 </tr>
+
 </table>
+
+
+
 
 ### 4.2 Across three or more databases ###
 
