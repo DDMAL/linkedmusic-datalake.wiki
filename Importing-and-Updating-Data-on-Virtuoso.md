@@ -72,7 +72,7 @@ Next, from your **local machine** (i.e., Terminal), use `rsync` or `scp` to tran
 For production:
 
 ```bash
-rsync -avz -e ssh \
+rsync -rtvz --chmod=Fa=r,ug+w -e ssh \
   "LOCAL_PATH_TO_DATA" \
   ddmal.prod_virtuoso:/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
@@ -80,28 +80,8 @@ rsync -avz -e ssh \
 For staging:
 
 ```bash
-rsync -avz -e ssh \
+rsync -rtvz --chmod=Fa=r,ug+w -e ssh \
   "LOCAL_PATH_TO_DATA" \
-  ddmal.staging_virtuoso:/srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
-```
-
-Note, you may need to add `--rsync-path="sudo rsync"` if it says you don't have the right permissions. If this is the case, let an admin know to create an issue for it.
-
-For production:
-
-```bash
-rsync -avz -e ssh \
-  "LOCAL_PATH_TO_DATA" \
-  --rsync-path="sudo rsync" \
-  ddmal.prod_virtuoso:/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
-```
-
-For staging:
-
-```bash
-rsync -avz -e ssh \
-  "LOCAL_PATH_TO_DATA" \
-  --rsync-path="sudo rsync" \
   ddmal.staging_virtuoso:/srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
 
@@ -238,7 +218,7 @@ Then, run the following command on your machine to upload the new Turtle files:
 For production:
 
 ```bash
-rsync -avz -e ssh \
+rsync -rtvz --chmod=Fa=r,ug+w -e ssh \
   "LOCAL_PATH_TO_DATA" \
   ddmal.prod_virtuoso:/srv/virtuoso/my_virtdb/data/<DATABASE_NAME>
 ```
@@ -246,7 +226,7 @@ rsync -avz -e ssh \
 For staging:
 
 ```bash
-rsync -avz -e ssh \
+rsync -rtvz --chmod=Fa=r,ug+w -e ssh \
   "LOCAL_PATH_TO_DATA" \
   ddmal.staging_virtuoso:/srv/webapps/virtuoso/my_virtdb/data/<DATABASE_NAME>
 ```
@@ -414,6 +394,28 @@ If this still doesn't work, try whitelisting `my_virtdb` instead:
 - ### Number of triples is zero when running `DB.DBA.load_list`
 
 This could happen for a number of reasons. However, it means that no RDF files were registered. Double check that your `.graph` files are not missing, misnamed, or in the wrong place. The filenames must either be `<NEW_DATABASE_NAME>.<EXTENSION>.graph` (i.e., `musicbrainz.ttl.graph`) for per-file `.graph` loading, or you must have a single `global.graph` file in the root directory for your new database.
+
+- ### `rsync` not able to transfer the files to the server
+
+Note, you may need to add `--rsync-path="sudo rsync"` to your `rsync` command if it says you don't have the right permissions. If this is the case, let an admin know to create an issue for it.
+
+For production:
+
+```bash
+rsync -rtvz --chmod=Fa=r,ug+w -e ssh \
+  "LOCAL_PATH_TO_DATA" \
+  --rsync-path="sudo rsync" \
+  ddmal.prod_virtuoso:/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
+```
+
+For staging:
+
+```bash
+rsync -rtvz --chmod=Fa=r,ug+w -e ssh \
+  "LOCAL_PATH_TO_DATA" \
+  --rsync-path="sudo rsync" \
+  ddmal.staging_virtuoso:/srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
+```
 
 # Future Work
 
