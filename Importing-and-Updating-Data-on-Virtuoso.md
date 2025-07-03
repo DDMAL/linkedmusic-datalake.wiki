@@ -15,7 +15,9 @@ It also contains information on updating/reuploading RDF files into Virtuoso.
 * [Troubleshooting](#Troubleshooting)
 * [Future Work](#Future-Work)
 
-This guide is divided in two sections. The first applies to the production server only. For staging, see the [Staging section](#Staging). Note: As of 9 June 2025, Liam is not sure why the directory structure is different on staging and production. This should be investigated. See [#347](https://github.com/DDMAL/linkedmusic-datalake/issues/347).
+This guide is divided in two sections. The first is for importing new databases, and the second is for updating data for an already present database.
+
+Note: As of 9 June 2025, Liam is not sure why the directory structure is different on staging and production. This should be investigated. See [#347](https://github.com/DDMAL/linkedmusic-datalake/issues/347).
 
 We will be following the process outlined in [this guide](https://vos.openlinksw.com/owiki/wiki/VOS/VirtBulkRDFLoader), which describes how to use Virtuoso's bulk loader for data import. Note that it requires the data to already be in one of the following RDF formats:
 
