@@ -232,6 +232,8 @@ LIMIT 100
 ```
 
 </td>
+</tr>
+<tr>
 <td>
 Targets MusicBrainz (recordings) and Dig That Lick (jazz solos). Caveat: you still have to look through the various recordings of each song to find the one with the target solo.
 </td>
@@ -240,7 +242,6 @@ Targets MusicBrainz (recordings) and Dig That Lick (jazz solos). Caveat: you sti
 <td>
 
 ```
-
 SELECT DISTINCT ?country ?song ?songLabel
 WHERE {
 
