@@ -2,9 +2,10 @@ Having a visual of the relationships between entities within a graph is useful f
 
 ## 1. Find the general relationships between entities
 Visualizing a graph first requires the general relationships between entities. In the Virtuoso SPARQL endpoint, use the command 
-```SELECT DISTINCT ?stype ?p ?otype
+```SPARQL
+SELECT DISTINCT ?stype ?p ?otype
      WHERE { 
-          GRAPH <GRAPH IRI> { 
+          GRAPH <<GRAPH IRI>> { 
                ?s ?p ?o . 
                ?s rdf:type ?stype .
                ?o rdf:type ?otype 
@@ -13,7 +14,7 @@ Visualizing a graph first requires the general relationships between entities. I
 ```
 
 e.g., for DIAMM:
-```
+```SPARQL
 SELECT DISTINCT ?stype ?p ?otype
      WHERE { 
           GRAPH diamm: { 
@@ -41,13 +42,13 @@ Use ` .` as the replacement to add a space and a period at the end of each line.
 
 ## 3. Generate the graph visual
 Copy the output from [Step 2](#2-reformat-the-data-into-valid-rdf) and paste it into [RDF Grapher](https://www.ldf.fi/service/rdf-grapher). Add the following prefixes above the pasted data:
-```
+```ttl
 @prefix wdt: <http://www.wikidata.org/prop/direct/> .
-@prefix <GRAPH PREFIX>: <GRAPH IRI> .
+@prefix <GRAPH PREFIX>: <<GRAPH IRI>> .
 ``` 
 
 e.g., for DIAMM:
-```
+```ttl
 @prefix wdt: <http://www.wikidata.org/prop/direct/> .
 @prefix diamm: <https://linkedmusic.ca/graphs/diamm/> .
 ``` 
