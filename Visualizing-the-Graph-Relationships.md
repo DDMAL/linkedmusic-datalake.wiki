@@ -29,7 +29,9 @@ Download the results as a TSV.
 ## 2. Reformat the data into valid RDF
 Open the TSV from [Step 1](#1-find-the-general-relationships-between-entities) into Visual Studio Code.
 
-Delete the blank line at the end of the file.
+Delete the first line (column headers).
+
+Delete blank line at the end of the file.
 
 Go to `Edit > Replace` to open the Find/Replace menu. Make sure "Use Regular Expression" (the third checkbox with the symbol `.*`) is checked.
 
