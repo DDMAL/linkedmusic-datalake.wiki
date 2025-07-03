@@ -147,7 +147,7 @@ At the `SQL>` prompt, run the following. Remember to replace both `<NEW_DATABASE
 
 ```SQL
 SPARQL
-  SELECT (COUNT(*) AS ?<NEW_DATABASE_NAME>Count)
+  SELECT (COUNT(*) AS ?count)
     WHERE { GRAPH <<GRAPH_IRI>> { ?s ?p ?o } };
 ```
 
@@ -155,7 +155,7 @@ For example, for DIAMM, this would be:
 
 ```SQL
 SPARQL
-  SELECT (COUNT(*) AS ?diammCount)
+  SELECT (COUNT(*) AS ?count)
     WHERE { GRAPH <https://linkedmusic.ca/graphs/diamm/> { ?s ?p ?o } };
 ```
 
@@ -279,7 +279,7 @@ Run the following command to count the triples for the database, you should see 
 
 ```SQL
 SPARQL
-  SELECT (COUNT(*) AS ?<DATABASE_NAME>Count)
+  SELECT (COUNT(*) AS ?count)
     WHERE { GRAPH <<GRAPH_IRI>> { ?s ?p ?o } };
 ```
 
@@ -287,7 +287,7 @@ For example, for DIAMM, this would be:
 
 ```SQL
 SPARQL
-  SELECT (COUNT(*) AS ?diammCount)
+  SELECT (COUNT(*) AS ?count)
     WHERE { GRAPH <https://linkedmusic.ca/graphs/diamm/> { ?s ?p ?o } };
 ```
 
@@ -408,7 +408,7 @@ At the `SQL>` prompt, run the following. Remember to replace both `<NEW_DATABASE
 
 ```SQL
 SPARQL
-  SELECT (COUNT(*) AS ?<NEW_DATABASE_NAME>Count)
+  SELECT (COUNT(*) AS ?count)
     WHERE { GRAPH <<GRAPH_IRI>> { ?s ?p ?o } };
 ```
 
@@ -416,7 +416,7 @@ For example, for DIAMM, this would be:
 
 ```SQL
 SPARQL
-  SELECT (COUNT(*) AS ?diammCount)
+  SELECT (COUNT(*) AS ?count)
     WHERE { GRAPH <https://linkedmusic.ca/graphs/diamm/> { ?s ?p ?o } };
 ```
 
@@ -540,7 +540,7 @@ Run the following command to count the triples for the database, you should see 
 
 ```SQL
 SPARQL
-  SELECT (COUNT(*) AS ?<DATABASE_NAME>Count)
+  SELECT (COUNT(*) AS ?count)
     WHERE { GRAPH <<GRAPH_IRI>> { ?s ?p ?o } };
 ```
 
@@ -548,7 +548,7 @@ For example, for DIAMM, this would be:
 
 ```SQL
 SPARQL
-  SELECT (COUNT(*) AS ?diammCount)
+  SELECT (COUNT(*) AS ?count)
     WHERE { GRAPH <https://linkedmusic.ca/graphs/diamm/> { ?s ?p ?o } };
 ```
 
