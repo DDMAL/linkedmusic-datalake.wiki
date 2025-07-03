@@ -1,0 +1,55 @@
+Having a visual of the relationships between entities within a graph is useful for both debugging graph structure and generating/debugging SPARQL queries. Once a graph structure is finalized, the visual will not need to be recreated and thus automation of this process would be overkill.
+
+## 1. Find the general relationships between entities
+Visualizing a graph first requires the general relationships between entities. In the Virtuoso SPARQL endpoint, use the command 
+```SELECT DISTINCT ?stype ?p ?otype
+     WHERE { 
+          GRAPH <GRAPH IRI> { 
+               ?s ?p ?o . 
+               ?s rdf:type ?stype .
+               ?o rdf:type ?otype 
+          }
+     }
+```
+
+e.g., for DIAMM:
+```
+SELECT DISTINCT ?stype ?p ?otype
+     WHERE { 
+          GRAPH diamm: { 
+               ?s ?p ?o . 
+               ?s rdf:type ?stype .
+               ?o rdf:type ?otype 
+          }
+     }
+```
+
+Download the results as a TSV.
+
+## 2. Reformat the data into valid RDF
+Open the TSV from [Step 1](#1-find-the-general-relationships-between-entities) into Visual Studio Code.
+
+Delete the blank line at the end of the file.
+
+Go to `Edit > Replace` to open the Find/Replace menu. Make sure "Use Regular Expression" (the third checkbox with the symbol `.*`) is checked.
+
+Use `$` as the regex pattern to find the end of each line.
+
+Use ` .` as the replacement to add a space and a period at the end of each line.
+
+## 3. Generate the graph visual
+Copy the output from [Step 2](#2-reformat-the-data-into-valid-rdf) and paste it into [RDF Grapher](https://www.ldf.fi/service/rdf-grapher). Add the following prefixes above the pasted data:
+```
+@prefix wdt: <http://www.wikidata.org/prop/direct/> .
+@prefix <GRAPH PREFIX>: <GRAPH IRI> .
+``` 
+
+e.g., for DIAMM:
+```
+@prefix wdt: <http://www.wikidata.org/prop/direct/> .
+@prefix diamm: <https://linkedmusic.ca/graphs/diamm/> .
+``` 
+
+Make sure the "From format:" is set to "Turtle". If the dataset is large, it may be prudent to check the "Send form as HTTP POST (needed for large RDF data):" option.
+
+Click "Visualize" to generate the graph visual.
