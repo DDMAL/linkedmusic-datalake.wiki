@@ -112,3 +112,5 @@ e.g., for DIAMM:
 Make sure the "From format:" is set to "Turtle". If the dataset is large, it may be prudent to check the "Send form as HTTP POST (needed for large RDF data):" option.
 
 Click "Visualize" to generate the graph visual.
+
+Download the images as SVG.
