@@ -6,20 +6,27 @@ Visualizing a graph first requires the general relationships between entities. I
 SELECT DISTINCT ?stype ?p ?otype
 WHERE {
   {
-    GRAPH <<GRAPH_IRI>> {
+    GRAPH <<GRAPH IRI>> {
       ?s ?p ?o .
       ?s rdf:type ?stype .
       ?o rdf:type ?otype .
     }
   } UNION {
-    GRAPH <<GRAPH_IRI>> {
+    GRAPH <<GRAPH IRI>> {
       ?s rdfs:label ?o .
       ?s rdf:type ?stype .
       BIND(rdfs:label AS ?p)
       BIND("label" as ?otype)
     }
   } UNION {
-    GRAPH <<GRAPH_IRI>> {
+    GRAPH <<GRAPH IRI>> {
+      ?s skos:altLabel ?o .
+      ?s rdf:type ?stype .
+      BIND(skos:altLabel AS ?p)
+      BIND("alt label" as ?otype)
+    }
+  } UNION {
+    GRAPH <<GRAPH IRI>> {
       ?s ?p ?o .
       ?s rdf:type ?stype .
       FILTER(isLiteral(?o) || STRSTARTS(STR(?o), STR(wd:)))
@@ -55,6 +62,13 @@ WHERE {
       ?s rdf:type ?stype .
       BIND(rdfs:label AS ?p)
       BIND("label" as ?otype)
+    }
+  } UNION {
+    GRAPH diamm: {
+      ?s skos:altLabel ?o .
+      ?s rdf:type ?stype .
+      BIND(skos:altLabel AS ?p)
+      BIND("alt label" as ?otype)
     }
   } UNION {
     GRAPH diamm: {
@@ -99,6 +113,7 @@ Copy the output from [Step 2](#2-reformat-the-data-into-valid-rdf) and paste it 
 ```ttl
 @prefix wdt: <http://www.wikidata.org/prop/direct/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix <GRAPH PREFIX>: <<GRAPH IRI>> .
 ``` 
 
@@ -106,11 +121,10 @@ e.g., for DIAMM:
 ```ttl
 @prefix wdt: <http://www.wikidata.org/prop/direct/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix diamm: <https://linkedmusic.ca/graphs/diamm/> .
 ``` 
 
-Make sure the "From format:" is set to "Turtle". If the dataset is large, it may be prudent to check the "Send form as HTTP POST (needed for large RDF data):" option.
+Make sure the "From format:" is set to "Turtle" and the "To format:" is set to "SVG". If the dataset is large, it may be prudent to check the "Send form as HTTP POST (needed for large RDF data):" option.
 
 Click "Visualize" to generate the graph visual.
-
-Download the images as SVG.
