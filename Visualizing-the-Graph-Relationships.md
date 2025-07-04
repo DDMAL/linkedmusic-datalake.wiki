@@ -116,7 +116,7 @@ Delete blank line at the end of the file.
 
 Go to `Edit > Replace` to open the Find/Replace menu. Make sure "Use Regular Expression" (the third checkbox with the symbol `.*`) is checked.
 
-Use `$` as the regex pattern to find the end of each line.
+Use `(?<!\.)$` as the regex pattern to find the end of each line.
 
 Use ` .` as the replacement to add a space and a period at the end of each line.
 
