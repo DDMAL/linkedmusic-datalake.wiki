@@ -122,6 +122,8 @@ Use ` .` as the replacement to add a space and a period at the end of each line.
 
 Perform another replacement with `@en` as the regex pattern and nothing as the replacement to remove the `@en` from the end of literals.
 
+You now have a valid Turtle file.
+
 ## 3. Generate the graph visual
 Copy the output from [Step 2](#2-reformat-the-data-into-valid-rdf) and paste it into [RDF Grapher](https://www.ldf.fi/service/rdf-grapher). 
 
