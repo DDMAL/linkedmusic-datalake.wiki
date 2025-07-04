@@ -27,6 +27,7 @@ Virtuoso:
 * [**Importing Data to Virtuoso**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Importing-Data-to-Virtuoso)
 * [**ISQL (Virtuoso)**](https://github.com/DDMAL/linkedmusic-datalake/wiki/ISQL-(Virtuoso)): information about ISQL, which allows you to run SQL and SPARQL queries for Virtuoso through the command line
 * [**Virtuoso Setup Guide**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide): how to set up a new Virtuoso instance
+* [**Visualizing the Graph Relationships**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Visualizing-the-Graph-Relationships): how to create the visualizations the graph relationship images
 * [**Working with Virtuoso**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Working-with-Virtuoso): miscellaneous advice for using Virtuoso
 
 Other:
