@@ -26,6 +26,16 @@ WHERE {
 <td>
 </td>
 </tr>
+<tr>
+<td> Find all tunes that have been recorded with a given tune in the Session  </td>
+<td>
+
+
+</td>
+<td>
+</td>
+</tr>
+
 
 </table>
 
