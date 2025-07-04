@@ -96,20 +96,7 @@ Download the results as a TSV.
 ## 2. Reformat the data into valid RDF
 Open the TSV from [Step 1](#1-find-the-general-relationships-between-entities) into Visual Studio Code.
 
-Delete the first line (column headers).
-
-Delete blank line at the end of the file.
-
-Go to `Edit > Replace` to open the Find/Replace menu. Make sure "Use Regular Expression" (the third checkbox with the symbol `.*`) is checked.
-
-Use `$` as the regex pattern to find the end of each line.
-
-Use ` .` as the replacement to add a space and a period at the end of each line.
-
-Perform another replacement with `@en` as the regex pattern and nothing as the replacement to remove the `@en` from the end of literals.
-
-## 3. Generate the graph visual
-Copy the output from [Step 2](#2-reformat-the-data-into-valid-rdf) and paste it into [RDF Grapher](https://www.ldf.fi/service/rdf-grapher). Add the following prefixes above the pasted data:
+Replace the first line (column headers) with the following prefixes:
 ```ttl
 @prefix wdt: <http://www.wikidata.org/prop/direct/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -124,6 +111,19 @@ e.g., for DIAMM:
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix diamm: <https://linkedmusic.ca/graphs/diamm/> .
 ``` 
+
+Delete blank line at the end of the file.
+
+Go to `Edit > Replace` to open the Find/Replace menu. Make sure "Use Regular Expression" (the third checkbox with the symbol `.*`) is checked.
+
+Use `$` as the regex pattern to find the end of each line.
+
+Use ` .` as the replacement to add a space and a period at the end of each line.
+
+Perform another replacement with `@en` as the regex pattern and nothing as the replacement to remove the `@en` from the end of literals.
+
+## 3. Generate the graph visual
+Copy the output from [Step 2](#2-reformat-the-data-into-valid-rdf) and paste it into [RDF Grapher](https://www.ldf.fi/service/rdf-grapher). 
 
 Make sure the "From format:" is set to "Turtle" and the "To format:" is set to "SVG". If the dataset is large, it may be prudent to check the "Send form as HTTP POST (needed for large RDF data):" option.
 
