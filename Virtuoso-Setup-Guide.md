@@ -184,12 +184,44 @@ Then, run the following commands to make the new folder and move all transaction
 
 ```bash
 sudo mkdir /srv/virtuoso/my_virtdb/transaction-logs
-sudo mv /srv/virtuoso/my_virtdb/*.ttl /srv/virtuoso/my_virtdb/transaction_logs/
+sudo mv /srv/virtuoso/my_virtdb/*.trx /srv/virtuoso/my_virtdb/transaction_logs/
 ```
 
 The `sudo mkdir` and `sudo mv` are because the files and folders are all owned by the `root` user.
 
 Finally, restart Virtuoso with `docker restart my_virtdb`.
+
+## 4. Create a `virtuoso-users` group so that users can add/remove data without sudo
+
+First, you'll want to create the `virtuoso-users` group:
+
+```bash
+sudo groupadd virtuoso-users
+```
+
+You'll then want to add users to the group. Run the following command for each user you want to add:
+
+```bash
+sudo usermod -aG virtuoso-users <USERNAME>
+```
+
+Then, make `virtuoso-users` the group owner of the data folder and all its contents.
+
+```bash
+sudo chgrp -R virtuoso-users /srv/virtuoso/my_virtdb/data/
+```
+
+Next, set the `setgid` bit on the data folder and all subfolders. This will ensure that all newly created files and folders will keep the `virtuoso-users` group. The command will also give the group and owner permission to traverse all directories in the data folder.
+
+```bash
+find /srv/virtuoso/my_virtdb/data/ -type d -exec sudo chmod g+s,ug+x {} \;
+```
+
+Also give read/write permissions to the group and owner so that all `virtuoso-users` users can edit the files.
+
+```bash
+sudo chmod -R g+rw /srv/virtuoso/my_virtdb/data/
+```
 
 # `virtuoso.ini` Configurations
 
