@@ -1,8 +1,11 @@
-Currently, we have plans to add the following databases:
+Future databases:
+* [**SIMSSA Database**](https://db.simssa.ca/)
+* [**CantusDB**](https://cantusdatabase.org/)
+* [**Weimar Jazz Database**](https://jazzomat.hfm-weimar.de/dbformat/dboverview.html)
 * [**AcousticBrainz**](https://acousticbrainz.org/)
 * [**CritiqueBrainz**](https://critiquebrainz.org/)
 * [**ListenBrainz**](https://listenbrainz.org/)
-* [**Covert Art Archive**](https://coverartarchive.org/)
+* [**Cover Art Archive**](https://coverartarchive.org/)
 * [**Digital Analysis of Chant Transmission**](https://dact-chant.ca/)
 * [**Printed Sacred Music Database**](http://www.printed-sacred-music.org/)
 * [**Renaissance Liturgical Imprints: A Census**](https://quod.lib.umich.edu/r/relics/)
