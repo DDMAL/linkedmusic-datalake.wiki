@@ -17,6 +17,7 @@
 
 - Use P2888 (exact match) when the entity itself is reconciled
 - Use rdfs:label for entity name/label
+- Use skos:altLabel for entity alternative names
 - Use SPARQL query on to entities that have that relation to verify
 - An LLM can help to double-check results
 - Use WD search to search properties
