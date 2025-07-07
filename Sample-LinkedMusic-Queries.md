@@ -70,19 +70,19 @@ Self-explanatory
 </tr>
 
 <tr>
-<td> All Songs in The Global Jukebox from cultures in Africa </td>
+<td> All Songs in The Global Jukebox from Ethiopia </td>
 <td>
 
 ```
 SELECT DISTINCT ?songLabel ?song ?cultureLabel ?culture
 WHERE {
   GRAPH gj: {
-    ?song wdt:P2341 wd:Q15. #songs from Africa
+    ?song wdt:P495 wd:Q115. #songs from Ethiopia
     ?song wdt:P2596 ?culture . #culture song is from
     ?culture rdfs:label ?cultureLabel .
     ?song rdfs:label ?songLabel.
     FILTER (STRSTARTS(STR(?culture), STR(gjc:)))
-     FILTER (STRSTARTS(STR(?song), STR(gjs:)))
+    FILTER (STRSTARTS(STR(?song), STR(gjs:)))
   }
 }
 ```
