@@ -1,4 +1,4 @@
-As of 2 July 2025, this information is being recorded in a [Notion workspace](https://www.notion.so/2224f7a37fcd80329694db0f0c5b0ef5?v=2224f7a37fcd80f38f94000cdbafdf9b&source=copy_link).
+As of 4 July 2025, this information is being recorded in a [Google Sheet](https://docs.google.com/spreadsheets/d/1bN7N1zkJE-s-JqUNECap6FgMBYGZy8iJIBxan_cP084/edit?usp=sharing).
 
 ## 1. Find anything you can find via the database's website. ##
 
@@ -24,15 +24,38 @@ WHERE {
 
 </td>
 <td>
+This query returns both Sessions and Events.
 </td>
 </tr>
 <tr>
 <td> Find all tunes that have been recorded with a given tune in the Session  </td>
 <td>
-
+[INSERT SPARQL]
 
 </td>
 <td>
+The Session has an almost hidden way to do this on the website through specific Tune pages.
+</td>
+</tr>
+<tr>
+<td> Find all strathspeys in D Major  </td>
+<td>
+
+```
+SELECT DISTINCT ?tune ?tuneLabel
+WHERE {
+    GRAPH ts: {
+      ?tune wdt:P747 ?setting .
+      ?setting wdt:P136 wd:Q355247 .
+      ?setting wdt:P826 wd:Q1124006 .
+      ?tune rdfs:label ?tuneLabel . 
+    }
+}
+```
+
+</td>
+<td>
+Self-explanatory
 </td>
 </tr>
 
