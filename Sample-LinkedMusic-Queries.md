@@ -28,10 +28,16 @@ This query returns both Sessions and Events.
 </td>
 </tr>
 <tr>
-<td> Find all tunes that have been recorded with a given tune in the Session  </td>
+<td> Find all tunes that have been recorded on the same album as "The Mason’s Apron" in the Session  </td>
 <td>
-[INSERT SPARQL]
-
+```
+SELECT DISTINCT ?x
+WHERE {
+  GRAPH ts: {
+    ?x wdt:P131 wd:Q340 .
+  }
+}
+```
 </td>
 <td>
 The Session has an almost hidden way to do this on the website through specific Tune pages.
