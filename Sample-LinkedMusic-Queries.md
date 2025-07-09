@@ -30,17 +30,24 @@ This query returns both Sessions and Events.
 <tr>
 <td> Find all tunes that have been recorded on the same album as "The Mason’s Apron" in the Session  </td>
 <td>
+
 ```
-SELECT DISTINCT ?x
-WHERE {
-  GRAPH ts: {
-    ?x wdt:P131 wd:Q340 .
-  }
+SELECT DISTINCT ?otherTune ?otherTuneLabel WHERE {
+  ?tune a ts:Tune .
+  ?tune rdfs:label ?label .
+  FILTER(CONTAINS(LCASE(STR(?label)), "mason's apron"))
+
+  ?album wdt:P527 ?tune .
+  ?album wdt:P527 ?otherTune .
+  FILTER(?otherTune != ?tune)
+
+  ?otherTune rdfs:label ?otherTuneLabel .
 }
 ```
+
 </td>
 <td>
-The Session has an almost hidden way to do this on the website through specific Tune pages.
+The Session displays this information on Tune pages.
 </td>
 </tr>
 <tr>
