@@ -308,11 +308,11 @@ Targets MusicBrainz (recordings) and Dig That Lick (jazz solos). Caveat: you sti
 SELECT DISTINCT ?country ?song ?songLabel
 WHERE {
 
-?session wdt:P17 ?country.
+?session wdt:P17 ?country. # find countries where there are Sessions
 ?session rdf:type ts:Session.
-?song wdt:P495 ?country.
+?song wdt:P495 ?country. # find songs from those countries
 ?song rdf:type gj:Song.
-?song rdfs:label ?songLabel.
+?song rdfs:label ?songLabel. # find song names
 
 
 }
