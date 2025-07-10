@@ -79,9 +79,26 @@ WHERE {
 ```
 
 </td>
-<td></td>
+<td> Self-explanatory </td>
 </tr>
+<tr>
+<td>
+Return all the different instruments used by ensembles in the Global Jukebox
+</td>
+<td>
 
+```SPARQL
+SELECT DISTINCT ?instrument WHERE {
+ ?ensemble a gj:Ensemble .
+ ?ensemble wdt:P870 ?instrument .
+}
+```
+
+</td>
+<td>
+Note that these instruments are not of type Instrument, as The Global Jukebox database only provided names of instruments and no IDs in their Ensembles dataset.
+</td>
+</tr>
 </table>
 
 ### Dig That Lick (DTL1000)
