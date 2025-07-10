@@ -217,9 +217,9 @@ Dig That Lick only allows searching for musical patterns. It is impossible to fi
 ```SPARQL
 SELECT DISTINCT ?timeSigs 
 WHERE{
- ?jig wdt:P7937 wd:Q1079270. #find all jigs
+ ?jig wdt:P136 wd:Q1079270. #find all jigs
  ?jig wdt:P3440 ?timeSigs    #find all time signatures
-} LIMIT 100
+}
 ```
 
 </td>
