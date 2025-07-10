@@ -59,10 +59,10 @@ The Session displays this information on Tune pages.
 SELECT DISTINCT ?tune ?tuneLabel
 WHERE {
     GRAPH ts: {
-      ?tune wdt:P747 ?setting .
-      ?setting wdt:P136 wd:Q355247 .
-      ?setting wdt:P826 wd:Q1124006 .
-      ?tune rdfs:label ?tuneLabel . 
+      ?tune wdt:P747 ?setting . # find tune settings
+      ?setting wdt:P136 wd:Q355247 . # that are strathspeys
+      ?setting wdt:P826 wd:Q1124006 . # in D major
+      ?tune rdfs:label ?tuneLabel . # get tune names
     }
 }
 ```
