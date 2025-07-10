@@ -25,7 +25,7 @@ WHERE {
 
 </td>
 <td>
-self-explanatory
+Self-explanatory
 </td>
 </tr>
 <tr>
