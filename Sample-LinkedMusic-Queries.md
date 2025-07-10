@@ -244,9 +244,9 @@ The Session lets you search for tunes, and for genres such as jigs, but you can'
 SELECT ?archive ?archiveName ?archiveID ?archiveInception
 WHERE {
   GRAPH <https://linkedmusic.ca/graphs/diamm/> {
-    ?archive wdt:P2888 ?archiveID .
-    ?archive rdfs:label ?archiveName .
-  FILTER (STRSTARTS(STR(?archive), "https://www.diamm.ac.uk/archives/"))
+    ?archive a diamm:Archive;
+      wdt:P2888 ?archiveID;
+      rdfs:label ?archiveName .
   }
 
   SERVICE <https://query.wikidata.org/sparql> {
