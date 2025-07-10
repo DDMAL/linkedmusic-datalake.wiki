@@ -189,12 +189,11 @@ WHERE {
 ```SPARQL
 SELECT DISTINCT ?trackname
 WHERE {
-  GRAPH <https://linkedmusic.ca/graphs/dig-that-lick/> {
-    ?track wdt:P8546 wd:Q60 .
-    ?track rdfs:label ?trackname .
+  GRAPH dtl: {
+    ?track wdt:P8546 wd:Q60 . # find tracks recorded in NYC
+    ?track rdfs:label ?trackname . # find track names
   }
 }
-LIMIT 100
 ```
 
 </td>
