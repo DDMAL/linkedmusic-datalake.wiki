@@ -13,7 +13,7 @@ As of 4 July 2025, this information is being recorded in a [Google Sheet](https:
 <td> Anything in The Session taking place in Montreal  </td>
 <td>
 
-```
+```SPARQL
 SELECT DISTINCT ?x
 WHERE {
   GRAPH ts: {
@@ -31,7 +31,7 @@ This query returns both Sessions and Events.
 <td> Find all tunes that have been recorded on the same album as "The Mason’s Apron" in the Session  </td>
 <td>
 
-```
+```SPARQL
 SELECT DISTINCT ?otherTune ?otherTuneLabel WHERE {
   ?tune a ts:Tune .
   ?tune rdfs:label ?label .
@@ -54,7 +54,7 @@ The Session displays this information on Tune pages.
 <td> Find all strathspeys in D Major  </td>
 <td>
 
-```
+```SPARQL
 SELECT DISTINCT ?tune ?tuneLabel
 WHERE {
     GRAPH ts: {
@@ -86,7 +86,7 @@ Self-explanatory
 <td> All Songs in The Global Jukebox from Ethiopia </td>
 <td>
 
-```
+```SPARQL
 SELECT DISTINCT ?songLabel ?song ?cultureLabel ?culture
 WHERE {
   GRAPH gj: {
@@ -127,7 +127,23 @@ WHERE {
 </tr>
 
 <tr>
-<td></td> <td></td> <td></td>
+<td>All sources held in archives in Paris</td>
+<td>
+
+```SPARQL
+SELECT ?s ?sLabel
+WHERE {
+  GRAPH diamm: {
+    ?s a diamm:Source;
+      wdt:P276 ?a;
+      rdfs:label ?sLabel .
+    ?a a diamm:Archive;
+      wdt:P131/wdt:P2888 wd:Q90.
+  }
+}
+```
+
+</td> <td></td>
 </tr>
 
 </table>
@@ -169,7 +185,7 @@ WHERE {
 <td> Songs in Dig That Lick recorded in New York City  </td>
 <td>
 
-```
+```SPARQL
 SELECT DISTINCT ?trackname
 WHERE {
   GRAPH <https://linkedmusic.ca/graphs/dig-that-lick/> {
@@ -197,7 +213,7 @@ Dig That Lick only allows searching for musical patterns. It is impossible to fi
 <td> Different time signatures for jigs in The Session  </td>
 <td>
 
-```
+```SPARQL
 SELECT DISTINCT ?timeSigs 
 WHERE{
  ?jig wdt:P7937 wd:Q1079270. #find all jigs
@@ -223,7 +239,7 @@ The Session lets you search for tunes, and for genres such as jigs, but you can'
 <td> Archives in DIAMM with an inception after 1900  </td>
 <td>
 
-```
+```SPARQL
 SELECT ?archive ?archiveName ?archiveID ?archiveInception
 WHERE {
   GRAPH <https://linkedmusic.ca/graphs/diamm/> {
@@ -261,7 +277,7 @@ Queries involving WikiData take a long time. This query currently times out when
 <td> Full recordings of songs with Charlie Parker as soloist </td>
 <td>
 
-```
+```SPARQL
 SELECT DISTINCT ?trackname ?song ?solo
 WHERE {
   GRAPH <https://linkedmusic.ca/graphs/dig-that-lick/> {
@@ -287,7 +303,7 @@ Targets MusicBrainz (recordings) and Dig That Lick (jazz solos). Caveat: you sti
 <td> Songs from countries where there are sessions </td>
 <td>
 
-```
+```SPARQL
 SELECT DISTINCT ?country ?song ?songLabel
 WHERE {
 
@@ -323,7 +339,7 @@ Targets The Session (sessions) and Global Jukebox (songs).
 <td> Recordings of songs found in Irish and Jazz circles.  </td>
 <td>
 
-```
+```SPARQL
 SELECT DISTINCT ?trackTitle ?track ?solo ?work
 WHERE {
   GRAPH <https://linkedmusic.ca/graphs/thesession/> {
