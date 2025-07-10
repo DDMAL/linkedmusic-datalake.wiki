@@ -29,29 +29,6 @@ Self-explanatory
 </td>
 </tr>
 <tr>
-<td> Find all tunes that have been recorded on the same album as "The Mason’s Apron" in the Session  </td>
-<td>
-
-```SPARQL
-SELECT DISTINCT ?otherTune ?otherTuneLabel WHERE {
-  ?tune a ts:Tune .
-  ?tune rdfs:label ?label .
-  FILTER(CONTAINS(LCASE(STR(?label)), "mason's apron"))
-
-  ?album wdt:P527 ?tune .
-  ?album wdt:P527 ?otherTune .
-  FILTER(?otherTune != ?tune)
-
-  ?otherTune rdfs:label ?otherTuneLabel .
-}
-```
-
-</td>
-<td>
-The Session displays this information on Tune pages.
-</td>
-</tr>
-<tr>
 <td> Find all strathspeys in D Major  </td>
 <td>
 
@@ -224,6 +201,29 @@ WHERE{
 </td>
 <td>
 The Session lets you search for tunes, and for genres such as jigs, but you can't search for time signatures.
+</td>
+</tr>
+<tr>
+<td> Find all tunes that have been recorded on the same album as "The Mason’s Apron" in the Session  </td>
+<td>
+
+```SPARQL
+SELECT DISTINCT ?otherTune ?otherTuneLabel WHERE {
+  ?tune a ts:Tune .
+  ?tune rdfs:label ?label .
+  FILTER(CONTAINS(LCASE(STR(?label)), "mason's apron"))
+
+  ?album wdt:P527 ?tune .
+  ?album wdt:P527 ?otherTune .
+  FILTER(?otherTune != ?tune)
+
+  ?otherTune rdfs:label ?otherTuneLabel .
+}
+```
+
+</td>
+<td>
+The Session displays this information on Tune pages.
 </td>
 </tr>
 <tr>
