@@ -10,21 +10,22 @@ As of 4 July 2025, this information is being recorded in a [Google Sheet](https:
 </tr>
 
 <tr>
-<td> Anything in The Session taking place in Montreal  </td>
+<td> Sessions in The Session taking place in Montreal  </td>
 <td>
 
 ```SPARQL
-SELECT DISTINCT ?x
+SELECT DISTINCT ?session
 WHERE {
   GRAPH ts: {
-    ?x wdt:P131 wd:Q340 .
+    ?session a ts:Session ; # find Sessions
+        wdt:P131 wd:Q340 . # located in Montreal
   }
 }
 ```
 
 </td>
 <td>
-This query returns both Sessions and Events.
+self-explanatory
 </td>
 </tr>
 <tr>
