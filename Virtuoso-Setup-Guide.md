@@ -1,8 +1,12 @@
-### Current Staging Instance
+# Virtuoso Setup Guide
+
+This guide details how to get Virtuoso up and running on the server or on a local machine.
+
+## Current Staging Instance
 
 The staging server (https://virtuoso.staging.simssa.ca) was setup according to the instructions bellow. For information on the server itself, see the DDMAL internal Wiki. 
 
-### Set up docker
+## Set up docker
 
 _(official Virtuoso Docker setup guide [here](https://hub.docker.com/r/openlink/virtuoso-opensource-7))_
 
@@ -21,7 +25,6 @@ _(official Virtuoso Docker setup guide [here](https://hub.docker.com/r/openlink/
      sudo docker run \
          --name my_virtdb \
          --detach \
-         --tty \
          --env DBA_PASSWORD=mysecret \
          --publish 1111:1111 \
          --publish  8890:8890 \
@@ -33,23 +36,7 @@ This creates a new Virtuoso database in the `my_virtdb` subdirectory and starts 
 
 **Note that you should change the `DBA_PASSWORD` to the desired password.**
 
-### Add data to the local instance
-
-This can be done before or after the configuration.
-
-1. Create a data folder
-
-While in the `my_virtdb` directory, run the following command to create a directory in which you'll put the data:
-
-```bash
-mkdir data
-```
-
-2. Import the data into Virtuoso
-
-Follow the [Importing and Updating Data on Virtuoso Guide](https://github.com/DDMAL/linkedmusic-datalake/wiki/Importing-and-Updating-Data-on-Virtuoso) to import data into Virtuoso's database.
-
-### Add packages to virtuoso
+## Add packages to virtuoso
 
 1. Go to the local server `http://localhost:8890/`. Log into conductor using
 
@@ -58,10 +45,10 @@ username: dba
 password: mysecret
 ```
 
-1. Go to `System Admin` > `Packages`. Download `conductor`, `fct`, `iSPARQL`, `rdf_mappers` (download `rdf_mappers` [[here](http://download3.openlinksw.com/uda/vad-vos-packages/7.2/rdf_mappers_dav.vad)](http://download3.openlinksw.com/uda/vad-vos-packages/7.2/rdf_mappers_dav.vad) and install from upload). You can find the rest of the packages [here](https://vos.openlinksw.com/owiki/wiki/VOS/VOSDownload) if not previously installed.
-2. Check if faceted search works here [`http://localhost:8890/fct/`](http://localhost:8890/fct/). Try SPARQL here [`http://localhost:8890/sparql/`](http://localhost:8890/sparql/).
+2. Go to `System Admin` > `Packages`. Download `conductor`, `fct`, `iSPARQL`, `rdf_mappers` (download `rdf_mappers` [[here](http://download3.openlinksw.com/uda/vad-vos-packages/7.2/rdf_mappers_dav.vad)](http://download3.openlinksw.com/uda/vad-vos-packages/7.2/rdf_mappers_dav.vad) and install from upload). You can find the rest of the packages [here](https://vos.openlinksw.com/owiki/wiki/VOS/VOSDownload) if not previously installed.
+3. Check if faceted search works here [`http://localhost:8890/fct/`](http://localhost:8890/fct/). Try SPARQL here [`http://localhost:8890/sparql/`](http://localhost:8890/sparql/).
 
-1. Configure data and permissions.
+4. Configure data and permissions.
     
     Open the `ISQL` CLI:
     
@@ -98,8 +85,24 @@ Note: Make sure to rerun these lines after loading a new JSON-LD (for text index
     urilbl_ac_init_db();
 ```
 
-### Other configurations:
-## 1. Add Namespace Prefixes to facilitate SPARQL queries
+## Add data to the local instance
+
+This can be done before or after the configuration.
+
+1. Create a data folder
+
+While in the `my_virtdb` directory, run the following command to create a directory in which you'll put the data:
+
+```bash
+mkdir data
+```
+
+2. Import the data into Virtuoso
+
+Follow the [Importing and Updating Data on Virtuoso Guide](https://github.com/DDMAL/linkedmusic-datalake/wiki/Importing-and-Updating-Data-on-Virtuoso) to import data into Virtuoso's database.
+
+## Other configurations:
+### 1. Add Namespace Prefixes to facilitate SPARQL queries
 
 From Conductor, navigate to "Linked Data">"Namespaces" to view the list of configured prefixes and to add your own, adding for example these prefixes for Wikidata:
 
@@ -110,7 +113,7 @@ When adding prefixes on the webpage, do not include the `:` in the prefix name, 
 
 Once you have added all prefixes, run a checkpoint. To do this, log into the `isql` prompt and run the `checkpoint;` command. Without the checkpoint command, the changes might not be properly saved next time Virtuoso restarts.
 
-## 2. Sponger
+### 2. Sponger
 #### Optional: Sponge urls within the json-ld
 
 > **!Note: The current Virtuoso Staging instance doesn't Sponge external information. This documentation is here in case we decide to do it in the future.**
@@ -149,7 +152,7 @@ WHERE {
 };
 ```
 
-## 3. Move transaction log files to their own directory
+### 3. Move transaction log files to their own directory
 
 If you have `CheckpointAuditTrail` set to `1` in `virtuoso.ini`, you should also configure Virtuoso to put all transaction files in their own directory, otherwise it will fill up the main directory.
 
@@ -168,7 +171,7 @@ The `sudo mkdir` and `sudo mv` are because the files and folders are all owned b
 
 Finally, restart Virtuoso with `docker restart my_virtdb`.
 
-## 4. Create a `virtuoso-users` group so that users can add/remove data without sudo
+### 4. Create a `virtuoso-users` group so that users can add/remove data without sudo
 
 First, you'll want to create the `virtuoso-users` group:
 
@@ -200,7 +203,7 @@ Also give read/write permissions to the group and owner so that all `virtuoso-us
 sudo chmod -R g+rw /srv/virtuoso/my_virtdb/data/
 ```
 
-# `virtuoso.ini` Configurations
+## `virtuoso.ini` Configurations
 
 Below is a complete list of modifications made to the default `virtuoso.ini` file on the **production** server. Staging is using default settings as of 18 June 2025 (with the exception of the `DirsAllowed` change). Referenced documentation was found on [this page](https://docs.openlinksw.com/virtuoso/ch-server/). However, it appears to be significantly out of date. The default `virtuoso.ini` file is much smaller in the documentation than the default that was on production. Some of the parameters have been changed or removed and many of the default values are different.
 
