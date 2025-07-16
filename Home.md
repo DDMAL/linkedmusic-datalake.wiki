@@ -15,7 +15,7 @@ Data Ingestion:
 
 Querying (NLQ2SPARQL):
 * [**How to Query Across Different Databases**](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-Query-across-different-Databases(Different-RDF-Data-Source))
-* [**Sample LinkedMusic Queries for Testing Different Stages of Production**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Sample-LinkedMusic-Queries-for-Testing-Different-Stages-of-Production): benchmark queries for testing the NLQ2SPARQL process
+* [**Sample LinkedMusic Queries**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Sample-LinkedMusic-Queries): benchmark queries for testing the NLQ2SPARQL process
 * [**NLQ2SPARQL**](https://github.com/DDMAL/linkedmusic-datalake/wiki/NLQ2SPARQL): information about NLQ2SPARQL, which aims to enable large language models (LLMs) to create a SPARQL query when given a natural language query (musicological question)
 * [**NLQ2SPARQL Q&A**](https://github.com/DDMAL/linkedmusic-datalake/wiki/NLQ2SPARQL-Q&A-(Unfinished)): similar as above
 * [**List of Prefixes for SPARQL Queries**](https://github.com/DDMAL/linkedmusic-datalake/wiki/List-of-Prefixes-for-SPARQL-Queries)
