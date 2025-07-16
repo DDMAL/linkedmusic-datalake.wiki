@@ -20,12 +20,12 @@ _(official Virtuoso Docker setup guide [here](https://hub.docker.com/r/openlink/
      cd my_virtdb
      sudo docker run \
          --name my_virtdb \
-         --interactive \
+         --detach \
          --tty \
          --env DBA_PASSWORD=mysecret \
          --publish 1111:1111 \
          --publish  8890:8890 \
-         --volume `pwd`:/database \
+         --volume "$(pwd)":/database \
          openlink/virtuoso-opensource-7:latest
      ```
 
@@ -37,40 +37,17 @@ This creates a new Virtuoso database in the `my_virtdb` subdirectory and starts 
 
 This can be done before or after the configuration.
 
-1. Get into the local instance.
+1. Create a data folder
+
+While in the `my_virtdb` directory, run the following command to create a directory in which you'll put the data:
 
 ```bash
-docker exec -it <docker id> bash
+mkdir data
 ```
 
-The `<docker id>` can be retrieved by running `docker ps`.
+2. Import the data into Virtuoso
 
-1. Download data in compact json to local instance.
-
-```bash
-#!/bin/bash
-
-# Download and rename files from different URLs
-wget -O simssadb.jsonld raw.githubusercontent.com/DDMAL/linkedmusic-datalake/main/simssadb/jsonld/compact.jsonld
-wget -O cantusdb.jsonld raw.githubusercontent.com/DDMAL/linkedmusic-datalake/main/cantusdb/jsonld/compact.jsonld
-```
-
-1. Upload data.
-
-Open the isql CLI (use the correct username and password)
-
-```bash
-isql -U dba -P mysecret
-```
-
-Then load the json-ld files:
-(see details of `rdf_load_json_ld()` [here](https://community.openlinksw.com/t/howto-load-json-ld-files-into-virtuoso/3838))
-
-```bash
-rdf_load_json_ld (file_to_string('simssadb.jsonld'),'', 'urn:simssadb');
-rdf_load_json_ld (file_to_string('cantusdb.jsonld'),'', 'urn:cantusdb');
-```
-
+Follow the [Importing and Updating Data on Virtuoso Guide](https://github.com/DDMAL/linkedmusic-datalake/wiki/Importing-and-Updating-Data-on-Virtuoso) to import data into Virtuoso's database.
 
 ### Add packages to virtuoso
 
