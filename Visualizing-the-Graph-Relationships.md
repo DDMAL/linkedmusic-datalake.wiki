@@ -171,3 +171,56 @@ VALUES ?g {<<GRAPH URI>>}
   }
 }
 ```
+
+### 4.1 Experimental SPARQL Query
+This SPARQL query should theoretically be quicker at generating the ontology, but it has not been tested
+
+```SPARQL
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX wd:   <http://www.wikidata.org/entity/>
+CONSTRUCT {
+  ?property a rdf:Property ;
+            rdfs:domain ?domain ;
+            rdfs:range ?range .
+  ?class a rdfs:Class .
+  wd:Entity a rdfs:Class .
+}
+WHERE {
+  GRAPH <GRAPH_URI> {
+    {
+      SELECT DISTINCT ?class WHERE {
+        ?instance rdf:type ?class .
+      }
+    }
+    UNION
+    {
+      SELECT DISTINCT ?domain ?property ?range WHERE {
+        ?subject ?property ?object .
+        ?subject rdf:type ?domain .
+        OPTIONAL {
+          ?object rdf:type ?oType .
+        }
+        # Determine range
+        BIND(
+          IF(
+            isIRI(?object),
+            IF(
+              STRSTARTS(STR(?object), "http://www.wikidata.org/entity/"),
+              wd:Entity,
+              COALESCE(?oType, owl:Thing)
+            ),
+            IF(
+              isLiteral(?object),
+              COALESCE(datatype(?object), rdfs:Literal),
+              UNDEF
+            )
+          ) AS ?range
+        )
+      }
+    }
+  }
+}
+```
