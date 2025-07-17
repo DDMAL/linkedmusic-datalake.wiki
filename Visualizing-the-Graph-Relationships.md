@@ -120,3 +120,54 @@ Copy the output from [Step 2](#2-reformat-the-data-into-valid-rdf) and paste it 
 Make sure the "From format:" is set to "Turtle" and the "To format:" is set to "SVG". If the dataset is large, it may be prudent to check the "Send form as HTTP POST (needed for large RDF data):" option.
 
 Click "Visualize" to generate the graph visual.
+
+## 4. Alternative Query to Generate Graph Ontology
+
+```SPARQL
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX wd:   <http://www.wikidata.org/entity/>
+CONSTRUCT {
+  ?property a rdf:Property ;
+            rdfs:domain ?domain ;
+            rdfs:range ?range .
+  ?class a rdfs:Class .
+  wd:Entity a rdfs:Class .
+}
+WHERE {
+VALUES ?g {<<GRAPH URI>>}
+  {
+    GRAPH ?g {
+      ?instance rdf:type ?class .
+    }
+  }
+  UNION
+  {
+    GRAPH ?g {
+      ?subject ?property ?object .
+      ?subject rdf:type ?domain .
+      OPTIONAL {
+        ?object rdf:type ?oType .
+      }
+    }
+    # Determine range
+    BIND(
+      IF(
+        isIRI(?object),
+        IF(
+          STRSTARTS(STR(?object), "http://www.wikidata.org/entity/"),
+          wd:Entity,
+          COALESCE(?oType, owl:Thing)
+        ),
+        IF(
+          isLiteral(?object),
+          COALESCE(datatype(?object), rdfs:Literal),
+          UNDEF
+        )
+      ) AS ?range
+    )
+  }
+}
+```
