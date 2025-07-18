@@ -18,7 +18,7 @@ All settings are located in the `virtuoso.ini` file, in the `my_virtdb` folder. 
 
 Once you're made changes to the file, restart Virtuoso (`docker restart my_virtdb`) so that they take effect.
 
-3. Log into the isql shell (`docker exec -it isql -U dba -P mysecret`) and run the following in the iSQL shell:
+3. Log into the isql shell (`docker exec -it my_virtdb isql -U dba -P mysecret`) and run the following in the iSQL shell:
 
 ```SQL
     DB.DBA.RDF_DEFAULT_USER_PERMS_SET ('SPARQL', 7);
