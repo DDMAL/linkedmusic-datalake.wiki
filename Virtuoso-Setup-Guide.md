@@ -27,10 +27,6 @@ Once you're made changes to the file, restart Virtuoso (`docker restart my_virtd
     -- For federated SPARQL query search, see https://community.openlinksw.com/t/sparql-federated-query/4162/4
     grant execute on "DB.DBA.SPARQL_SINV_IMP" to "SPARQL";
     grant select on "DB.DBA.SPARQL_SINV_2" to "SPARQL";
-    
-    -- Grant privileges to user "SPARQL", might not be needed?? 
-    -- TODO: See if this is actually needed
-    grant SPARQL_SELECT to "SPARQL";
 ```
 
 4. Follow the [adding data](#add-data-to-the-local-instance) step to import the data.
@@ -116,14 +112,6 @@ password: mysecret
     -- For federated SPARQL query search, see https://community.openlinksw.com/t/sparql-federated-query/4162/4
     grant execute on "DB.DBA.SPARQL_SINV_IMP" to "SPARQL";
     grant select on "DB.DBA.SPARQL_SINV_2" to "SPARQL";
-    
-    -- Grant privileges to user "SPARQL", might not be needed?? 
-    -- TODO: See if this is actually needed
-    grant SPARQL_SELECT to "SPARQL";
-    grant SPARQL_UPDATE to "SPARQL";
-    grant SPARQL_SPONGE to "SPARQL";
-    
-    
     ```
 
 Note: Make sure to rerun these lines after loading a new JSON-LD (for text indexing and entity label table)
