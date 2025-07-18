@@ -2,6 +2,53 @@
 
 This guide details how to get Virtuoso up and running on the server or on a local machine.
 
+## Local Setup
+
+When setting up locally, it is not worth it to go through all the configuration/setup steps. Instead follow this shorter list:
+
+1. Move to your home folder (`cd ~`) and follow the [set up docker](#set-up-docker) step, you can keep the dba password to `mysecret` since you're the only one with access to the machine.
+
+2. I would recommend only changing the following Virtuoso settings
+
+All settings are located in the `virtuoso.ini` file, in the `my_virtdb` folder. You can edit it via the command line (with `vim`) or with any text editor like VSCode.
+
+- Add `/database` and `/database/data` to the `DirsAllowed` setting
+- Set both buffer settings to ~85% of the recommended value for the amount of RAM that docker has (8GB by default on Mac), and ensure you comment out the default settings for those (with a `;`)
+- If you're getting issues with the estimated time for queries, comment out the `MaxQueryCostEstimationTime` setting since you don't care about long queries since it's not a production setting
+
+Once you're made changes to the file, restart Virtuoso (`docker restart my_virtdb`) so that they take effect.
+
+3. Log into the isql shell (`docker exec -it isql -U dba -P mysecret`) and run the following in the iSQL shell:
+
+```SQL
+    DB.DBA.RDF_DEFAULT_USER_PERMS_SET ('SPARQL', 7);
+    DB.DBA.RDF_DEFAULT_USER_PERMS_SET ('nobody', 7);
+
+    -- For federated SPARQL query search, see https://community.openlinksw.com/t/sparql-federated-query/4162/4
+    grant execute on "DB.DBA.SPARQL_SINV_IMP" to "SPARQL";
+    grant select on "DB.DBA.SPARQL_SINV_2" to "SPARQL";
+    
+    -- Grant privileges to user "SPARQL", might not be needed?? 
+    -- TODO: See if this is actually needed
+    grant SPARQL_SELECT to "SPARQL";
+```
+
+4. Follow the [adding data](#add-data-to-the-local-instance) step to import the data.
+
+To download the ttl file(s) and the global.graph file from the Virtuoso server, run the following command from the `data` folder on your local machine:
+
+```bash
+rsync -rtvz -e ssh ddmal.prod_virtuoso:/srv/virtuoso/my_virtdb/data/<database_name> .
+```
+
+Do not put a trailing slash after the name of the folder. As an example, for diamm:
+
+```bash
+rsync -rtvz -e ssh ddmal.prod_virtuoso:/srv/virtuoso/my_virtdb/data/diamm .
+```
+
+5. For prefixes, I'd recommend only setting up `wd:`, `wdt:`, `wikibase:` and the main database ones (so only `diamm:` for diamm for example). See [this section](#1-add-namespace-prefixes-to-facilitate-sparql-queries) for instructions on how to do that
+
 ## Current Staging Instance
 
 The staging server (https://virtuoso.staging.simssa.ca) was setup according to the instructions bellow. For information on the server itself, see the DDMAL internal Wiki. 
