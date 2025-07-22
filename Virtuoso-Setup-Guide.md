@@ -48,6 +48,33 @@ rsync -rtvz -e ssh ddmal.prod_virtuoso:/srv/virtuoso/my_virtdb/data/diamm .
 
 5. For prefixes, I'd recommend only setting up `wd:`, `wdt:`, `wikibase:` and the main database ones (so only `diamm:` for diamm for example). See [this section](#1-add-namespace-prefixes-to-facilitate-sparql-queries) for instructions on how to do that
 
+## Forwarding a local Virtuoso instance to the staging server
+
+If you have a local instance of Virtuoso that you want to forward to the staging server so that others can access it, follow these steps:
+
+1. Shut down the docker container on the staging server (`docker stop my_virtdb`)
+
+2. Ensure that ssh settings are correct on the server.
+
+On the server, modify the `/etc/ssh/sshd_config` file to ensure that the following lines are present. You will need to use `sudo vim` (or your text editor of choice) to modify the file.
+
+```
+GatewayPorts yes
+AllowTcpForwarding yes
+```
+
+If you modified the file, run `sudo systemctl reload sshd` to update the configuration.
+
+3. Forward the server's port 8890 to your local machine's port 8890 (Virtuoso's HTTP server)
+
+On your machine, run the following command to forward the server's port 8890 to your machine's port 8890. This is what allows others to access the Virtuoso server.
+
+```
+ssh -N -f -R 0.0.0.0:8890:localhost:8890 ddmal.staging_virtuoso
+```
+
+This command will run the reverse SSH tunnel in the background. To stop the tunnel, first run `ps aux | grep 'ssh -N'` to find the PID of the tunnel. It will be the value in the second column. Once you have the PID for the SSH process, run `kill <PID>` to stop it.
+
 ## Current Staging Instance
 
 The staging server (https://virtuoso.staging.simssa.ca) was setup according to the instructions bellow. For information on the server itself, see the DDMAL internal Wiki. 
