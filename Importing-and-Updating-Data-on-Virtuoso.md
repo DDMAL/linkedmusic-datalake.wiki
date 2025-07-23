@@ -290,12 +290,16 @@ DB.DBA.RDF_GRAPH_USER_PERMS_SET('https://linkedmusic.ca/graphs/diamm/', 'sngassa
 Then, delete the graph:
 
 ```SQL
+log_enable(2, 1);
 SPARQL CLEAR GRAPH <<GRAPH_IRI>>;
 ```
+
+The `log_enable` function temporarily disables the transaction logging and the manual commit, which prevents clearing the graph from taking up all the memory on the server. The second argument having a value of `1` means that the disabling will only affect the next function call. As such, these 2 commands need to be run back-to-back.
 
 For DIAMM, this would be:
 
 ```SQL
+log_enable(2, 1);
 SPARQL CLEAR GRAPH <https://linkedmusic.ca/graphs/diamm/>;
 ```
 
