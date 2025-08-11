@@ -2,169 +2,101 @@ As of 4 July 2025, this information is being recorded in a [Google Sheet](https:
 
 ## 1. Find anything you can find via the database's website. ##
 
-### The Session
 <table>
 
 <tr>
-<td> Query </td> <td> SPARQL </td> <td> Notes </td>
+<td> Database </td> <td> Query </td> <td> SPARQL </td>
 </tr>
 
 <tr>
-<td> Sessions in The Session taking place in Montreal  </td>
+<td> DIAMM </td>
+<td> Find all compositions in DIAMM that are composed by Guillaume de Machaut </td>
 <td>
 
 ```SPARQL
-SELECT DISTINCT ?session
+SELECT ?composition
 WHERE {
-  GRAPH ts: {
-    ?session a ts:Session ; # find Sessions
-        wdt:P131 wd:Q340 . # located in Montreal
+  GRAPH diamm: {
+    ?composer wdt:P2888 wd:Q200580 .
+    ?composition wdt:P86 ?composer .
   }
 }
 ```
 
 </td>
-<td>
-Self-explanatory
-</td>
 </tr>
+
 <tr>
-<td> Find all strathspeys in D Major  </td>
+<td> The Session </td>
+<td> Find all sessions in France in The Session  </td>
 <td>
 
 ```SPARQL
-SELECT DISTINCT ?tune ?tuneLabel
+SELECT ?session
 WHERE {
-    GRAPH ts: {
-      ?tune wdt:P747 ?setting . # find tune settings
-      ?setting wdt:P136 wd:Q355247 . # that are strathspeys
-      ?setting wdt:P826 wd:Q1124006 . # in D major
-      ?tune rdfs:label ?tuneLabel . # get tune names
+  GRAPH ts: {
+    ?session a ts:Session ;
+             wdt:P17 wd:Q142 .
+  }
+}
+```
+
+</td>
+</tr>
+
+<tr>
+<td> MusicBrainz </td>
+<td> Find all MusicBrainz recordings made by Taylor Swift </td>
+<td>
+
+```SPARQL
+SELECT ?recording
+WHERE {
+  GRAPH mb:{
+     ?artist a mb:Artist .
+     ?artist wdt:P2888 wd:Q26876 .
+     ?recording a mb:Recording .
+     ?recording wdt:P175 ?artist .
     }
 }
 ```
-
-</td>
-<td>
-Self-explanatory
 </td>
 </tr>
 
-
-</table>
-
-### The Global Jukebox
-<table>
-
 <tr>
-<td> Query </td> <td> SPARQL </td> <td> Notes </td>
-</tr>
-
-<tr>
-<td> All Songs in The Global Jukebox from Ethiopia </td>
+<td> The Global Jukebox </td>
+<td> Find all Ethiopian songs in The Global Jukebox </td>
 <td>
 
 ```SPARQL
-SELECT DISTINCT ?songLabel ?song ?cultureLabel ?culture
+SELECT ?song ?songLabel
 WHERE {
-  GRAPH gj: {
-    ?song wdt:P495 wd:Q115. #songs from Ethiopia
-    ?song wdt:P2596 ?culture . #culture song is from
-    ?culture rdfs:label ?cultureLabel ;
-        a gj:Culture .
-    ?song rdfs:label ?songLabel;
-        a gj:Song .
+  GRAPH <https://linkedmusic.ca/graphs/theglobaljukebox/> {
+    ?song rdf:type gj:Song .
+    ?song wdt:P495 wd:Q115 .
+    OPTIONAL { ?song rdfs:label ?songLabel . }
   }
 }
 ```
 
 </td>
-<td> Self-explanatory </td>
 </tr>
+
 <tr>
-<td>
-Return all the different instruments used by ensembles in the Global Jukebox
-</td>
-<td>
+<td> Dig That Lick (DTL1000) </td>
+<td> Find all solos in Dig That Lick </td>
+<td> 
 
 ```SPARQL
-SELECT DISTINCT ?instrument WHERE {
- ?ensemble a gj:Ensemble .
- ?ensemble wdt:P870 ?instrument .
-}
-```
-
-</td>
-<td>
-Note that these instruments are not of type Instrument, as The Global Jukebox database only provided names of instruments and no IDs in their Ensembles dataset.
-</td>
-</tr>
-</table>
-
-### Dig That Lick (DTL1000)
-<table>
-
-<tr>
-<td> Query </td> <td> SPARQL </td> <td> Notes </td>
-</tr>
-
-<tr>
-<td></td> <td></td> <td></td>
-</tr>
-
-</table>
-
-### DIAMM
-<table>
-
-<tr>
-<td> Query </td> <td> SPARQL </td> <td> Notes </td>
-</tr>
-
-<tr>
-<td>All sources held in archives in Paris</td>
-<td>
-
-```SPARQL
-SELECT ?s ?sLabel
+SELECT ?solo
 WHERE {
-  GRAPH diamm: {
-    ?s a diamm:Source;
-      wdt:P276 ?a;
-      rdfs:label ?sLabel .
-    ?a a diamm:Archive;
-      wdt:P131/wdt:P2888 wd:Q90.
+  GRAPH <https://linkedmusic.ca/graphs/dig-that-lick/> {
+     ?solo rdf:type dtl:Solo
   }
 }
+
 ```
-
-</td> <td></td>
-</tr>
-
-</table>
-
-### SIMSSA Database
-<table>
-
-<tr>
-<td> Query </td> <td> SPARQL </td> <td> Notes </td>
-</tr>
-
-<tr>
-<td></td> <td></td> <td></td>
-</tr>
-
-</table>
-
-### MusicBrainz
-<table>
-
-<tr>
-<td> Query </td> <td> SPARQL </td> <td> Notes </td>
-</tr>
-
-<tr>
-<td></td> <td></td> <td></td>
+</td>
 </tr>
 
 </table>
