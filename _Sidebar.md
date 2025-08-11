@@ -19,6 +19,7 @@
 
 ## Visualizing the Data
 * [**Visualizing the Graph Relationships**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Visualizing-the-Graph-Relationships)
+* [**The Full LinkedMusic Data Lake Ontology**](https://github.com/DDMAL/linkedmusic-datalake/wiki/The-Full-LinkedMusic-Data-Lake-Ontology)
 
 ## Legacy Pages
 * [**How to Query Across Different Databases Using SPARQL**](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-Query-across-different-Databases(Different-RDF-Data-Source))
