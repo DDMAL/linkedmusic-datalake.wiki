@@ -1,6 +1,6 @@
-## [Home](https://github.com/DDMAL/linkedmusic-datalake/wiki)
+## [[Home]]
 
-## [Project Status](https://github.com/DDMAL/linkedmusic-datalake/wiki/Project-Status)
+## [[Project Status]]
 
 ## Data Ingestion
 * [**Backing Up Data**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Backing-Up-Data)
