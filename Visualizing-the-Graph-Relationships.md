@@ -109,19 +109,11 @@ WHERE {
 
 Download the results as turtle (this option will only appear once you have written a query containing "CONSTRUCT").
 
-## 2. Remove Language Labels From the TTL file
-Open the TTL from [Step 1](#1-find-the-general-relationships-between-entities) into the text editor of your choice.
+### Alternative SPARQL Queries for Generating Graph Ontology
 
-Replace all instances of `@en` with nothing. 
+If the above query does not work for some reason, here are two alternative queries to try:
 
-## 3. Generate the graph visual
-Copy the output from [Step 2](#2-reformat-the-data-into-valid-rdf) and paste it into [RDF Grapher](https://www.ldf.fi/service/rdf-grapher). 
-
-Make sure the "From format:" is set to "Turtle" and the "To format:" is set to "SVG". If the dataset is large, it may be prudent to check the "Send form as HTTP POST (needed for large RDF data):" option.
-
-Click "Visualize" to generate the graph visual.
-
-## 4. Alternative Query to Generate Graph Ontology
+#### Alternative Query
 
 ```SPARQL
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -172,7 +164,7 @@ VALUES ?g {<<GRAPH URI>>}
 }
 ```
 
-### 4.1 Experimental SPARQL Query
+#### Experimental SPARQL Query
 This SPARQL query should theoretically be quicker at generating the ontology, but it has not been tested
 
 ```SPARQL
@@ -224,4 +216,16 @@ WHERE {
   }
 }
 ```
+
+## 2. Remove Language Labels From the TTL file
+Open the TTL from [Step 1](#1-find-the-general-relationships-between-entities) into the text editor of your choice.
+
+Replace all instances of `@en` with nothing. 
+
+## 3. Generate the graph visual
+Copy the output from [Step 2](#2-reformat-the-data-into-valid-rdf) and paste it into [RDF Grapher](https://www.ldf.fi/service/rdf-grapher). 
+
+Make sure the "From format:" is set to "Turtle" and the "To format:" is set to "SVG". If the dataset is large, it may be prudent to check the "Send form as HTTP POST (needed for large RDF data):" option.
+
+Click "Visualize" to generate the graph visual.
 
