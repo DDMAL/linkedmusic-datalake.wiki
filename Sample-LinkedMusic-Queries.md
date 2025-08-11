@@ -346,109 +346,186 @@ GROUP BY ?gender
 ## Challenge 4 ##
 ### Find anything across different databases and Wikidata. ###
 
-### 4.1 Across two databases ###
-
 <table>
 <tr>
-<td> Query </td> <td> SPARQL </td> <td> Notes </td>
+<td> Databases </td> <td> Query </td> <td> SPARQL </td>
 </tr>
 <tr>
-<td> Full recordings of songs with Charlie Parker as soloist </td>
+<td> The Global Jukebox, The Session </td>
+<td> Find all songs in The Global Jukebox from countries with more than four sessions in the Session </td>
 <td>
 
 ```SPARQL
-SELECT DISTINCT ?trackname ?song ?solo
+SELECT DISTINCT ?song
 WHERE {
-  GRAPH <https://linkedmusic.ca/graphs/dig-that-lick/> {
-    ?solo wdt:P175 wd:Q103767 .
-    ?solo wdt:P361 ?track .
-    ?track rdfs:label ?trackname .
-    ?track wdt:P2888 ?trackID .
+  GRAPH gj: {
+    ?song a gj:Song ;
+          wdt:P495 ?country .
   }
-  GRAPH <https://musicbrainz.org/>{
-    ?song wdt:P2888 ?trackID .
+  GRAPH ts: {
+    SELECT ?country (COUNT(DISTINCT ?session) AS ?sessionCount)
+    WHERE {
+      ?session a ts:Session ;
+               wdt:P17 ?country .
+    }
+    GROUP BY ?country
+    HAVING (COUNT(DISTINCT ?session) > 4)
   }
-}
-LIMIT 100
-```
-
-</td>
-<td>
-Targets MusicBrainz (recordings) and Dig That Lick (jazz solos). Caveat: you still have to look through the various recordings of each song to find the one with the target solo.
-</td>
-
-</tr>
-<tr>
-<td> Songs from countries where there are sessions </td>
-<td>
-
-```SPARQL
-SELECT DISTINCT ?country ?song ?songLabel
-WHERE {
-
-?session wdt:P17 ?country. # find countries where there are Sessions
-?session rdf:type ts:Session.
-?song wdt:P495 ?country. # find songs from those countries
-?song rdf:type gj:Song.
-?song rdfs:label ?songLabel. # find song names
-
-
 }
 ```
 
 </td>
+</tr>
+<tr>
+<td> MusicBrainz, Dig That Lick </td>
+<td> Find all works in MusicBrainz that, according to Dig that Lick, contains a solo performed by Charlie Parker </td>
 <td>
-Targets The Session (sessions) and Global Jukebox (songs).
-</td>
 
+```SPARQL
+SELECT DISTINCT ?work
+WHERE {
+  GRAPH dtl: {
+    ?solo a dtl:Solo ;
+          wdt:P175 wd:Q103767 ; 
+          wdt:P361 ?track .
+    ?track wdt:P2888 ?wikidataWork .
+  }
+
+  GRAPH mb: {
+    ?work a mb:Work ;
+          wdt:P2888 ?wikidataWork .
+  }
+}
+```
+
+</td>
+</tr>
+<tr>
+<td> MusicBrainz, Dig That Lick, The Session, DIAMM, The Global Jukebox </td>
+<td> Find all compositions or recordings with "death" in the title </td>
+<td>
+
+```SPARQL
+SELECT DISTINCT ?entity ?label
+WHERE {
+  {
+    GRAPH mb: {
+      ?entity rdf:type mb:Work .
+      ?entity rdfs:label ?label .
+      FILTER (CONTAINS(LCASE(STR(?label)), "death"))
+    }
+  }
+  UNION
+  {
+    GRAPH mb: {
+      ?entity rdf:type mb:Recording .
+      ?entity rdfs:label ?label .
+      FILTER (CONTAINS(LCASE(STR(?label)), "death"))
+    }
+  }
+  UNION
+  {
+    GRAPH diamm: {
+      ?entity rdf:type diamm:Composition .
+      ?entity rdfs:label ?label .
+      FILTER (CONTAINS(LCASE(STR(?label)), "death"))
+    }
+  }
+  UNION
+  {
+    GRAPH ts: {
+      ?entity rdf:type ts:Recording .
+      ?entity rdfs:label ?label .
+      FILTER (CONTAINS(LCASE(STR(?label)), "death"))
+    }
+  }
+  UNION
+  {
+    GRAPH dtl: {
+      ?entity rdf:type dtl:Track .
+      ?entity rdfs:label ?label .
+      FILTER (CONTAINS(LCASE(STR(?label)), "death"))
+    }
+  }
+  UNION
+  {
+    GRAPH ts: {
+      ?entity rdf:type ts:Tune .
+      ?entity rdfs:label ?label .
+      FILTER (CONTAINS(LCASE(STR(?label)), "death"))
+    }
+  }
+  UNION
+  {
+    GRAPH gj: {
+      ?entity rdf:type gj:Song .
+      ?entity rdfs:label ?label .
+      FILTER (CONTAINS(LCASE(STR(?label)), "death"))
+    }
+  }
+}
+```
+</td>
+</tr>
+<tr>
+<td> MusicBrainz, The Global Jukebox </td>
+<td> Find all musical instruments in the Global Jukebox featured in songs indigenous to Madagascar, and find recordings in MusicBrainz featuring these same instruments </td>
+<td>
+
+```SPARQL
+SELECT DISTINCT ?wikidataInstrument ?recording WHERE {
+  GRAPH gj: {
+    ?song wdt:P495 wd:Q1019 .
+    ?song wdt:P870 ?wikidataInstrument .
+  }
+  GRAPH mb: {
+    ?recording wdt:P870 ?musicBrainzInstrument .
+    ?musicBrainzInstrument wdt:P2888 ?wikidataInstrument .
+  }
+}
+```
+</td>
+</tr>
+<tr>
+<td> MusicBrainz, The Session </td>
+<td> Find all music events that happened on a day where at least one South Korean music label dissolved </td>
+<td>
+
+```SPARQL
+SELECT DISTINCT ?event WHERE {
+  GRAPH mb: {
+    ?label a mb:Label ;
+           wdt:P17 ?area ;
+           wdt:P576 ?dissolutionDate .
+    ?area wdt:P2888 wd:Q884 .
+  }
+
+  {
+    GRAPH ts: {
+      ?event a ts:Events ;
+             wdt:P580 ?eventDate .
+    }
+  }
+  UNION
+  {
+    GRAPH mb: {
+      ?event a mb:Event ;
+             wdt:P585 ?eventDate .
+    }
+  }
+
+  FILTER (?eventDate = ?dissolutionDate)
+}
+```
+</td>
 </tr>
 
 </table>
-
-
-
-
-### 4.2 Across three or more databases ###
-
-<table>
-<tr>
-<td> Query </td> <td> SPARQL </td> <td> Notes </td>
-</tr>
-<tr>
-<td> Recordings of songs found in Irish and Jazz circles.  </td>
-<td>
-
-```SPARQL
-SELECT DISTINCT ?trackTitle ?track ?solo ?work
-WHERE {
-  GRAPH <https://linkedmusic.ca/graphs/thesession/> {
-     ?track rdfs:label ?trackTitle .
-  }
-  GRAPH <https://linkedmusic.ca/graphs/dig-that-lick/> {
-     ?lick rdfs:label ?trackTitle .
-     ?lick wdt:P2888 ?trackID .
-     ?solo wdt:P361 ?lick .
-  }
-  GRAPH <https://musicbrainz.org/> {
-    ?work wdt:P2888 ?trackID .
- }
-}
-```
-
-</td>
-<td>
-Targets MusicBrainz (recordings) and Dig That Lick (jazz) and The Session (Irish music). Caveat: due to current limitations with reconciliation, some results display different songs of the same name.
-</td>
-</tr>
-</table>
-
-### 4.3 Across two or more databases and Wikidata ###
-
 
 ***
 
 
-## NLP2SPARQL ##
+## More Sample Natural Language Queries ##
 
 This section contains a list of sample queries that could not be done without LinkedMusic. They either query across multiple databases or offer search functionality that does not currently exist in the original database. The formulation of these queries should require no technical experience or background.
 
