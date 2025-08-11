@@ -114,79 +114,108 @@ WHERE {
 ## Challenge 2 ##
 ### Find anything you can find beyond what you can find on the website because you have a full access to the database. ###
 
-### Dig That Lick (DTL1000)
 <table>
 <tr>
-<td> Query </td> <td> SPARQL </td> <td> Notes </td>
+<td> Database </td> <td> Query </td> <td> SPARQL </td>
 </tr>
 <tr>
-<td> Songs in Dig That Lick recorded in New York City  </td>
+<td> DIAMM </td>
+<td> Find all DIAMM archives and sort them by the number of sources that they contain  </td>
 <td>
 
 ```SPARQL
-SELECT DISTINCT ?trackname
+SELECT ?archive (COUNT(?source) AS ?sourceCount)
+WHERE {
+    ?archive a diamm:Archive  .
+    OPTIONAL {
+        ?source a diamm:Source ;
+                       wdt:P276 ?archive  .
+    }
+}
+GROUP BY ?archive
+ORDER BY DESC(?sourceCount)
+```
+
+</td>
+</tr>
+<tr>
+<td> The Session </td>
+<td> Find all the different time signatures for jigs in The Session  </td>
+<td>
+
+```SPARQL
+SELECT DISTINCT ?timeSignature
+WHERE {
+  ?tune a ts:Tune .
+  ?tune wdt:P747 ?tuneSetting .
+  ?tuneSetting wdt:P136 wd:Q1079270 .
+  ?tuneSetting wdt:P3440 ?timeSignature .
+}
+ORDER BY ?timeSignature
+```
+
+</td>
+</tr>
+<tr>
+<td> MusicBrainz </td>
+<td> Find all bands that share at least two members with Radiohead in MusicBrainz </td>
+<td>
+
+```SPARQL
+SELECT ?band (COUNT(DISTINCT ?sharedMember) AS ?sharedMemberCount)
+WHERE {
+  ?radiohead a mb:Artist  ;
+                      wdt:P2888 wd:Q44190 .
+  ?radiohead wdt:P527 ?radiomember .
+  
+  ?band a mb:Artist ;
+        wdt:P527 ?radiomember ;
+        wdt:P527 ?sharedMember .
+  
+  ?radiohead wdt:P527 ?sharedMember .
+  FILTER(?band != ?radiohead)
+
+} GROUP BY ?band ?bandLabel
+HAVING (COUNT(DISTINCT ?sharedMember) >= 2)
+ORDER BY DESC(?sharedMemberCount)
+
+```
+</td>
+</tr>
+<tr>
+<td> The Global Jukebox </td>
+<td> Find all Global Jukebox cultures that have at least one song with flute instrumentation </td>
+<td>
+
+```SPARQL
+SELECT DISTINCT ?culture
+WHERE {
+  ?song a gj:Song .
+  ?song wdt:P2596 ?culture .
+  ?song wdt:P870 wd:Q11405 .
+  ?culture a gj:Culture .
+}
+```
+</td>
+</tr>
+<tr>
+<td> Dig That Lick (DTL1000) </td>
+<td> Find all tracks in Dig That Lick recorded in New York City  </td>
+<td>
+
+```SPARQL
+SELECT DISTINCT ?track
 WHERE {
   GRAPH dtl: {
-    ?track wdt:P8546 wd:Q60 . # find tracks recorded in NYC
-    ?track rdfs:label ?trackname . # find track names
+    ?track a dtl:Track .
+    ?track wdt:P8546 wd:Q60 .
   }
 }
 ```
 
 </td>
-<td>
-Dig That Lick only allows searching for musical patterns. It is impossible to filter by location.
-</td>
 </tr>
-<tr>
-</table>
 
-### The Session
-<table>
-<tr>
-<td> Query </td> <td> SPARQL </td> <td> Notes </td>
-</tr>
-<tr>
-<td> Different time signatures for jigs in The Session  </td>
-<td>
-
-```SPARQL
-SELECT DISTINCT ?timeSigs 
-WHERE{
- ?jig wdt:P136 wd:Q1079270. #find all jigs
- ?jig wdt:P3440 ?timeSigs    #find all time signatures
-}
-```
-
-</td>
-<td>
-The Session lets you search for tunes, and for genres such as jigs, but you can't search for time signatures.
-</td>
-</tr>
-<tr>
-<td> Find all tunes that have been recorded on the same album as "The Mason’s Apron" in the Session  </td>
-<td>
-
-```SPARQL
-SELECT DISTINCT ?otherTune ?otherTuneLabel WHERE {
-  ?tune a ts:Tune .
-  ?tune rdfs:label ?label .
-  FILTER(CONTAINS(LCASE(STR(?label)), "mason's apron"))
-
-  ?album wdt:P527 ?tune .
-  ?album wdt:P527 ?otherTune .
-  FILTER(?otherTune != ?tune)
-
-  ?otherTune rdfs:label ?otherTuneLabel .
-}
-```
-
-</td>
-<td>
-The Session displays this information on Tune pages.
-</td>
-</tr>
-<tr>
 </table>
   
 ## Challenge 3 ##  
