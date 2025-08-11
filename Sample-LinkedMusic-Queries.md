@@ -223,36 +223,124 @@ WHERE {
     
 <table>
 <tr>
-<td> Query </td> <td> SPARQL </td> <td> Notes </td>
+ <td> Database </td> <td> Query </td> <td> SPARQL </td>
 </tr>
 <tr>
-<td> Archives in DIAMM with an inception after 1900  </td>
+<td> DIAMM </td>
+<td> Find archives in DIAMM with an inception after 1900  </td>
 <td>
 
 ```SPARQL
-SELECT ?archive ?archiveName ?archiveID ?archiveInception
+SELECT DISTINCT ?archive
 WHERE {
-  GRAPH <https://linkedmusic.ca/graphs/diamm/> {
-    ?archive a diamm:Archive;
-      wdt:P2888 ?archiveID;
-      rdfs:label ?archiveName .
+  GRAPH diamm: {
+    ?archive a diamm:Archive ;
+             wdt:P2888 ?archiveWikidata .
   }
-
   SERVICE <https://query.wikidata.org/sparql> {
-    ?archiveID wdt:P571 ?archiveInception .
+    ?archiveWikidata wdt:P571 ?inceptionDate .
+    FILTER (YEAR(?inceptionDate) > 1900)
   }
-
-  FILTER (?archiveInception >= "1900-01-01T00:00:00Z"^^xsd:dateTime)
-}
-LIMIT 100
 ```
 
 </td>
+</tr>
+<tr>
+<td> The Session </td>
+<td> Find the capital city of the country with the most sessions </td>
 <td>
-Queries involving WikiData take a long time. This query currently times out when run through the Virtuoso SPARQL endpoint and must be run in the ISQL prompt in the terminal.
+
+```SPARQL
+SELECT ?capitalCity ?capitalCityLabel
+WHERE {
+  {
+    SELECT ?country (COUNT(?session) AS ?sessionCount)
+    WHERE {
+      GRAPH ts: {
+        ?session a ts:Session .
+        ?session wdt:P17 ?country .
+      }
+    }
+    GROUP BY ?country
+    ORDER BY DESC(?sessionCount)
+    LIMIT 1
+  }
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?country wdt:P36 ?capitalCity .
+    ?capitalCity rdfs:label ?capitalCityLabel .
+    FILTER (LANG(?capitalCityLabel) = "en")
+  }
+}
+```
 </td>
 </tr>
 <tr>
+<td> MusicBrainz </td>
+<td> What’s the average number of record labels that female singers in MusicBrainz have signed with? </td>
+<td>
+
+```SPARQL
+SELECT (AVG(?labelCount) AS ?averageLabelsPerSinger)
+WHERE {
+  {
+    SELECT ?artist (COUNT(DISTINCT ?label) AS ?labelCount)
+    WHERE {
+      GRAPH mb: {
+        ?artist a mb:Artist .
+        ?artist wdt:P2888 ?artistWikidata .
+        ?artist wdt:P264 ?label .
+        ?artist wdt:P21 wd:Q6581072 .
+      }
+      SERVICE <https://query.wikidata.org/sparql> {
+        ?artistWikidata wdt:P106 wd:Q177220 . 
+      }
+    }
+    GROUP BY ?artist
+  }
+}
+```
+</td>
+</tr>
+<tr>
+<td> The Global Jukebox </td>
+<td> Find all Global Jukebox songs from Africa </td>
+<td>
+
+```SPARQL
+SELECT DISTINCT ?song
+WHERE {
+  GRAPH gj: {
+    ?song a gj:Song .
+    ?song wdt:P2596 ?culture .
+    ?culture wdt:P17 ?country .
+  }
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?country wdt:P30 wd:Q15 . # QID for Africa
+  }
+}
+```
+</td>
+</tr>
+<tr>
+<td> Dig That Lick (DTL1000) </td>
+<td> Count how many solos were done by artists of each gender in Dig That Lick </td>
+<td>
+
+```SPARQL
+SELECT ?gender (COUNT(?solo) AS ?soloCount)
+WHERE {
+  GRAPH dtl: {
+    ?solo a dtl:Solo ;
+          wdt:P175 ?artist .
+  }
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?artist wdt:P21 ?gender . # P21 is "sex or gender"
+  }
+}
+GROUP BY ?gender
+```
+</td>
+</tr>
 </table>
 
 ## Challenge 4 ##
