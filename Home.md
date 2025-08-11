@@ -37,12 +37,14 @@ With LinkedMusic, musicologists, librarians, and developers gain a unified, tran
 
 ## Completed Work
 
-As of 11 August 2025, we have finished reconciling the following databases to Wikidata:
-* [**MusicBrainz**](https://musicbrainz.org/)
-* [**DIAMM**](https://www.diamm.ac.uk/)
-* [**The Session**](https://thesession.org/)
-* [**The Global Jukebox**](https://theglobaljukebox.org/)
-* [**Dig That Lick 1000**](https://dig-that-lick.eecs.qmul.ac.uk/)
+A visualization of the current complete LinkedMusic data lake ontology can be found [here](https://github.com/DDMAL/linkedmusic-datalake/wiki/The-Full-LinkedMusic-Data-Lake-Ontology).
+
+As of 11 August 2025, we have finished ingesting the following databases to the LinkedMusic data lake:
+* [**MusicBrainz**](https://musicbrainz.org/) ([visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#musicbrainz))
+* [**DIAMM**](https://www.diamm.ac.uk/) ([visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#diamm))
+* [**The Session**](https://thesession.org/) ([visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#the-session))
+* [**The Global Jukebox**](https://theglobaljukebox.org/) ([visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#the-global-jukebox))
+* [**Dig That Lick 1000**](https://dig-that-lick.eecs.qmul.ac.uk/) ([visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#dig-that-lick))
 
 In-progress:
 * [**RISM**](https://rism.info/)
