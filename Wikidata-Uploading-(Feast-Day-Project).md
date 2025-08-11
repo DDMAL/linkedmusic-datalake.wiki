@@ -37,6 +37,7 @@ When proposing properties, keep in mind that each property should be expected to
 Looking through some properties, the approval process for reference numbers in a database tends to be fairly swift, so a property "ID in CantusIndex" should not pose too many difficulties. Others, like "mood" of a piece of music, have been bogged down in discussion for a long time. It may be worthwhile to create properties for CantusID, CantusFeastID, etc, so that these can be uploaded with the list of feasts. 
 
 <a name="bulk"/>
+
 ### Uploading the Feasts
 
 Wikidata's Data Donation page (https://www.wikidata.org/wiki/Wikidata:Data_donation) describes some of the process for uploading datasets. https://www.wikidata.org/wiki/Wikidata:Data_Import_Guide also describes the steps:
