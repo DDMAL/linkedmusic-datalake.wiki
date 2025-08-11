@@ -1,3 +1,5 @@
+[Home](https://github.com/DDMAL/linkedmusic-datalake/wiki)
+
 ## Data Ingestion
 * [**Backing Up Data**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Backing-Up-Data)
 * [**Data Reconciliation Guidelines**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Data-Reconciliation-Guidelines)
