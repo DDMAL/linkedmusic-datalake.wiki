@@ -28,6 +28,7 @@ It is worth noting that Temporale feasts may in some ways be easier; see https:/
 
 
 <a name="properties"/>
+
 ### Dealing with Properties
 
 Properties are, in general, somewhat more difficult to add, since it has to be  discussed and documented at [Wikidata:Property proposal](https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:Property_proposal) first.  (cf  https://www.wikidata.org/wiki/Help:Properties#Creating_properties): "When after some time there are some supporters, but no or very few opponents, the property is created by a [property creator](https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:Property_creators) or an [administrator](https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:Administrators) (see [List of property creators](https://www.wikidata.org/wiki/Special:ListUsers/propertycreator)). After creation, relevant documentation is moved to the corresponding property's talk page, where usage of the property is further discussed.
@@ -51,6 +52,7 @@ OpenRefine's instructions (https://openrefine.org/docs/manual/wikibase/overview)
 Note that these bots are then attached to the individual Wikidata account; perhaps a project account for all should be made. 
 
 <a name="hard"/>
+
 ### Other considerations:
 
 So far the focus is the "easy" feasts--those named after a single saint, on a single undisputed day. But there are more complicated cases to consider:
