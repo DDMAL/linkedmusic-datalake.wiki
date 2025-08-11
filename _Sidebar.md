@@ -3,7 +3,6 @@
 ## [Project Status](https://github.com/DDMAL/linkedmusic-datalake/wiki/Project-Status)
 
 ## Future Work
-* [**Future Work**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Future-Work)
 * [**Wikidata Uploading (Feast Day Project)**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Wikidata-Uploading-(Feast-Day-Project))
 * [**Wikidata: Things we should add**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Wikidata:-Things-we-should-add)
 
