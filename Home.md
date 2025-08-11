@@ -37,19 +37,19 @@ Other:
 
 ## Completed Work
 
-Currently, we have finished reconciling the following databases to Wikidata:
+As of 11 August 2025, we have finished reconciling the following databases to Wikidata:
+* [**MusicBrainz**](https://musicbrainz.org/)
 * [**DIAMM**](https://www.diamm.ac.uk/)
 * [**The Session**](https://thesession.org/)
 * [**The Global Jukebox**](https://theglobaljukebox.org/)
 * [**Dig That Lick 1000**](https://dig-that-lick.eecs.qmul.ac.uk/)
 
 In-progress:
-* [**MusicBrainz**](https://musicbrainz.org/)
 * [**RISM**](https://rism.info/)
-
-Near future:
 * [**SIMSSA Database**](https://db.simssa.ca/)
 * [**CantusDB**](https://cantusdatabase.org/)
+
+Near future:
 * [**Weimar Jazz Database**](https://jazzomat.hfm-weimar.de/dbformat/dboverview.html)
 * [**AcousticBrainz**](https://acousticbrainz.org/)
 * [**CritiqueBrainz**](https://critiquebrainz.org/)
