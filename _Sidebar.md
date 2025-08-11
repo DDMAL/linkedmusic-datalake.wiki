@@ -9,9 +9,9 @@
 * [**How to SSH into Virtuoso**](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-SSH-into-Virtuoso)
 * [**Importing Data to Virtuoso**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Importing-Data-to-Virtuoso)
 * [**Exporting an RDF Graph from Virtuoso**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Exporting-an-RDF-Graph-from-Virtuoso)
+* [**ISQL (Virtuoso)**](https://github.com/DDMAL/linkedmusic-datalake/wiki/ISQL-(Virtuoso))
 
 ## Querying
-* [**ISQL (Virtuoso)**](https://github.com/DDMAL/linkedmusic-datalake/wiki/ISQL-(Virtuoso))
 * [**Accessing the Virtuoso SPARQL Endpoint**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Accessing-the-Virtuoso-SPARQL-Endpoint)
 * [**List of Prefixes for SPARQL Queries**](https://github.com/DDMAL/linkedmusic-datalake/wiki/List-of-Prefixes-for-SPARQL-Queries)
 * [**Sample LinkedMusic Queries**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Sample-LinkedMusic-Queries)
