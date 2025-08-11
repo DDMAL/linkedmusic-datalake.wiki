@@ -17,9 +17,7 @@
 * [**Accessing the Virtuoso SPARQL Endpoint**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Accessing-the-Virtuoso-SPARQL-Endpoint)
 * [**List of Prefixes for SPARQL Queries**](https://github.com/DDMAL/linkedmusic-datalake/wiki/List-of-Prefixes-for-SPARQL-Queries)
 * [**Sample LinkedMusic Queries**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Sample-LinkedMusic-Queries)
-* [**How to Query Across Different Databases Using SPARQL**](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-Query-across-different-Databases(Different-RDF-Data-Source))
-* [**NLQ2SPARQL**](https://github.com/DDMAL/linkedmusic-datalake/wiki/NLQ2SPARQL)
-* [**NLQ2SPARQL Q&A**](https://github.com/DDMAL/linkedmusic-datalake/wiki/NLQ2SPARQL-Q&A-(Unfinished))
+* [**NLQ2SPARQL Context**](https://github.com/DDMAL/linkedmusic-datalake/wiki/NLQ2SPARQL-Context)
 
 ## Visualizing the Data
 * [**Visualizing the Graph Relationships**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Visualizing-the-Graph-Relationships)
