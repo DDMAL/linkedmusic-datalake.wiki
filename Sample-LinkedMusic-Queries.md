@@ -1,6 +1,16 @@
 As of 4 July 2025, this information is being recorded in a [Google Sheet](https://docs.google.com/spreadsheets/d/1bN7N1zkJE-s-JqUNECap6FgMBYGZy8iJIBxan_cP084/edit?usp=sharing).
 
-## 1. Find anything you can find via the database's website. ##
+## Challenges ##
+
+| Challenge | Definition | Example Queries |
+|-|-|-|
+| Challenge 1 | Find anything you can find via the database's website. | [Sample Queries](#challenge-1-sample-queries) |
+| Challenge 2 | Find anything you can find beyond what you can find on the website because you have a full access to the database. | [Sample Queries](#challenge-2-sample-queries) |
+| Challenge 3 | Find anything you can find with the database plus using the information in Wikidata, e.g., the gender of the musician. | [Sample Queries](#challenge-3-sample-queries) |
+| Challenge 4 | Find anything across different databases and Wikidata. | [Sample Queries](#challenge-4-sample-queries) |
+
+## Challenge 1 Sample Queries ##
+### Find anything you can find via the database's website. ###
 
 <table>
 
@@ -100,8 +110,9 @@ WHERE {
 </tr>
 
 </table>
-    
-## 2. Find anything you can find beyond what you can find on the website because you have a full access to the database. ##
+
+## Challenge 2 Sample Queries ##
+### Find anything you can find beyond what you can find on the website because you have a full access to the database. ###
 
 ### Dig That Lick (DTL1000)
 <table>
@@ -177,8 +188,9 @@ The Session displays this information on Tune pages.
 </tr>
 <tr>
 </table>
-    
-## 3. Find anything you can find with the database plus using the information in Wikidata, e.g., the gender of the musician. ##
+  
+## Challenge 3 Sample Queries ##  
+### Find anything you can find with the database plus using the information in Wikidata, e.g., the gender of the musician. ###
     
 <table>
 <tr>
@@ -214,7 +226,8 @@ Queries involving WikiData take a long time. This query currently times out when
 <tr>
 </table>
 
-## 4. Find anything across different databases and Wikidata. ##
+## Challenge 4 Sample Queries ##
+### Find anything across different databases and Wikidata. ###
 
 ### 4.1 Across two databases ###
 
