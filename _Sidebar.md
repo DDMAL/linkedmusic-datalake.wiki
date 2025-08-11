@@ -6,14 +6,14 @@ Data Ingestion
 * [**RDF Conversion Guidelines**](https://github.com/DDMAL/linkedmusic-datalake/wiki/RDF-Conversion-Guidelines)
 
 Virtuoso
-* [**Working with Virtuoso**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Working-with-Virtuoso): miscellaneous advice for using Virtuoso
-* [**Virtuoso Setup Guide**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide): how to set up a new Virtuoso instance
+* [**Working with Virtuoso**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Working-with-Virtuoso)
+* [**Virtuoso Setup Guide**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide)
 * [**How to SSH into Virtuoso**](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-SSH-into-Virtuoso)
 * [**Importing Data to Virtuoso**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Importing-Data-to-Virtuoso)
 * [**Exporting an RDF Graph from Virtuoso**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Exporting-an-RDF-Graph-from-Virtuoso)
 
 Querying
-* [**ISQL (Virtuoso)**](https://github.com/DDMAL/linkedmusic-datalake/wiki/ISQL-(Virtuoso)): information about ISQL, which allows you to run SQL and SPARQL queries for Virtuoso through the command line
+* [**ISQL (Virtuoso)**](https://github.com/DDMAL/linkedmusic-datalake/wiki/ISQL-(Virtuoso))
 * [**Accessing the Virtuoso SPARQL Endpoint**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Accessing-the-Virtuoso-SPARQL-Endpoint)
 * [**List of Prefixes for SPARQL Queries**](https://github.com/DDMAL/linkedmusic-datalake/wiki/List-of-Prefixes-for-SPARQL-Queries)
 * [**Sample LinkedMusic Queries**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Sample-LinkedMusic-Queries)
@@ -26,5 +26,5 @@ Visualizing the Data
 
 Future Work
 * [**Future Work**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Future-Work)
-* [**Wikidata Uploading (Feast Day Project)**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Wikidata-Uploading-(Feast-Day-Project)):
-* [**Wikidata: Things we should add**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Wikidata:-Things-we-should-add): a list of entities that could be added to Wikidata
+* [**Wikidata Uploading (Feast Day Project)**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Wikidata-Uploading-(Feast-Day-Project))
+* [**Wikidata: Things we should add**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Wikidata:-Things-we-should-add)
