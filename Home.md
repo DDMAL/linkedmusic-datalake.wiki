@@ -42,7 +42,7 @@ A visualization of the current complete LinkedMusic data lake ontology can be fo
 As of 11 August 2025, we have finished ingesting the following databases to the LinkedMusic data lake:
 * [**MusicBrainz**](https://musicbrainz.org/)
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#musicbrainz)
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/blob/main/doc/musicbrainz/README.md
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/blob/main/doc/musicbrainz/README.md)
 * [**DIAMM**](https://www.diamm.ac.uk/)
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#diamm)
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/blob/main/doc/diamm/README.md)
