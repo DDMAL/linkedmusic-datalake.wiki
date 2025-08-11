@@ -1,7 +1,15 @@
 Having a visual of the relationships between entities within a graph is useful for both debugging graph structure and generating/debugging SPARQL queries. Once a graph structure is finalized, the visual will not need to be recreated and thus automation of this process would be overkill.
 
 ## 1. Find the general relationships between entities
-Visualizing a graph first requires the general relationships between entities. In the [Virtuoso SPARQL endpoint](https://virtuoso.simssa.ca/), write the following SPARQL command
+Visualizing a graph first requires the general relationships between entities. The relationships can be generated with the use of a SPARQL query on the dataset. 
+
+Download the results as turtle (this option will only appear once you have written a query containing "CONSTRUCT").
+
+In the [Virtuoso SPARQL endpoint](https://virtuoso.simssa.ca/), use one of the following SPARQL commands:
+
+### Default SPARQL command
+This command has been used to generate the graphs found in the [full visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/The-Full-LinkedMusic-Data-Lake-Ontology) and the [subgraph visualizations](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph).
+
 ```SPARQL
 CONSTRUCT {
   ?stype ?p ?otype .
@@ -107,13 +115,8 @@ WHERE {
 }
 ```
 
-Download the results as turtle (this option will only appear once you have written a query containing "CONSTRUCT").
-
-### Alternative SPARQL Queries for Generating Graph Ontology
-
-If the above query does not work for some reason, here are two alternative queries to try:
-
-#### Alternative Query
+### Alternative Query
+If the above query does not work, try the following query:
 
 ```SPARQL
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -164,8 +167,8 @@ VALUES ?g {<<GRAPH URI>>}
 }
 ```
 
-#### Experimental SPARQL Query
-This SPARQL query should theoretically be quicker at generating the ontology, but it has not been tested
+### Experimental SPARQL Query
+The following SPARQL query should theoretically be quicker at generating the ontology, but should not be relied upon until it has been thoroughly tested:
 
 ```SPARQL
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
