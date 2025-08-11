@@ -1,5 +1,12 @@
 ## [Home](https://github.com/DDMAL/linkedmusic-datalake/wiki)
 
+## [Project Status](https://github.com/DDMAL/linkedmusic-datalake/wiki/Project-Status)
+
+## Future Work
+* [**Future Work**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Future-Work)
+* [**Wikidata Uploading (Feast Day Project)**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Wikidata-Uploading-(Feast-Day-Project))
+* [**Wikidata: Things we should add**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Wikidata:-Things-we-should-add)
+
 ## Data Ingestion
 * [**Backing Up Data**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Backing-Up-Data)
 * [**Data Reconciliation Guidelines**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Data-Reconciliation-Guidelines)
@@ -28,8 +35,3 @@
 * [**How to Query Across Different Databases Using SPARQL**](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-Query-across-different-Databases(Different-RDF-Data-Source))
 * [**NLQ2SPARQL**](https://github.com/DDMAL/linkedmusic-datalake/wiki/NLQ2SPARQL)
 * [**NLQ2SPARQL Q&A**](https://github.com/DDMAL/linkedmusic-datalake/wiki/NLQ2SPARQL-Q&A-(Unfinished))
-
-## Future Work
-* [**Future Work**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Future-Work)
-* [**Wikidata Uploading (Feast Day Project)**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Wikidata-Uploading-(Feast-Day-Project))
-* [**Wikidata: Things we should add**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Wikidata:-Things-we-should-add)
