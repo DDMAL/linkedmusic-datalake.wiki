@@ -6,6 +6,35 @@ We source data from music-related databases whose topics range from Irish tradit
 
 There is a production Virtuoso server running at [https://virtuoso.simssa.ca/](https://virtuoso.simssa.ca/) and a staging server at [https://virtuoso.staging.simssa.ca/](https://virtuoso.staging.simssa.ca/). A [McGill VPN](https://www.mcgill.ca/it/files/it/channels/attach/working_remotely_setup_guide.pdf) is required to access the site remotely.
 
+## Why LinkedMusic?
+
+### The Challenge of Scattered Metadata
+
+Today, music metadata is stored in over a hundred independent databases like [MusicBrainz](https://musicbrainz.org/), [RISM](https://rism.info/), [TheSession](https://thesession.org/), university archives, and more. Each system has its own set of fields, unique identifiers, and access methods. As a result, musicologists wanting to conduct in-depth research face a number of challenges:
+
+* **Fragmented Research**: Scholars must switch between many interfaces and manually combine results to comprehensively study a single composer or piece.
+* **Varying Standards**: Different naming conventions (e.g., “Mozart, W\.A.” vs. “Wolfgang Amadeus Mozart”) and data formats cause confusion and mismatches.
+* **High Technical Barriers**: Using SPARQL, parsing APIs, and handling bulk data dumps requires advanced technical skills.
+* **Custom Pipelines**: Comparing data across sources often needs custom scripts for each pair of databases, making large-scale analysis difficult.
+
+### Our Solution
+
+Our methodology embraces a flexible, linked‑data‑driven data lake architecture:
+
+* **Data Ingestion**: We import complete metadata dumps and API feeds for each source into a Virtuoso‑based RDF data lake.
+* **Robust Entity Reconciliation**: Entities are semi‑automatically aligned to Wikidata using OpenRefine reconciliation services. Each canonical URI retains provenance metadata for auditability.
+* **Federated Indexing with SESEMMI**: While currently not yet implemented, the reconciled RDF graphs will be indexed in SESEMMI, our open‑source metasearch engine—enabling simultaneous, federated searches across LinkedMusic and external SPARQL endpoints.
+* **Natural‑Language Query Layer**: We will also use large language models to translate user inputs into SPARQL queries, supporting multilingual, culturally sensitive search and eliminating barriers for non‑technical users.
+
+### Benefits for Researchers
+
+* **Comprehensive Coverage**: Centralized access to metadata from hundreds of heterogeneous databases.
+* **Data Quality & Provenance**: Stable URIs and reconciliation audit trails ensure high‑fidelity, reproducible research.
+* **Inclusive & Multilingual Search**: Natural‑language queries combined with multilingual term mapping support culturally nuanced exploration.
+* **Scalable Extensibility**: New databases can be integrated with minimal configuration, allowing the graph to evolve alongside research needs.
+
+With LinkedMusic, musicologists, librarians, and developers gain a unified, transparent, and user‑friendly environment for comprehensive metadata exploration and analysis.
+
 ## Wiki Table of Contents
 
 Data Ingestion:
@@ -60,32 +89,3 @@ Near future:
 * [**Renaissance Liturgical Imprints: A Census**](https://quod.lib.umich.edu/r/relics/)
 
 For a more detailed outline of future work, see the [Future Work](https://github.com/DDMAL/linkedmusic-datalake/wiki/Future-Work) Wiki page.
-
-## Why LinkedMusic?
-
-### The Challenge of Scattered Metadata
-
-Today, music metadata is stored in over a hundred independent databases like [MusicBrainz](https://musicbrainz.org/), [RISM](https://rism.info/), [TheSession](https://thesession.org/), university archives, and more. Each system has its own set of fields, unique identifiers, and access methods. As a result, musicologists wanting to conduct in-depth research face a number of challenges:
-
-* **Fragmented Research**: Scholars must switch between many interfaces and manually combine results to comprehensively study a single composer or piece.
-* **Varying Standards**: Different naming conventions (e.g., “Mozart, W\.A.” vs. “Wolfgang Amadeus Mozart”) and data formats cause confusion and mismatches.
-* **High Technical Barriers**: Using SPARQL, parsing APIs, and handling bulk data dumps requires advanced technical skills.
-* **Custom Pipelines**: Comparing data across sources often needs custom scripts for each pair of databases, making large-scale analysis difficult.
-
-### Our Solution
-
-Our methodology embraces a flexible, linked‑data‑driven data lake architecture:
-
-* **Data Ingestion**: We import complete metadata dumps and API feeds for each source into a Virtuoso‑based RDF data lake.
-* **Robust Entity Reconciliation**: Entities are semi‑automatically aligned to Wikidata using OpenRefine reconciliation services. Each canonical URI retains provenance metadata for auditability.
-* **Federated Indexing with SESEMMI**: While currently not yet implemented, the reconciled RDF graphs will be indexed in SESEMMI, our open‑source metasearch engine—enabling simultaneous, federated searches across LinkedMusic and external SPARQL endpoints.
-* **Natural‑Language Query Layer**: We will also use large language models to translate user inputs into SPARQL queries, supporting multilingual, culturally sensitive search and eliminating barriers for non‑technical users.
-
-### Benefits for Researchers
-
-* **Comprehensive Coverage**: Centralized access to metadata from hundreds of heterogeneous databases.
-* **Data Quality & Provenance**: Stable URIs and reconciliation audit trails ensure high‑fidelity, reproducible research.
-* **Inclusive & Multilingual Search**: Natural‑language queries combined with multilingual term mapping support culturally nuanced exploration.
-* **Scalable Extensibility**: New databases can be integrated with minimal configuration, allowing the graph to evolve alongside research needs.
-
-With LinkedMusic, musicologists, librarians, and developers gain a unified, transparent, and user‑friendly environment for comprehensive metadata exploration and analysis.
