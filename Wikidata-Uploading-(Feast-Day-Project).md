@@ -16,6 +16,7 @@ With luck the process of reconciliation will find and correct some of these aber
 
 The Feast of Saint Cecilia (Q118849459) was created for the purpose of this project.
 It has the following statements:
+
 - instance of (P31) religious and cultural festive day (Q375011) of (P642) Christianity (Q5043)
 - instance of (P31)  Christian holy day (Q60075825) 
 - day in year for periodic occurrence (P837)  November 22 (Q3025) (with two references)
@@ -54,13 +55,15 @@ Note that these bots are then attached to the individual Wikidata account; perha
 
 <a name="hard"/>
 
-### Other considerations:
+### Other considerations
 
 So far the focus is the "easy" feasts--those named after a single saint, on a single undisputed day. But there are more complicated cases to consider:
--Feasts combining multiple people ("Remigius and Germanus")
--Feasts with different observances in different places (this can probably be put as different qualifiers in the date property)
--Octaves of feasts (or "Sunday in the Octave of XX")
--Feasts attached to an event rather than a person sensu strictu: "Translation of the Relics of So-and-so"
+
+- Feasts combining multiple people ("Remigius and Germanus")
+- Feasts with different observances in different places (this can probably be put as different qualifiers in the date property)
+- Octaves of feasts (or "Sunday in the Octave of XX")
+- Feasts attached to an event rather than a person sensu strictu: "Translation of the Relics of So-and-so"
+
 These will be dealt with once the basic cases are all uploaded!
 
 
