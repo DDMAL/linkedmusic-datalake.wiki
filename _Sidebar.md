@@ -20,6 +20,11 @@
 ## Visualizing the Data
 * [**Visualizing the Graph Relationships**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Visualizing-the-Graph-Relationships)
 
+## Legacy Pages
+* [**How to Query Across Different Databases Using SPARQL**](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-Query-across-different-Databases(Different-RDF-Data-Source))
+* [**NLQ2SPARQL**](https://github.com/DDMAL/linkedmusic-datalake/wiki/NLQ2SPARQL)
+* [**NLQ2SPARQL Q&A**](https://github.com/DDMAL/linkedmusic-datalake/wiki/NLQ2SPARQL-Q&A-(Unfinished))
+
 ## Future Work
 * [**Future Work**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Future-Work)
 * [**Wikidata Uploading (Feast Day Project)**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Wikidata-Uploading-(Feast-Day-Project))
