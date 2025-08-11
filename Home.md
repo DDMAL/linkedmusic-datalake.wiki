@@ -37,17 +37,19 @@ With LinkedMusic, musicologists, librarians, and developers gain a unified, tran
 
 ## Wiki Table of Contents
 
+This Wiki contains information regarding the tools and workflow of the LinkedMusic project and how we source, process, and ingest data into Virtuoso:
+
 Data Ingestion:
 * [**Backing Up Data**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Backing-Up-Data): how to back up Virtuoso data with Arbutus
 * [**Data Reconciliation Guidelines**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Data-Reconciliation-Guidelines): guidelines for reconciling imported data with Wikidata
-* [**RDF Conversion Guidelines**](https://github.com/DDMAL/linkedmusic-datalake/wiki/RDF-Conversion-Guidelines)
+* [**RDF Conversion Guidelines**](https://github.com/DDMAL/linkedmusic-datalake/wiki/RDF-Conversion-Guidelines): guidelines for determining relationships between entities and selecting appropriate properties
 
 Querying (NLQ2SPARQL):
-* [**How to Query Across Different Databases**](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-Query-across-different-Databases(Different-RDF-Data-Source))
+* [**List of Prefixes for SPARQL Queries**](https://github.com/DDMAL/linkedmusic-datalake/wiki/List-of-Prefixes-for-SPARQL-Queries)
 * [**Sample LinkedMusic Queries**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Sample-LinkedMusic-Queries): benchmark queries for testing the NLQ2SPARQL process
+* [**How to Query Across Different Databases Using SPARQL**](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-Query-across-different-Databases(Different-RDF-Data-Source))
 * [**NLQ2SPARQL**](https://github.com/DDMAL/linkedmusic-datalake/wiki/NLQ2SPARQL): information about NLQ2SPARQL, which aims to enable large language models (LLMs) to create a SPARQL query when given a natural language query (musicological question)
 * [**NLQ2SPARQL Q&A**](https://github.com/DDMAL/linkedmusic-datalake/wiki/NLQ2SPARQL-Q&A-(Unfinished)): similar as above
-* [**List of Prefixes for SPARQL Queries**](https://github.com/DDMAL/linkedmusic-datalake/wiki/List-of-Prefixes-for-SPARQL-Queries)
 
 Virtuoso:
 * [**Accessing the Virtuoso SPARQL Endpoint**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Accessing-the-Virtuoso-SPARQL-Endpoint): how to run SPARQL queries for our Virtuoso graph database
