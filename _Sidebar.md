@@ -11,7 +11,7 @@
 * [**Working with Virtuoso**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Working-with-Virtuoso)
 * [**Virtuoso Setup Guide**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide)
 * [**How to SSH into Virtuoso**](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-SSH-into-Virtuoso)
-* [**Importing Data to Virtuoso**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Importing-Data-to-Virtuoso)
+* [**Importing and Updating Data on Virtuoso**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Importing-and-Updating-Data-on-Virtuoso)
 * [**Exporting an RDF Graph from Virtuoso**](https://github.com/DDMAL/linkedmusic-datalake/wiki/Exporting-an-RDF-Graph-from-Virtuoso)
 * [**ISQL (Virtuoso)**](https://github.com/DDMAL/linkedmusic-datalake/wiki/ISQL-(Virtuoso))
 
