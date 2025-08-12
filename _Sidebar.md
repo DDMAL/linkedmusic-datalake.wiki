@@ -34,6 +34,6 @@
 * [[Wikidata: Things we should add]]
 
 ## Legacy Pages
-* [[How to Query Across Different Databases Using SPARQL]]
+* [[How to Query across different Databases(Different RDF Data Source)]]
 * [[NLQ2SPARQL]]
-* [[NLQ2SPARQL Q&A] (Unfinished)]]
+* [[NLQ2SPARQL Q&A (Unfinished)]]
