@@ -1,16 +1,26 @@
 # 1. Retrieve a data dump of the target database
 
+Because each new target database is unique, retrieving a data dump may not be straightforward. Some databases will offer data dumps on their website, or in an easily accessible place, but others may require the use of a web crawler. It may be prudent to contact the administrators of the database to see if they are willing to help procure a data dump.
+
 # 2. Reformat the data dump as needed
+
+We currently default to obtaining data dumps in CSV format, as it is easy to reconcile through OpenRefine. However, for larger and/or more complex datasets, other file formats may be used (such as JSONLD, TTL, etc). In these instances, custom methods must be used for step 3 (reconciliation) and step 4 (RDF conversion)
 
 # 3. Reconcile the data to Wikidata
 
-We currently use [OpenRefine](https://openrefine.org/) to semi-automatically reconcile items to Wikidata entities (QIDs). 
+We currently use [OpenRefine](https://openrefine.org/) to semi-automatically reconcile items to Wikidata entities (QIDs) for most datasets. OpenRefine also has the benefit of allowing users to save and import step histories, which could help save time once a method for reconciling a dataset is defined.
+
+However, larger and/or more complex datasets may require custom methods for reconciliation.
 
 Refer to [[Data Reconciliation Guidelines]] for general notes, tips, and tricks.
 
-# 4. Convert the reconciled data to RDF for general notes, tips, and tricks.
+# 4. Convert the reconciled data to RDF
 
-Refer to [[RDF Conversion Guidelines]]
+This repository contains [rdfconv](https://github.com/DDMAL/linkedmusic-datalake/tree/main/code/rdfconv), to help property matching and RDF conversion. 
+
+`tomlgen.py` will automatically generating a TOML file based on a folder of reconciled CSV files. This generated TOML file must then be manually updated with appropriate properties to be used for RDF conversion. Refer to [[RDF Conversion Guidelines]]  for general notes, tips, and tricks on property matching. Note that not every item in the generated TOML will require (or benefit from) a property match.
+
+`convert.py` can then be used to process the original CSV files and, using the associated TOML file, will generate a valid TTL file for importing to Virtuoso.
 
 # 5. Import the RDF files to Virtuoso
 
