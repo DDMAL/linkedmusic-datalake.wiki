@@ -22,8 +22,14 @@ Refer to [[Visualizing the Graph Relationships]] for a step by step guide on how
 
 # 7. Review the visual, perform test SPARQL queries, update as needed
 
+In order to ensure the ontology makes sense, it is important to carefully review the graph visual and RDF property mappings for consistency and clarity. Because one goal is to standardize the ontology, make sure each new subgraph's ontology follows the mappings laid out by previous subgraph mappings when possible.
+
 # 8. Generate a visual of the full LinkedData ontology
 
 Refer to [[Visualizing the Graph Relationships]] for a step by step guide on how to generate a visual of a graph ontology.
 
 Make sure to chain all subgraph ontologies when using [RDF Grapher](https://www.ldf.fi/service/rdf-grapher) to generate the visual.
+
+# 9. Update the NLQ2SPARQL Context
+
+Because the [[NLQ2SPARQL Context]] contains the full graph ontology, it is important to update it with the addition of each new subgraph.
