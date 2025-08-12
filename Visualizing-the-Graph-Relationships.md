@@ -5,7 +5,7 @@ Visualizing a graph first requires the general relationships between entities. T
 
 Download the results as turtle (this option will only appear once you have written a query containing "CONSTRUCT").
 
-In the [Virtuoso SPARQL endpoint](https://virtuoso.simssa.ca/), use one of the following SPARQL commands:
+In the [Virtuoso SPARQL endpoint](https://virtuoso.simssa.ca/sparql/), use one of the following SPARQL commands:
 
 ### Default SPARQL command
 This command has been used to generate the graphs found in the [full visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/The-Full-LinkedMusic-Data-Lake-Ontology) and the [subgraph visualizations](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph).
