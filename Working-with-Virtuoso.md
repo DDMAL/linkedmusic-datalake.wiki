@@ -4,7 +4,7 @@ These are some notes for the future developers of LinkedMusic.
 - The open source support is great. If you have any problems, post your questions here: [openlink/virtuoso-opensource](https://github.com/openlink/virtuoso-opensource).
 
 ### Versions and compatibility
-- There exists an enterprise version of Virtuoso, however, afaik all of our desired functionalities are here.
+- There exists an enterprise version of Virtuoso; however, it does not seem to offer additional functionalities useful to the LinkedMusic project.
 - There is a MusicBrainz Cartridge for Virtuoso. There is no documentation of it and it seems like it's deprecated, but it might be a possible direction to import MusicBrainz onto Virtuoso.
 
 ### Quirks
