@@ -2,7 +2,7 @@
 
 ## [[Project Status]]
 
-## [[Current Pipeline for Adding a New Subdatabase]]
+## [[Current Pipeline for Adding a New Dataset]]
 
 ## Data Ingestion
 * [[Backing Up Data]]
