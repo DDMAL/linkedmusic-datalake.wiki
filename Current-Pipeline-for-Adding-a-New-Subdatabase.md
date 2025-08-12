@@ -4,7 +4,7 @@ Because each new target database is unique, retrieving a data dump may not be st
 
 # 2. Reformat the data dump as needed
 
-We currently default to obtaining data dumps in CSV format, as it is easy to reconcile through OpenRefine. However, for larger and/or more complex datasets, other file formats may be used (such as JSONLD, TTL, etc). In these instances, custom methods must be used for step 3 (reconciliation) and step 4 (RDF conversion)
+We currently default to obtaining data dumps in CSV format, as it is easy to reconcile through OpenRefine. However, for larger and/or more complex datasets, other file formats may be used (such as JSONLD, TTL, etc). In these instances, custom methods must be used for [Step 3](https://github.com/DDMAL/linkedmusic-datalake/wiki/Current-Pipeline-for-Adding-a-New-Subdatabase/_edit#3-reconcile-the-data-to-wikidata) (reconciliation) and [Step 4](https://github.com/DDMAL/linkedmusic-datalake/wiki/Current-Pipeline-for-Adding-a-New-Subdatabase/_edit#4-convert-the-reconciled-data-to-rdf) (RDF conversion).
 
 # 3. Reconcile the data to Wikidata
 
