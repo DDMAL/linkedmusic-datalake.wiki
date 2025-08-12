@@ -12,7 +12,7 @@ We currently use [OpenRefine](https://openrefine.org/) to semi-automatically rec
 
 However, larger and/or more complex datasets may require custom methods for reconciliation.
 
-Refer to [[Data Reconciliation Guidelines]] for general notes, tips, and tricks.
+Refer to [[Data Reconciliation Guidelines]] for general notes, tips, and tricks. Refer to [OpenRefine Tips](https://github.com/DDMAL/linkedmusic-datalake/blob/main/doc/openrefine_tips/README.md) for OpenRefine-specific information.
 
 # 4. Convert the reconciled data to RDF
 
