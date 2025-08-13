@@ -4,6 +4,8 @@
 
 ## [[Current Pipeline for Adding a New Dataset]]
 
+## [[Virtual Environment Setup and Activation]]
+
 ## Data Ingestion
 * [[Backing Up Data]]
 * [[Data Reconciliation Guidelines]]
