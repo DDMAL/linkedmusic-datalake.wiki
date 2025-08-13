@@ -10,52 +10,57 @@ In the [Virtuoso SPARQL endpoint](https://virtuoso.simssa.ca/sparql/), use one o
 ### Default SPARQL command
 This command has been used to generate the graphs found in the [full visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/The-Full-LinkedMusic-Data-Lake-Ontology) and the [subgraph visualizations](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph).
 
+Unfortunately, due to limitations with Virtuoso's SPARQL engine, we cannot use a `GRAPH` block with a `VALUES` block inside a `CONSTRUCT` query. As such, to obtain the ontology for more than 1 database, you will need to run the query for each database, and combine the results.
+
+When running the query, replace **both** instances of `<<GRAPH_IRI>>` with the database's graph IRI (see example).
+
 ```SPARQL
 CONSTRUCT {
   ?stype ?p ?otype .
 }
 WHERE {
-  VALUES ?g { <<Graph URI>> }
-
+  {
+    SELECT DISTINCT ?stype ?p ?otype
+    FROM <<GRAPH_IRI>>
+    WHERE {
+      {
+        ?s ?p ?o .
+        ?s rdf:type ?stype .
+        ?o rdf:type ?otype .
+      }
+      UNION
+      {
+        ?s rdfs:label ?o .
+        ?s rdf:type ?stype .
+        BIND(rdfs:label AS ?p)
+        BIND("label" AS ?otype)
+      }
+      UNION
+      {
+        ?s skos:altLabel ?o .
+        ?s rdf:type ?stype .
+        BIND(skos:altLabel AS ?p)
+        BIND("alt label" AS ?otype)
+      }
+    }
+  }
+  UNION
   {
     SELECT DISTINCT ?stype ?p ?otype
     WHERE {
       {
-        GRAPH ?g {
-          ?s ?p ?o .
-          ?s rdf:type ?stype .
-          ?o rdf:type ?otype .
-        }
-      } UNION {
-        GRAPH ?g {
-          ?s rdfs:label ?o .
-          ?s rdf:type ?stype .
-          BIND(rdfs:label AS ?p)
-          BIND("label" AS ?otype)
-        }
-      } UNION {
-        GRAPH ?g {
-          ?s skos:altLabel ?o .
-          ?s rdf:type ?stype .
-          BIND(skos:altLabel AS ?p)
-          BIND("alt label" AS ?otype)
-        }
-      } UNION {
-        GRAPH ?g {
+        SELECT DISTINCT ?stype ?p
+        FROM <<GRAPH_IRI>>
+        WHERE {
           ?s ?p ?o .
           ?s rdf:type ?stype .
           FILTER(isLiteral(?o) || STRSTARTS(STR(?o), STR(wd:)))
         }
-        {
-          SELECT DISTINCT ?p ?otype
-          WHERE {
-            SERVICE <https://query.wikidata.org/sparql> {
-              ?prop wikibase:directClaim ?p .
-              ?prop rdfs:label ?otype .
-              FILTER(LANG(?otype) = "en")
-            }
-          }
-        }
+      }
+      SERVICE <https://query.wikidata.org/sparql> {
+        ?prop wikibase:directClaim ?p .
+        ?prop rdfs:label ?otype .
+        FILTER(LANG(?otype) = "en")
       }
     }
   }
@@ -68,47 +73,48 @@ CONSTRUCT {
   ?stype ?p ?otype .
 }
 WHERE {
-  VALUES ?g { diamm: }
-
+  {
+    SELECT DISTINCT ?stype ?p ?otype
+    FROM diamm:
+    WHERE {
+      {
+        ?s ?p ?o .
+        ?s rdf:type ?stype .
+        ?o rdf:type ?otype .
+      }
+      UNION
+      {
+        ?s rdfs:label ?o .
+        ?s rdf:type ?stype .
+        BIND(rdfs:label AS ?p)
+        BIND("label" AS ?otype)
+      }
+      UNION
+      {
+        ?s skos:altLabel ?o .
+        ?s rdf:type ?stype .
+        BIND(skos:altLabel AS ?p)
+        BIND("alt label" AS ?otype)
+      }
+    }
+  }
+  UNION
   {
     SELECT DISTINCT ?stype ?p ?otype
     WHERE {
       {
-        GRAPH ?g {
-          ?s ?p ?o .
-          ?s rdf:type ?stype .
-          ?o rdf:type ?otype .
-        }
-      } UNION {
-        GRAPH ?g {
-          ?s rdfs:label ?o .
-          ?s rdf:type ?stype .
-          BIND(rdfs:label AS ?p)
-          BIND("label" AS ?otype)
-        }
-      } UNION {
-        GRAPH ?g {
-          ?s skos:altLabel ?o .
-          ?s rdf:type ?stype .
-          BIND(skos:altLabel AS ?p)
-          BIND("alt label" AS ?otype)
-        }
-      } UNION {
-        GRAPH ?g {
+        SELECT DISTINCT ?stype ?p
+        FROM diamm:
+        WHERE {
           ?s ?p ?o .
           ?s rdf:type ?stype .
           FILTER(isLiteral(?o) || STRSTARTS(STR(?o), STR(wd:)))
         }
-        {
-          SELECT DISTINCT ?p ?otype
-          WHERE {
-            SERVICE <https://query.wikidata.org/sparql> {
-              ?prop wikibase:directClaim ?p .
-              ?prop rdfs:label ?otype .
-              FILTER(LANG(?otype) = "en")
-            }
-          }
-        }
+      }
+      SERVICE <https://query.wikidata.org/sparql> {
+        ?prop wikibase:directClaim ?p .
+        ?prop rdfs:label ?otype .
+        FILTER(LANG(?otype) = "en")
       }
     }
   }
@@ -116,7 +122,9 @@ WHERE {
 ```
 
 ### Alternative Query
-If the above query does not work, try the following query:
+If the above query does not work, try the following query.
+
+Unfortunately, as mentioned above, the `VALUES` and `GRAPH` combination is not properly handled by Virtuoso, so you will always get the ontology for **all** graphs, including Virtuoso's internal graphs.
 
 ```SPARQL
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -226,7 +234,7 @@ Open the TTL from [Step 1](#1-find-the-general-relationships-between-entities) i
 Replace all instances of `@en` with nothing. 
 
 ## 3. Generate the graph visual
-Copy the output from [Step 2](#2-reformat-the-data-into-valid-rdf) and paste it into [RDF Grapher](https://www.ldf.fi/service/rdf-grapher). 
+Copy the output from [Step 2](#2-remove-language-labels-from-the-ttl-file) and paste it into [RDF Grapher](https://www.ldf.fi/service/rdf-grapher). 
 
 Make sure the "From format:" is set to "Turtle" and the "To format:" is set to "SVG". If the dataset is large, it may be prudent to check the "Send form as HTTP POST (needed for large RDF data):" option.
 
