@@ -35,6 +35,17 @@ As of 11 August 2025, we have finished ingesting the following databases to the 
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/cantus)
 
 * [**Cantus Index**](https://cantusindex.org/) - a catalogue of liturgical chant texts and melodies
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/issue-%23379/doc/cantus_index)
+
+* [**AcousticBrainz**](https://acousticbrainz.org/) - a collection of acoustic information from music recordings between 2015 and 2022, providing insights into spectral data, genres, moods, keys, and scales.
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/acousticbrainz/doc/acousticbrainz)
+
+* ESEA (East-and-Southeast-Asian) & Chinese (Traditional) Music Instrument
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/data/ESEA(East-and-Southeast-Asian)TraditionalMusicInstrument)
+
+## ArchiveForReconciledEntries
+
+In terms of reconciliation, OpenRefine primarily automate the matching of property values. However, perfect matches on Wikidata are not always guaranteed. To address this, we have been creating the "archive", storing those manually reconciled entries. This shared resource ensures that previously verified mappings can be reused, saving time and effort for others. Reconciliation with OpenRefine may not always yield perfect matches on Wikidata. The "archive" stores manually reconciled entries, allowing verified mappings to be reused and saving time and effort.
 
 ## Near future
 
