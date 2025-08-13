@@ -5,19 +5,19 @@ A visualization of the current complete LinkedMusic data lake ontology can be fo
 As of 11 August 2025, we have finished ingesting the following databases to the LinkedMusic data lake:
 * [**MusicBrainz**](https://musicbrainz.org/) - an open music encyclopedia that provides extensive music metadata and serves as a universal reference for music identification
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#musicbrainz)
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/blob/main/doc/musicbrainz/README.md)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/musicbrainz)
 
 * [**DIAMM**](https://www.diamm.ac.uk/) - an archive of digital images of European medieval manuscripts
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#diamm)
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/blob/main/doc/diamm/README.md)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/diamm)
 
 * [**The Session**](https://thesession.org/) - a community website dedicated to Irish traditional music
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#the-session)
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/blob/main/doc/thesession/README.md)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/thesession)
 
 * [**The Global Jukebox**](https://theglobaljukebox.org/) - a website focusing on traditional folk, indigenous, and popular songs from around the world
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#the-global-jukebox)
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/blob/main/doc/theglobaljukebox/reconcile_procedures.md)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/theglobaljukebox)
 
 * [**Dig That Lick 1000**](https://dig-that-lick.eecs.qmul.ac.uk/) - a project the extracts and analyses solos from jazz performances
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#dig-that-lick)
@@ -26,13 +26,13 @@ As of 11 August 2025, we have finished ingesting the following databases to the 
 ## In-progress
 
 * [**RISM**](https://rism.info/) - an international collaborative database that catalogues historical musical sources
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/blob/main/doc/rism/README.md)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/rism)
 
 * [**SIMSSA Database**](https://db.simssa.ca/) - a discovery tool for symbolic music files (MEI, Kern, MusicXML, MIDI)
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/simssa#readme)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/simssa)
 
 * [**CantusDB**](https://cantusdatabase.org/) - a repository of Latin chants found in medieval manuscripts and early printed books
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/blob/main/doc/cantus/README.md)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/cantus)
 
 * [**Cantus Index**](https://cantusindex.org/) - a catalogue of liturgical chant texts and melodies
 
