@@ -2,7 +2,7 @@ There are two ways to access the Virtuoso SPARQL endpoint. The first is through 
 
 ## Command Line
 
-1. SSH into Virtuoso ([instructions](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-SSH-into-Virtuoso)).
+1. [SSH into Virtuoso](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-SSH-into-Virtuoso).
 
 2. Enter the `isql` shell
 
