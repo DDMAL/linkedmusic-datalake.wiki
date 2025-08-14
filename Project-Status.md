@@ -3,6 +3,8 @@
 A visualization of the current complete LinkedMusic data lake ontology can be found [here](https://github.com/DDMAL/linkedmusic-datalake/wiki/The-Full-LinkedMusic-Data-Lake-Ontology).
 
 As of 11 August 2025, we have finished ingesting the following databases to the LinkedMusic data lake:
+> Note: As our workflow becomes more streamlined, these databases would benefit from additional passes of the [full ingestion pipeline](https://github.com/DDMAL/linkedmusic-datalake/wiki/Current-Pipeline-for-Adding-a-New-Dataset)
+
 * [**MusicBrainz**](https://musicbrainz.org/) - an open music encyclopedia that provides extensive music metadata and serves as a universal reference for music identification
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#musicbrainz)
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/musicbrainz)
@@ -59,14 +61,16 @@ As of 11 August 2025, we have finished ingesting the following databases to the 
 In terms of reconciliation, OpenRefine primarily automate the matching of property values. However, perfect matches on Wikidata are not always guaranteed. To address this, we have been creating the "archive", storing those manually reconciled entries. This shared resource ensures that previously verified mappings can be reused, saving time and effort.
 
 ## Additional tasks
-* Develop the NLQ2SPARQL tool (SESEMMI)
+1. Develop the NLQ2SPARQL tool (SESEMMI)
   - [[NLQ2SPARQL Context]] contains the currently used context when testing LLM SPARQL query generation
   - Refer to [[NLQ2SPARQL]] and [[NLQ2SPARQL Q&A (Unfinished)]] for previous work
-* Upload new entities and properties to Wikidata
+2. Upload new entities and properties to Wikidata
   - Refer to [[Wikidata Uploading (Feast Day Project)]] for our current approach to uploading Wikidata, starting with Feasts
   - Refer to [[Wikidata: Things we should add]] for other categories of items that would be useful for our purposes if they were on Wikidata
     > Note: Dataset-specific documentation may have a partial list of specific items missing from Wikidata
-* Develop the front end for LinkedMusic
+3. Develop the front end for LinkedMusic
+
+## Miscellaneous
 
 Some ideas (from Van, Jan 2024):
 1. Instead of having to flatten and restructure the database to nested JSON-LD, explore the possibility of relational JSON-LD where each Entity in the relational source database gets their own JSON-LD, and Virtuoso will be in charge of grouping and connecting entities together. See more on what I did with SIMSSADB in the [jsonld_approach folder](https://github.com/DDMAL/linkedmusic-datalake/tree/main/jsonld_approach).
