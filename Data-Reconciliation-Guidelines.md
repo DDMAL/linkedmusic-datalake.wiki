@@ -1,3 +1,9 @@
+# What is data reconciliation and why do we use it?
+
+Data reconciliation is the process of comparing data from various sources to find and fix inconsistencies and discrepancies. Because we are using datasets from multiple sources, reconciling the data allows us to create standards for items within each dataset. For LinkedMusic, our standard is Wikidata.
+
+As an example: multiple datasets may reference Baroque composer [Johann Sebastian Bach](https://en.wikipedia.org/wiki/Johann_Sebastian_Bach). However, one dataset may use "J. S. Bach", another may use "Johann Sebastian Bach", a third may use "JS Bach", and a fourth simply "Bach". By matching all of these references to the Wikidata QID [Q1339](https://www.wikidata.org/wiki/Q1339), we can ensure that any query relating to this composer is able to find all references within all ingested datasets.
+
 # General Notes
 - These guidelines were written with the main goal of creating a first pass of the datalake. As such, the focus is on broad, not thorough reconciliation.
 - Our current focus is on gathering as many databases as possible into our datalake, so focus on automatic over manual reconciliation.
