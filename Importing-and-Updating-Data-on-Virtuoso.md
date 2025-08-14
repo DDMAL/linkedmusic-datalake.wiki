@@ -424,3 +424,4 @@ rsync -rtvz --chmod=Fa=r,ug+w -e ssh \
 # Future Work
 
 * There is a way to load `.csv` files instead of RDF directly. However, as of 4 June 2025, Liam has not investigated how to do this (see [#294](https://github.com/DDMAL/linkedmusic-datalake/issues/294) and [#319](https://github.com/DDMAL/linkedmusic-datalake/issues/319)).
+  * Previous work has been documented [here](https://github.com/DDMAL/linkedmusic-datalake/wiki/ISQL-%28Virtuoso%29#uploading-csv-data-to-virtuoso-with-isql)
