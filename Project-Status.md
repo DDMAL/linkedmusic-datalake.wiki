@@ -23,7 +23,7 @@ As of 11 August 2025, we have finished ingesting the following databases to the 
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#dig-that-lick)
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/blob/digthatlick-reconciliation/doc/digthatlick/documentation_draft.md)
 
-## In-progress
+## Datasets in-progress
 
 * [**RISM**](https://rism.info/) - an international collaborative database that catalogues historical musical sources
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/rism)
@@ -43,11 +43,7 @@ As of 11 August 2025, we have finished ingesting the following databases to the 
 * ESEA (East-and-Southeast-Asian) & Chinese (Traditional) Music Instrument
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/data/ESEA(East-and-Southeast-Asian)TraditionalMusicInstrument)
 
-## ArchiveForReconciledEntries
-
-In terms of reconciliation, OpenRefine primarily automate the matching of property values. However, perfect matches on Wikidata are not always guaranteed. To address this, we have been creating the "archive", storing those manually reconciled entries. This shared resource ensures that previously verified mappings can be reused, saving time and effort.
-
-## Near future
+## Datasets to ingest in the near future
 
 * [**Weimar Jazz Database**](https://jazzomat.hfm-weimar.de/dbformat/dboverview.html)
 * [**AcousticBrainz**](https://acousticbrainz.org/)
@@ -58,8 +54,18 @@ In terms of reconciliation, OpenRefine primarily automate the matching of proper
 * [**Printed Sacred Music Database**](http://www.printed-sacred-music.org/)
 * [**Renaissance Liturgical Imprints: A Census**](https://quod.lib.umich.edu/r/relics/)
 
-Additionally, we have the following tasks:
+## ArchiveForReconciledEntries
+
+In terms of reconciliation, OpenRefine primarily automate the matching of property values. However, perfect matches on Wikidata are not always guaranteed. To address this, we have been creating the "archive", storing those manually reconciled entries. This shared resource ensures that previously verified mappings can be reused, saving time and effort.
+
+## Additional tasks
 * Develop the NLQ2SPARQL tool (SESEMMI)
+  - [[NLQ2SPARQL Context]] contains the currently used context when testing LLM SPARQL query generation
+  - Refer to [[NLQ2SPARQL]] and [[NLQ2SPARQL Q&A (Unfinished)]] for previous work
+* Upload new entities and properties to Wikidata
+  - Refer to [[Wikidata Uploading (Feast Day Project)]] for our current approach to uploading Wikidata, starting with Feasts
+  - Refer to [[Wikidata: Things we should add]] for other categories of items that would be useful for our purposes if they were on Wikidata
+    > Note: Dataset-specific documentation may have a partial list of specific items missing from Wikidata
 * Develop the front end for LinkedMusic
 
 Some ideas (from Van, Jan 2024):
