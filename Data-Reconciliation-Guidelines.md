@@ -2,6 +2,8 @@
 
 Data reconciliation is the process of comparing data from various sources to find and fix inconsistencies and discrepancies. Because we are using datasets from multiple sources, reconciling the data allows us to create standards for items within each dataset. For LinkedMusic, our standard is Wikidata.
 
+> Note: Though Wikidata provides a useful baseline for standardization, it remains incomplete. One area for future work would be to augment Wikidata with entities and properties relevant to the LinkedMusic's datasets. See the [Additional Tasks section of the Project Status wiki page](https://github.com/DDMAL/linkedmusic-datalake/wiki/Project-Status#additional-tasks)
+
 As an example: multiple datasets may reference Baroque composer [Johann Sebastian Bach](https://en.wikipedia.org/wiki/Johann_Sebastian_Bach). However, one dataset may use "J. S. Bach", another may use "Johann Sebastian Bach", a third may use "JS Bach", and a fourth simply "Bach". By matching all of these references to the Wikidata QID [Q1339](https://www.wikidata.org/wiki/Q1339), we can ensure that any query relating to this composer is able to find all references within all ingested datasets.
 
 # General Notes
