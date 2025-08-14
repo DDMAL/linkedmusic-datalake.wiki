@@ -63,6 +63,7 @@ In terms of reconciliation, OpenRefine primarily automate the matching of proper
 ## Additional tasks
 1. Develop the NLQ2SPARQL tool (SESEMMI)
   - [[NLQ2SPARQL Context]] contains the currently used context when testing LLM SPARQL query generation
+  - Refer to [[Sample LinkedMusic Queries]] for queries across our four benchmark challenges used in testing
   - Refer to [[NLQ2SPARQL]] and [[NLQ2SPARQL Q&A (Unfinished)]] for previous work
 2. Upload new entities and properties to Wikidata
   - Refer to [[Wikidata Uploading (Feast Day Project)]] for our current approach to uploading Wikidata, starting with Feasts
