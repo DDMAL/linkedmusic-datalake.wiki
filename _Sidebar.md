@@ -20,9 +20,9 @@
 * [[ISQL (Virtuoso)]]
 
 ## Querying
-* [[List of Prefixes for SPARQL Queries]]
-* [[Accessing the Virtuoso SPARQL Endpoint]]
 * [[Sample LinkedMusic Queries]]
+* [[Accessing the Virtuoso SPARQL Endpoint]]
+* [[List of Prefixes for SPARQL Queries]]
 * [[NLQ2SPARQL Context]]
 
 ## Visualizing the Data
