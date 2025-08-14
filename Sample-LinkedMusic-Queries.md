@@ -1,4 +1,10 @@
-As of 4 July 2025, this information is being recorded in a [Google Sheet](https://docs.google.com/spreadsheets/d/1bN7N1zkJE-s-JqUNECap6FgMBYGZy8iJIBxan_cP084/edit?usp=sharing).
+# What is SPARQL and why use it for querying?
+
+[SPARQL Protocol and RDF Query Language (SPARQL)](https://en.wikipedia.org/wiki/SPARQL) is the standard RDF query language developed by W3C and allows users to retrieve and compile information from multiple RDF sources. SPARQL has been integrated into both Wikidata and Virtuoso, making it easily accessible for LinkedMusic's purposes. 
+
+Refer to the [official documentation](https://www.w3.org/TR/sparql11-query/) for more information.
+
+As of 4 July 2025, these benchmark queries are recorded in a [Google Sheet](https://docs.google.com/spreadsheets/d/1bN7N1zkJE-s-JqUNECap6FgMBYGZy8iJIBxan_cP084/edit?usp=sharing).
 
 ## Challenges ##
 
