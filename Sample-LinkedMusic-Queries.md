@@ -4,6 +4,8 @@
 
 Refer to the [official documentation](https://www.w3.org/TR/sparql11-query/) for more information.
 
+# Benchmark Queries
+
 As of 4 July 2025, these benchmark queries are recorded in a [Google Sheet](https://docs.google.com/spreadsheets/d/1bN7N1zkJE-s-JqUNECap6FgMBYGZy8iJIBxan_cP084/edit?usp=sharing).
 
 ## Challenges ##
