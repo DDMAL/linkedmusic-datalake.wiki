@@ -1,8 +1,14 @@
 *For database-specific documentation, see the [documentation folder](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc) in the repo.*
 
+# What is RDF and why do we use it?
+
+[Resource Description Framework (RDF)](https://en.wikipedia.org/wiki/Resource_Description_Framework) is used to describe metadata through subject-predicate-object triple statements (and sometimes quads). Within each statement, a relationship between the subject and a related object is described by the predicate. 
+
+LinkedMusic uses RDF to create a unified data lake from originally disparate music-related datasets. RDF has the benefit of describing metadata in a compact form and being queryable using SPARQL. Refer [here](https://www.techtarget.com/searchapparchitecture/definition/Resource-Description-Framework-RDF) for more information.
+
 # General guidelines #
 
-- Subjects are *always* URIs from the database, never WD URIs or strings
+- Subjects are *always* URIs from the database, never Wikidata URIs or strings
 - No blank nodes/statements/point-in-time structures
 - No qualifiers
 - If a property points to another entity in the dataset, always point to it, never to the QID
@@ -20,17 +26,17 @@
 - Use skos:altLabel for entity alternative names
 - Use SPARQL query on to entities that have that relation to verify
 - An LLM can help to double-check results
-- Use WD search to search properties
+- Use Wikidata search to search properties
 - for large datasets, use the search API
 	- LLMs can be useful for rewording property names
 
 # Determining which property to use #
 
-- Not everything is a WD property
+- Not everything is a Wikidata property
 - Direction matters!
 - Use the most precise/specific property unless it is rarely used
 - Respect domain/range
-- For dates/coordinates/etc, use the same data types as WD
+- For dates/coordinates/etc, use the same data types as Wikidata
 
 # Step-by-step approach for RDF conversion #
 
