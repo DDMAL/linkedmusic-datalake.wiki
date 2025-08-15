@@ -43,6 +43,14 @@ LIMIT 100
 | `wdt:` | <http://www.wikidata.org/prop/direct/> | Property/PID |
 | `wikibase:` | <http://wikiba.se/ontology#> | Wikibase-specific items, useful when performing federated queries with Wikidata |
 
+### Cantus Database ###
+| Prefix | Value | Description |
+| --- | --- | --- |
+| `cdc:` | <https://cantusdatabase.org/chant/> | Chant |
+| `cds:` | <https://cantusdatabase.org/source/> | Source |
+| `cii:` | <https://cantusindex.org/id/> | Cantus Index ID |
+
+
 ### DIAMM ###
 | Prefix | Value | Description |
 | --- | --- | --- |
