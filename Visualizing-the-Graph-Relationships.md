@@ -1,7 +1,7 @@
-Having a visual of the relationships between entities within a graph is useful for both debugging graph structure and generating/debugging SPARQL queries. Once a graph structure is finalized, the visual will not need to be recreated and thus automation of this process would be overkill.
+Having a visual of the relationships between entities within a graph, i.e. the graph ontology, is useful for both debugging graph structure and generating/debugging SPARQL queries. Once a graph structure is finalized, the visual will not need to be recreated and thus automation of this process would be overkill.
 
-## 1. Find the general relationships between entities
-Visualizing a graph first requires the general relationships between entities. The relationships can be generated with the use of a SPARQL query on the dataset. 
+## 1. Find the general relationships between entities (the ontology)
+Visualizing a graph first requires the general relationships between entities. The graph ontology can be generated with the use of a SPARQL query on the dataset. 
 
 Download the results as turtle (this option will only appear once you have written a query containing "CONSTRUCT").
 
