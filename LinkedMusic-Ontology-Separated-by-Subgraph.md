@@ -43,14 +43,26 @@
 ```
 
 # Dig That Lick 
-(Updated 3 July 2025)
+(Updated 15 August 2025)
 
 ## Graph Visual
-![462579684-02fbccd5-23cf-4f9c-8fc2-aebb075507f4](https://github.com/user-attachments/assets/46b1fe72-77a5-4c66-be0e-00b305dcdf08)
+![dtl](https://github.com/user-attachments/assets/8aa1551e-d198-43eb-951e-d14417bc7035)
 
 ## RDF Ontology
-```SPARQL
 
+```SPARQL
+@prefix wdt:	<http://www.wikidata.org/prop/direct/> .
+@prefix dtl:	<https://linkedmusic.ca/graphs/dig-that-lick/> .
+dtl:Solo	wdt:P361	dtl:Track ;
+	wdt:P175	"performer" ;
+	wdt:P870	"instrumentation" .
+@prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
+dtl:Track	rdfs:label	"label" ;
+	wdt:P2888	"exact match" ;
+	wdt:P361	"part of" ;
+	wdt:P10135	"recording date" ;
+	wdt:P175	"performer" ;
+	wdt:P8546	"recording location" .
 ```
 
 # Cantus DB
