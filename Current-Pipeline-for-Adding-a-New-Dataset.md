@@ -12,7 +12,7 @@ However, for larger and/or more complex datasets, other file formats may be nece
 
 We currently use [OpenRefine](https://openrefine.org/) to semi-automatically reconcile items to Wikidata entities (QIDs) for most datasets. OpenRefine also provides the option to export operation histories, allowing users reapply transformations previously done by someone else.
 
-However, larger and/or more complex datasets may require custom methods for reconciliation.
+> Note: larger and/or more complex datasets may require custom methods for reconciliation.
 
 Refer to [[Data Reconciliation Guidelines]] for general notes, tips, and tricks. Refer to [[OpenRefine Tips]] for OpenRefine-specific information.
 
@@ -23,6 +23,10 @@ This repository contains [rdfconv](https://github.com/DDMAL/linkedmusic-datalake
 `tomlgen.py` will automatically generating a TOML file based on a folder of reconciled CSV files. This generated TOML file must then be manually updated with appropriate properties to be used for RDF conversion. Refer to [[RDF Conversion Guidelines]]  for general notes, tips, and tricks on property matching. Note that not every item in the generated TOML will require (or benefit from) a property match.
 
 `convert.py` can then be used to process the original CSV files and, using the associated TOML file, will generate a valid TTL file for importing to Virtuoso.
+
+> Note: larger and/or more complex datasets may require custom methods for RDF conversion.
+
+Refer to [[RDF Conversion Guidelines]] for general notes, tips, and tricks.
 
 # 5. Import the RDF files to Virtuoso
 
