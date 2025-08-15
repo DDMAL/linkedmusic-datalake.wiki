@@ -26,9 +26,11 @@ As of 11 August 2025, we have finished ingesting the following databases to the 
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/blob/digthatlick-reconciliation/doc/digthatlick/documentation_draft.md)
 
 * [**CantusDB**](https://cantusdatabase.org/) - a repository of Latin chants found in medieval manuscripts and early printed books
+  * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#graph-visual-5)
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/cantus)
 
 * [**RISM**](https://rism.info/) - an international collaborative database that catalogues historical musical sources
+  * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#graph-visual-6)
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/rism)
 
 ## Datasets in-progress
