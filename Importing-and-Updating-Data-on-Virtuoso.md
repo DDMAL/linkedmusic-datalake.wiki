@@ -117,7 +117,7 @@ For staging:
 nano /srv/webappsvirtuoso/my_virtdb/data/<NEW_DATABASE_NAME>/global.graph
 ```
 
-Then, paste the new database's graph name. This should be `https://linkedmusic.ca/graphs/<NEW_DATABASE_NAME>`. Make sure there are no extra spaces or newlines. For example, for DIAMM, this would be:
+Then, paste the new database's graph name. This should be `https://linkedmusic.ca/graphs/<NEW_DATABASE_NAME>/`. Make sure there are no extra spaces or newlines. For example, for DIAMM, this would be:
 
 ```
 https://linkedmusic.ca/graphs/diamm/
