@@ -127,7 +127,7 @@ ts:Recording	rdfs:label	"label" ;
 ```
 
 # MusicBrainz 
-(Updated 24 July 2025)
+(Updated 15 August 2025)
 
 ## Graph Visual
 ![musicbrainz](https://github.com/user-attachments/assets/e975aa4e-73ca-4cf7-86c3-63e223f28de3)
