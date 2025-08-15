@@ -42,29 +42,29 @@ As an example: multiple datasets may reference Baroque composer [Johann Sebastia
 - Do not use too many properties though, as each property lengthens reconciliation time and does not inherently provide value
 > Note: `country` (P17) is different from `located in the administrative territorial entity` (P131) in WikiData
 
-## 5. Matching data
+## 5. Reformatting data
+- It is not necessary to use OpenRefine's "fill down" option since this step can be done during RDF conversion (see [[RDF Conversion Guidelines]])
+- Similarly, there is no need to prepend prefixes to make complete URIs at this stage, since this can also be done during RDF conversion
+- When reformatting dates, times, and coordinates, make sure to follow the formatting rules laid out by xsd:date, xsd:dateTime and geo:wktLiteral, respectively
+
+## 6. Matching data
 - In general, err on the conservative side and use `Best candidate's score` ranges of 99-100 for automatic reconciliation
 - Make sure to scan each reconciled column to see if it makes sense to broaden the score range
   - Depending on the QIDs reconciled against, OpenRefine's judgment of a score may vary
 
-## 6. Exporting the data
+## 7. Exporting the data
 - We currently export the data as CSV files in preparation for RDF conversion
 - Use `Export > Custom tabular...`
   - For each reconciled column, select `Matched entity's ID` to preserve QIDs
   - Make sure to select CSV as the download option
   - Before downloading the file, copy and save the export JSON code for future use
 
-## 7. JSON history and export files
+## 8. JSON history and export files
 - OpenRefine allows users to save reconciliation history and export history JSON data that can later be imported and automatically executed
 - For each reconciled file, save both of these JSON files for future use
 
 # After reconciliation
-- See [RDF Conversion Guidelines](https://github.com/DDMAL/linkedmusic-datalake/wiki/RDF-Conversion-Guidelines) for converting reconciled CSV files into the desired RDF format
-
-## TO ADD
-- Do not fill down 
-- Prepend URI or prefix  
-(Reminder for Sichen to add these points later)
+- See [[RDF Conversion Guidelines]] for converting reconciled CSV files into the desired RDF format
 
 ## Other Miscellaneous Points (to be reworked)
 
