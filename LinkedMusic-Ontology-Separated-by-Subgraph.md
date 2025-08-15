@@ -17,9 +17,11 @@
 ```SPARQL
 @prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
 @prefix diamm:	<https://linkedmusic.ca/graphs/diamm/> .
-diamm:Composition	rdfs:label	"label" .
 @prefix wdt:	<http://www.wikidata.org/prop/direct/> .
-diamm:Composition	wdt:P136	"genre" ;
+@prefix skos:	<http://www.w3.org/2004/02/skos/core#> .
+
+diamm:Composition	rdfs:label	"label" ;
+	wdt:P136	"genre" ;
 	wdt:P361	diamm:Source ;
 	wdt:P86	diamm:Person ,
 		"composer" .
@@ -46,9 +48,8 @@ diamm:Person	rdfs:label	"label" ;
 	wdt:P1343	diamm:Source ;
 	wdt:P214	"VIAF cluster ID" ;
 	wdt:P569	"date of birth" ;
-	wdt:P570	"date of death" .
-@prefix skos:	<http://www.w3.org/2004/02/skos/core#> .
-diamm:Person	skos:altLabel	"alt label" .
+	wdt:P570	"date of death" ;
+	skos:altLabel	"alt label" .
 diamm:Region	rdfs:label	"label" ;
 	wdt:P17	diamm:Country ;
 	wdt:P2888	"exact match" .
@@ -97,8 +98,10 @@ diamm:Source	rdfs:label	"label" ;
 ```SPARQL
 @prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
 @prefix ts:	<https://linkedmusic.ca/graphs/thesession/> .
-ts:Member	rdfs:label	"label" .
 @prefix wdt:	<http://www.wikidata.org/prop/direct/> .
+@prefix skos:	<http://www.w3.org/2004/02/skos/core#> .
+
+ts:Member	rdfs:label	"label" .
 ts:Session	wdt:P131	"located in the administrative territorial entity" ;
 	wdt:P17	"country" ;
 	wdt:P276	"location" ;
@@ -113,9 +116,8 @@ ts:Events	rdfs:label	"label" ;
 ts:Tuneset	wdt:P527	ts:Tune ;
 	wdt:P170	ts:Member ;
 	wdt:P571	"inception" .
-ts:Tune	rdfs:label	"label" .
-@prefix skos:	<http://www.w3.org/2004/02/skos/core#> .
-ts:Tune	skos:altLabel	"alt label" ;
+ts:Tune	rdfs:label	"label" ;
+	skos:altLabel	"alt label" ;
 	wdt:P747	ts:TuneSetting .
 ts:TuneSetting	wdt:P826	"tonality" ;
 	wdt:P136	"genre" ;
@@ -508,10 +510,10 @@ gj:Source	rdfs:label	"label" ;
 ```SPARQL
 @prefix wdt:	<http://www.wikidata.org/prop/direct/> .
 @prefix dtl:	<https://linkedmusic.ca/graphs/dig-that-lick/> .
+@prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
 dtl:Solo	wdt:P361	dtl:Track ;
 	wdt:P175	"performer" ;
 	wdt:P870	"instrumentation" .
-@prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
 dtl:Track	rdfs:label	"label" ;
 	wdt:P2888	"exact match" ;
 	wdt:P361	"part of" ;
@@ -531,9 +533,9 @@ dtl:Track	rdfs:label	"label" ;
 ```SPARQL
 @prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
 @prefix cdb:	<https://linkedmusic.ca/graphs/cantusdb/> .
-cdb:Source	rdfs:label	"label" .
 @prefix wdt:	<http://www.wikidata.org/prop/direct/> .
-cdb:Source	wdt:P276	"location" .
+cdb:Source	rdfs:label	"label" ;
+	wdt:P276	"location" .
 cdb:Chant	rdfs:label	"label" ;
 	wdt:P826	"tonality" ;
 	wdt:P136	"genre" ;
@@ -553,6 +555,7 @@ cdb:Chant	rdfs:label	"label" ;
 ```SPARQL
 @prefix wdt:	<http://www.wikidata.org/prop/direct/> .
 @prefix rism:	<https://linkedmusic.ca/graphs/rism/> .
+@prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
 rism:Exemplar	wdt:P86	rism:Person ;
 	wdt:P276	rism:Institution ;
 	wdt:P127	rism:Institution ,
@@ -568,7 +571,6 @@ rism:Exemplar	wdt:P86	rism:Person ;
 	wdt:P872	rism:Institution ,
 		rism:Person ;
 	wdt:P6819	rism:Person .
-@prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
 rism:Incipit	rdfs:label	"label" ;
 	wdt:P2701	"file format" ;
 	wdt:P3440	"time signature" .
