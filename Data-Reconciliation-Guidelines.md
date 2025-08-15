@@ -1,6 +1,6 @@
 # What is data reconciliation and why do we use it?
 
-Data reconciliation is the process of comparing data from various sources to find and fix inconsistencies and discrepancies. Because we are using datasets from multiple sources, reconciling the data allows us to create standards for items within each dataset. For LinkedMusic, our standard is Wikidata.
+Data reconciliation is the process of comparing data from various sources to find and fix inconsistencies and discrepancies. Because we are using datasets from multiple sources, reconciling the data allows us to create standards for items within each dataset. For LinkedMusic, our standard is Wikidata. Because we are not the authors of our various source datasets, we are also limiting our reconciliation practices to entity reconciliation, i.e. we are not modifying any of the information found within the datasets, just matching entities.
 
 > Note: Though Wikidata provides a useful baseline for standardization, it remains incomplete. One area for future work would be to augment Wikidata with entities and properties relevant to the LinkedMusic's datasets. See the [Additional Tasks section of the Project Status wiki page](https://github.com/DDMAL/linkedmusic-datalake/wiki/Project-Status#additional-tasks)
 
