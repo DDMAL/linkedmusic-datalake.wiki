@@ -32,14 +32,57 @@
 ```
 
 # The Global Jukebox 
-(Updated 17 July 2025)
+(Updated 15 August 2025)
 
 ## Graph Visual
-![467650655-291ac370-7ab5-41a4-a4f8-f623cfb6b57f](https://github.com/user-attachments/assets/2175b0cb-f35a-48be-94db-f898537e43dd)
+![globaljukebox](https://github.com/user-attachments/assets/7325b198-2ff1-47e5-b3b0-7af3405102dc)
 
 ## RDF Ontology
-```SPARQL
 
+```SPARQL
+@prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
+@prefix gj:	<https://linkedmusic.ca/graphs/theglobaljukebox/> .
+gj:Culture	rdfs:label	"label" .
+@prefix wdt:	<http://www.wikidata.org/prop/direct/> .
+gj:Culture	wdt:P17	"country" ;
+	wdt:P2888	"exact match" ;
+	wdt:P361	"part of" ;
+	wdt:P2341	"indigenous to" ;
+	wdt:P2936	"language used" ;
+	wdt:P4970	"alternative name" .
+@prefix skos:	<http://www.w3.org/2004/02/skos/core#> .
+gj:Culture	skos:altLabel	"alt label" .
+gj:Ensemble	wdt:P136	"genre" ;
+	wdt:P870	"instrumentation" ;
+	wdt:P2596	gj:Culture .
+gj:Instrument	rdfs:label	"label" ;
+	wdt:P2888	"exact match" ;
+	wdt:P2341	"indigenous to" ,
+		gj:Culture ;
+	wdt:P248	"stated in" .
+gj:Minutage	rdfs:label	"label" ;
+	wdt:P2596	gj:Culture ;
+	wdt:P921	gj:Song .
+gj:Parlametrics	rdfs:label	"label" ;
+	wdt:P407	"language of work or name" ;
+	wdt:P31	"instance of" ;
+	wdt:P585	"point in time" ;
+	wdt:P8546	"recording location" ;
+	wdt:P1840	"investigated by" .
+gj:Phonotactics	wdt:P921	gj:Song .
+gj:Song	rdfs:label	"label" ;
+	wdt:P136	"genre" ;
+	wdt:P585	"point in time" ;
+	wdt:P175	"performer" ;
+	wdt:P870	"instrumentation" ;
+	wdt:P2341	"indigenous to" ;
+	wdt:P2596	gj:Culture ;
+	wdt:P495	"country of origin" ;
+	wdt:P10893	"recordist" .
+gj:Source	rdfs:label	"label" ;
+	wdt:P921	gj:Culture ;
+	wdt:P577	"publication date" ;
+	wdt:P50	"author" .
 ```
 
 # Dig That Lick 
