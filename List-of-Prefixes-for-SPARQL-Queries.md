@@ -26,6 +26,7 @@ LIMIT 100
 
 | Database Name | Graph Prefix | Value |
 | --- | --- | --- |
+| [Cantus Database](#cantusdb) | `cdb:` | <https://linkedmusic.ca/graphs/cantusdb/> |
 | [DIAMM](#diamm) | `diamm:` | <https://linkedmusic.ca/graphs/diamm/> |
 | [Dig That Lick](#dig-that-lick) | `dtl:` | <https://linkedmusic.ca/graphs/dig-that-lick/> |
 | [MusicBrainz](#musicbrainz) | `mb:` | <https://linkedmusic.ca/graphs/musicbrainz/> |
