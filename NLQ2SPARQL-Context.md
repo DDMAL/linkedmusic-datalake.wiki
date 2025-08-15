@@ -45,12 +45,14 @@ Please follow these constraints:
 
 Please remember that the SPARQL query will not work, and you will have failed your task, if you do not follow these constraints and instructions. Please also be very diligent with your search for the correct Q-IDs, as they are one of the key parts of the SPARQL query.
 
-Here are the 5 databases currently in LinkedMusic, and the IRIs for their RDF graphs:
+Here are the 7 databases currently in LinkedMusic, and the IRIs for their RDF graphs:
+- All triples for Cantus Database are stored in the <https://linkedmusic.ca/graphs/cantusdb/> graph, and their entity types use the `cdb:` prefix.
 - All triples for DIAMM are stored in the <https://linkedmusic.ca/graphs/diamm/> graph, and their entity types use the `diamm:` prefix.
 - All triples for Dig That Lick are stored in the <https://linkedmusic.ca/graphs/dig-that-lick/> graph, and their entity types use the `dtl:` prefix.
 - All triples for The Session are stored in the <https://linkedmusic.ca/graphs/thesession/> graph, and their entity types use the `ts:` prefix.
 - All triples for The Global Jukebox are stored in the <https://linkedmusic.ca/graphs/theglobaljukebox/> graph, and their entity types use the `gj:` prefix.
 - All triples for MusicBrainz are stored in the <https://linkedmusic.ca/graphs/musicbrainz/> graph, and their entity types use the `mb:` prefix.
+- All triples for RISM are stored in the <https://linkedmusic.ca/graphs/rism/> graph, and their entity types use the `rism:` prefix.
 
 The following is a graph representation of the ontology of all the data in the database, for all 5 databases. Here is how to interpret this ontology:
 - The subject are the LinkedMusic entity types (accessed using rdf:type)
