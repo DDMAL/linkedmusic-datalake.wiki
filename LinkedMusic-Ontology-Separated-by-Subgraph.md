@@ -10,14 +10,42 @@
 ```
 
 # The Session 
-(Updated 17 July 2025)
+(Updated 15 August 2025)
 
 ## Graph Visual
-![467650429-6d3c9dc0-1b13-43a6-a489-76d459a4b790](https://github.com/user-attachments/assets/d7d1219f-d270-478f-9c57-8401a63b8864)
+![thesession](https://github.com/user-attachments/assets/3d87fb68-4fe6-456f-afe1-b3f2159a3553)
 
 ## RDF Ontology
 ```SPARQL
-
+@prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ts:	<https://linkedmusic.ca/graphs/thesession/> .
+ts:Member	rdfs:label	"label" .
+@prefix wdt:	<http://www.wikidata.org/prop/direct/> .
+ts:Session	wdt:P131	"located in the administrative territorial entity" ;
+	wdt:P17	"country" ;
+	wdt:P276	"location" ;
+	wdt:P625	"coordinate location" .
+ts:Events	rdfs:label	"label" ;
+	wdt:P131	"located in the administrative territorial entity" ;
+	wdt:P17	"country" ;
+	wdt:P276	"location" ;
+	wdt:P580	"start time" ;
+	wdt:P582	"end time" ;
+	wdt:P625	"coordinate location" .
+ts:Tuneset	wdt:P527	ts:Tune ;
+	wdt:P170	ts:Member ;
+	wdt:P571	"inception" .
+ts:Tune	rdfs:label	"label" .
+@prefix skos:	<http://www.w3.org/2004/02/skos/core#> .
+ts:Tune	skos:altLabel	"alt label" ;
+	wdt:P747	ts:TuneSetting .
+ts:TuneSetting	wdt:P826	"tonality" ;
+	wdt:P136	"genre" ;
+	wdt:P3440	"time signature" .
+ts:Recording	rdfs:label	"label" ;
+	wdt:P2888	"exact match" ;
+	wdt:P175	"performer" ;
+	wdt:P658	ts:Tune .
 ```
 
 # MusicBrainz 
