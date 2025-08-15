@@ -25,6 +25,9 @@ As of 11 August 2025, we have finished ingesting the following databases to the 
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#dig-that-lick)
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/blob/digthatlick-reconciliation/doc/digthatlick/documentation_draft.md)
 
+* [**CantusDB**](https://cantusdatabase.org/) - a repository of Latin chants found in medieval manuscripts and early printed books
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/cantus)
+
 ## Datasets in-progress
 
 * [**RISM**](https://rism.info/) - an international collaborative database that catalogues historical musical sources
@@ -32,9 +35,6 @@ As of 11 August 2025, we have finished ingesting the following databases to the 
 
 * [**SIMSSA Database**](https://db.simssa.ca/) - a discovery tool for symbolic music files (MEI, Kern, MusicXML, MIDI)
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/simssa)
-
-* [**CantusDB**](https://cantusdatabase.org/) - a repository of Latin chants found in medieval manuscripts and early printed books
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/cantus)
 
 * [**Cantus Index**](https://cantusindex.org/) - a catalogue of liturgical chant texts and melodies
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/issue-%23379/doc/cantus_index)
