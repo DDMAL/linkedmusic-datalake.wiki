@@ -10,7 +10,7 @@ In the [Virtuoso SPARQL endpoint](https://virtuoso.simssa.ca/sparql/), use one o
 ### Default SPARQL command
 This command has been used to generate the graphs found in the [full visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/The-Full-LinkedMusic-Data-Lake-Ontology) and the [subgraph visualizations](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph).
 
-Unfortunately, due to limitations with Virtuoso's SPARQL engine, we cannot use a `GRAPH` block with a `VALUES` block inside a `CONSTRUCT` query. As such, to obtain the ontology for more than 1 database, you will need to run the query for each database, and combine the results.
+Unfortunately, due to limitations with Virtuoso's SPARQL engine, we cannot use a `GRAPH` block with a `VALUES` block inside a `CONSTRUCT` query. As such, to obtain the ontology for more than 1 database, you will need to run the query for each database, and combine the results manually.
 
 When running the query, replace **both** instances of `<<GRAPH_IRI>>` with the database's graph IRI (see example).
 
@@ -121,62 +121,12 @@ WHERE {
 }
 ```
 
-### Alternative Query
-If the above query does not work, try the following query.
+### Alternative Query - Predicate Centric Visualization
 
-Unfortunately, as mentioned above, the `VALUES` and `GRAPH` combination is not properly handled by Virtuoso, so you will always get the ontology for **all** graphs, including Virtuoso's internal graphs.
+An alternative way of visualizing/understanding a graph is through the range and domain of each predicate. For example, you can find it helpful to know that `place of birth (wdt:P19)` only has `mb:Artist` and `diamm:Person` as subject (domain), and a Wikidata entity or a Literal as object (range). 
 
-```SPARQL
-PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
-PREFIX owl:  <http://www.w3.org/2002/07/owl#>
-PREFIX wd:   <http://www.wikidata.org/entity/>
-CONSTRUCT {
-  ?property a rdf:Property ;
-            rdfs:domain ?domain ;
-            rdfs:range ?range .
-  ?class a rdfs:Class .
-  wd:Entity a rdfs:Class .
-}
-WHERE {
-VALUES ?g {<<GRAPH URI>>}
-  {
-    GRAPH ?g {
-      ?instance rdf:type ?class .
-    }
-  }
-  UNION
-  {
-    GRAPH ?g {
-      ?subject ?property ?object .
-      ?subject rdf:type ?domain .
-      OPTIONAL {
-        ?object rdf:type ?oType .
-      }
-    }
-    # Determine range
-    BIND(
-      IF(
-        isIRI(?object),
-        IF(
-          STRSTARTS(STR(?object), "http://www.wikidata.org/entity/"),
-          wd:Entity,
-          COALESCE(?oType, owl:Thing)
-        ),
-        IF(
-          isLiteral(?object),
-          COALESCE(datatype(?object), rdfs:Literal),
-          UNDEF
-        )
-      ) AS ?range
-    )
-  }
-}
-```
+The SPARQL query below allow constructing an alternative visualization graph (i.e. ontology). Again, due to limitations of Virtuoso, to obtain the ontology for more than 1 database, you will need to run the query for each database, and combine the results manually.
 
-### Experimental SPARQL Query
-The following SPARQL query should theoretically be quicker at generating the ontology, but should not be relied upon until it has been thoroughly tested:
 
 ```SPARQL
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
