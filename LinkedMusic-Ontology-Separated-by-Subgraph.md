@@ -1,11 +1,11 @@
 # Table of Contents
 - [DIAMM](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#diamm)
-- [The Session]
-- MusicBrainz
-- The Global Jukebox
-- Dig That Lick
-- Cantus DB
-- RISM
+- [The Session](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#the-session)
+- [MusicBrainz](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#musicbrainz)
+- [The Global Jukebox](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#the-global-jukebox)
+- [Dig That Lick](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#dig-that-lick)
+- [Cantus DB](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#cantus-db)
+- [RISM](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#rism)
 
 # DIAMM 
 (Updated 15 August 2025)
