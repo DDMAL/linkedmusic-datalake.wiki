@@ -10,7 +10,7 @@ However, for larger and/or more complex datasets, other file formats may be nece
 
 # 3. Reconcile the data to Wikidata
 
-We currently use [OpenRefine](https://openrefine.org/) to semi-automatically reconcile items to Wikidata entities (QIDs) for most datasets. OpenRefine also has the benefit of allowing users to save and import step histories, which could help save time once a method for reconciling a dataset is defined.
+We currently use [OpenRefine](https://openrefine.org/) to semi-automatically reconcile items to Wikidata entities (QIDs) for most datasets. OpenRefine also provides the option to export operation histories, allowing users reapply transformations previously done by someone else.
 
 However, larger and/or more complex datasets may require custom methods for reconciliation.
 
