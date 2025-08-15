@@ -46,6 +46,8 @@ As an example: multiple datasets may reference Baroque composer [Johann Sebastia
 - It is not necessary to use OpenRefine's "fill down" option since this step can be done during RDF conversion (see [[RDF Conversion Guidelines]])
 - Similarly, there is no need to prepend prefixes to make complete URIs at this stage, since this can also be done during RDF conversion
 - When reformatting dates, times, and coordinates, make sure to follow the formatting rules laid out by xsd:date, xsd:dateTime and geo:wktLiteral, respectively
+  - xsd:date and xsd:dateTime need ISO 8601 formatting (e.g. 2025-08-15 and 2025-08-15T14:28:55 respectively)
+  - geo:wktLiteral needs formatting with the syntax f"Point({lon} {lat})" (e.g. Point(-73.572 45.505)
 
 ## 6. Matching data
 - In general, err on the conservative side and use `Best candidate's score` ranges of 99-100 for automatic reconciliation
