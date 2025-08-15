@@ -26,11 +26,12 @@ LIMIT 100
 
 | Database Name | Graph Prefix | Value |
 | --- | --- | --- |
-| [Cantus Database](#cantusdb) | `cdb:` | <https://linkedmusic.ca/graphs/cantusdb/> |
+| [Cantus Database](#cantus-database) | `cdb:` | <https://linkedmusic.ca/graphs/cantusdb/> |
 | [DIAMM](#diamm) | `diamm:` | <https://linkedmusic.ca/graphs/diamm/> |
 | [Dig That Lick](#dig-that-lick) | `dtl:` | <https://linkedmusic.ca/graphs/dig-that-lick/> |
-| [MusicBrainz](#musicbrainz) | `mb:` | <https://linkedmusic.ca/graphs/musicbrainz/> |
 | [The Global Jukebox](#the-global-jukebox) | `gj:` | <https://linkedmusic.ca/graphs/theglobaljukebox/> |
+| [MusicBrainz](#musicbrainz) | `mb:` | <https://linkedmusic.ca/graphs/musicbrainz/> |
+| [RISM](#rism) | `rism:` | <https://linkedmusic.ca/graphs/rism/> |
 | [The Session](#the-session) | `ts:` | <https://linkedmusic.ca/graphs/thesession/> |
 
 
@@ -70,6 +71,18 @@ LIMIT 100
 | `dtls:` | <https://dig-that-lick.hfm-weimar.de/similarity_search/details?melid=> | Solo |
 | `dtlt:` | <http://www.dtl.org/JE/tracks/> | Track |
 
+### The Global Jukebox ###
+| Prefix | Value | Description |
+| --- | --- | --- |
+| `gjb:` | <https://linkedmusic.ca/graphs/theglobaljukebox/sources/> | Source |
+| `gjc:` | <https://theglobaljukebox.org/culture/> | Culture or Society (often mixed within this dataset) |
+| `gje:` | <https://linkedmusic.ca/graphs/theglobaljukebox/ensembles/> | Ensemble |
+| `gjh:` | <https://linkedmusic.ca/graphs/theglobaljukebox/phonotactics/> | Phonotactics |
+| `gji:` | <https://linkedmusic.ca/graphs/theglobaljukebox/instruments/> | Instrument |
+| `gjm:` | <https://linkedmusic.ca/graphs/theglobaljukebox/minutage/> | Minutage |
+| `gjp:` | <https://linkedmusic.ca/graphs/theglobaljukebox/parlametrics/> | Parlametrics |
+| `gjs:` | <https://theglobaljukebox.org/song/> | Song |
+
 ### MusicBrainz ###
 | Prefix | Value | Description |
 | --- | --- | --- |
@@ -87,17 +100,12 @@ LIMIT 100
 | `mbse:` | <https://musicbrainz.org/series/> | Series |
 | `mbwo:` | <https://musicbrainz.org/work/> | Work |
 
-### The Global Jukebox ###
+### RISM ###
 | Prefix | Value | Description |
 | --- | --- | --- |
-| `gjb:` | <https://linkedmusic.ca/graphs/theglobaljukebox/sources/> | Source |
-| `gjc:` | <https://theglobaljukebox.org/culture/> | Culture or Society (often mixed within this dataset) |
-| `gje:` | <https://linkedmusic.ca/graphs/theglobaljukebox/ensembles/> | Ensemble |
-| `gjh:` | <https://linkedmusic.ca/graphs/theglobaljukebox/phonotactics/> | Phonotactics |
-| `gji:` | <https://linkedmusic.ca/graphs/theglobaljukebox/instruments/> | Instrument |
-| `gjm:` | <https://linkedmusic.ca/graphs/theglobaljukebox/minutage/> | Minutage |
-| `gjp:` | <https://linkedmusic.ca/graphs/theglobaljukebox/parlametrics/> | Parlametrics |
-| `gjs:` | <https://theglobaljukebox.org/song/> | Song |
+| `ri:` | <https://rism.online/institutions/> | Institution |
+| `rp:` | <https://rism.online/people/> | Person |
+| `rs:` | <https://rism.online/sources/> | Source |
 
 ### The Session ###
 | Prefix | Value | Description |
