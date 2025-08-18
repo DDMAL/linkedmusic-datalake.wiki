@@ -260,12 +260,11 @@ WHERE {
 
 <tr>
 <td> Cantus DB </td>
-<td>  </td>
+<td>  N/A </td>
 <td> 
 
-```SPARQL
+Cantus DB is developed and maintained by DDMAL; the search feature was intentionally designed to allow users full access to the dataset information.
 
-```
 </td>
 </tr>
 
