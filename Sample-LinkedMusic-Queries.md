@@ -117,6 +117,34 @@ WHERE {
 </td>
 </tr>
 
+<tr>
+<td> Cantus DB </td>
+<td> Find all chants in Cantus DB in lydian mode. </td>
+<td> 
+
+```SPARQL
+SELECT ?chant
+WHERE {
+  GRAPH cdb: {
+    ?chant wdt:P826 wd:Q686115
+  }
+}
+
+```
+</td>
+</tr>
+
+<tr>
+<td> RISM </td>
+<td>  </td>
+<td> 
+
+```SPARQL
+
+```
+</td>
+</tr>
+
 </table>
 
 ## Challenge 2 ##
@@ -221,6 +249,28 @@ WHERE {
 }
 ```
 
+</td>
+</tr>
+
+<tr>
+<td> Cantus DB </td>
+<td>  </td>
+<td> 
+
+```SPARQL
+
+```
+</td>
+</tr>
+
+<tr>
+<td> RISM </td>
+<td>  </td>
+<td> 
+
+```SPARQL
+
+```
 </td>
 </tr>
 
@@ -349,6 +399,29 @@ GROUP BY ?gender
 ```
 </td>
 </tr>
+
+<tr>
+<td> Cantus DB </td>
+<td>  </td>
+<td> 
+
+```SPARQL
+
+```
+</td>
+</tr>
+
+<tr>
+<td> RISM </td>
+<td>  </td>
+<td> 
+
+```SPARQL
+
+```
+</td>
+</tr>
+
 </table>
 
 ## Challenge 4 ##
