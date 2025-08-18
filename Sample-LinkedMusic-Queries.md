@@ -265,11 +265,19 @@ WHERE {
 
 <tr>
 <td> RISM </td>
-<td>  </td>
+<td> Find compositions by Mendelssohn in RISM written in 9/8 time. </td>
 <td> 
 
 ```SPARQL
-
+SELECT ?source
+WHERE {
+  GRAPH rism: {
+     ?source wdt:P86 ?mendelssohn .
+     ?mendelssohn wdt:P2888 wd:Q46096 .
+     ?source wdt:P1922 ?incipit .
+     ?incipit wdt:P3440 "9/8".
+  }
+}
 ```
 </td>
 </tr>
