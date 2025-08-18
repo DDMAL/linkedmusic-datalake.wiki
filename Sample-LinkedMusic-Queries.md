@@ -136,11 +136,17 @@ WHERE {
 
 <tr>
 <td> RISM </td>
-<td>  </td>
+<td> Find all sources in RISM held in the Bibliothèque nationale de France. </td>
 <td> 
 
 ```SPARQL
-
+SELECT ?source
+WHERE {
+  GRAPH rism: {
+     ?source wdt:P276 ?institution .
+     ?institution wdt:P2888 wd:Q193563 .
+  }
+}
 ```
 </td>
 </tr>
