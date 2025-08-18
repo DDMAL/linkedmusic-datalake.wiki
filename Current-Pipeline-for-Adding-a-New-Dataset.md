@@ -20,7 +20,7 @@ Refer to [[Data Reconciliation Guidelines]] for general notes, tips, and tricks.
 
 This repository contains [rdfconv](https://github.com/DDMAL/linkedmusic-datalake/tree/main/code/rdfconv), to help property matching and RDF conversion. 
 
-`tomlgen.py` will automatically generating a TOML file based on a folder of reconciled CSV files. This generated TOML file must then be manually updated with appropriate properties to be used for RDF conversion. Refer to [[RDF Conversion Guidelines]]  for general notes, tips, and tricks on property matching. Note that not every item in the generated TOML will require (or benefit from) a property match.
+`tomlgen.py` will automatically generate a TOML file based on a folder of reconciled CSV files. This generated TOML file must then be manually updated with appropriate properties to be used for RDF conversion. Refer to [[RDF Conversion Guidelines]]  for general notes, tips, and tricks on property matching. Note that not every item in the generated TOML will require (or benefit from) a property match.
 
 `convert.py` can then be used to process the original CSV files and, using the associated TOML file, will generate a valid TTL file for importing to Virtuoso.
 
