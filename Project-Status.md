@@ -58,10 +58,6 @@ As of 11 August 2025, we have finished ingesting the following databases to the 
 * [**Printed Sacred Music Database**](http://www.printed-sacred-music.org/)
 * [**Renaissance Liturgical Imprints: A Census**](https://quod.lib.umich.edu/r/relics/)
 
-## ArchiveForReconciledEntries
-
-In terms of reconciliation, OpenRefine primarily automate the matching of property values. However, perfect matches on Wikidata are not always guaranteed. To address this, we have been creating the "archive", storing those manually reconciled entries. This shared resource ensures that previously verified mappings can be reused, saving time and effort.
-
 ## Additional tasks
 1. Develop the NLQ2SPARQL tool (SESEMMI)
   - [[NLQ2SPARQL Context]] contains the currently used context when testing LLM SPARQL query generation
