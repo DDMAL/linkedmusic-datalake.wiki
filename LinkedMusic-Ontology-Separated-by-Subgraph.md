@@ -100,28 +100,35 @@ diamm:Source
 @prefix wdt:	<http://www.wikidata.org/prop/direct/> .
 @prefix skos:	<http://www.w3.org/2004/02/skos/core#> .
 
-ts:Member	rdfs:label	"label" .
-ts:Session	wdt:P131	"located in the administrative territorial entity" ;
+ts:Member
+	rdfs:label	"label" .
+ts:Session
+	wdt:P131	"located in the administrative territorial entity" ;
 	wdt:P17	"country" ;
 	wdt:P276	"location" ;
 	wdt:P625	"coordinate location" .
-ts:Events	rdfs:label	"label" ;
+ts:Events
+	rdfs:label	"label" ;
 	wdt:P131	"located in the administrative territorial entity" ;
 	wdt:P17	"country" ;
 	wdt:P276	"location" ;
 	wdt:P580	"start time" ;
 	wdt:P582	"end time" ;
 	wdt:P625	"coordinate location" .
-ts:Tuneset	wdt:P527	ts:Tune ;
+ts:Tuneset
+	wdt:P527	ts:Tune ;
 	wdt:P170	ts:Member ;
 	wdt:P571	"inception" .
-ts:Tune	rdfs:label	"label" ;
+ts:Tune
+	rdfs:label	"label" ;
 	skos:altLabel	"alt label" ;
 	wdt:P747	ts:TuneSetting .
-ts:TuneSetting	wdt:P826	"tonality" ;
+ts:TuneSetting
+	wdt:P826	"tonality" ;
 	wdt:P136	"genre" ;
 	wdt:P3440	"time signature" .
-ts:Recording	rdfs:label	"label" ;
+ts:Recording
+	rdfs:label	"label" ;
 	wdt:P2888	"exact match" ;
 	wdt:P175	"performer" ;
 	wdt:P658	ts:Tune .
@@ -455,35 +462,42 @@ mb:Work
 ```SPARQL
 @prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
 @prefix gj:	<https://linkedmusic.ca/graphs/theglobaljukebox/> .
-gj:Culture	rdfs:label	"label" .
 @prefix wdt:	<http://www.wikidata.org/prop/direct/> .
-gj:Culture	wdt:P17	"country" ;
+@prefix skos:	<http://www.w3.org/2004/02/skos/core#> .
+
+gj:Culture
+	rdfs:label	"label" ;
+	wdt:P17	"country" ;
 	wdt:P2888	"exact match" ;
 	wdt:P361	"part of" ;
 	wdt:P2341	"indigenous to" ;
 	wdt:P2936	"language used" ;
-	wdt:P4970	"alternative name" .
-@prefix skos:	<http://www.w3.org/2004/02/skos/core#> .
-gj:Culture	skos:altLabel	"alt label" .
-gj:Ensemble	wdt:P136	"genre" ;
+	wdt:P4970	"alternative name" ;
+	skos:altLabel	"alt label" .
+gj:Ensemble
+	wdt:P136	"genre" ;
 	wdt:P870	"instrumentation" ;
 	wdt:P2596	gj:Culture .
-gj:Instrument	rdfs:label	"label" ;
+gj:Instrument
+	rdfs:label	"label" ;
 	wdt:P2888	"exact match" ;
-	wdt:P2341	"indigenous to" ,
-		gj:Culture ;
+	wdt:P2341	gj:Culture , "indigenous to" ;
 	wdt:P248	"stated in" .
-gj:Minutage	rdfs:label	"label" ;
+gj:Minutage
+	rdfs:label	"label" ;
 	wdt:P2596	gj:Culture ;
 	wdt:P921	gj:Song .
-gj:Parlametrics	rdfs:label	"label" ;
+gj:Parlametrics
+	rdfs:label	"label" ;
 	wdt:P407	"language of work or name" ;
 	wdt:P31	"instance of" ;
 	wdt:P585	"point in time" ;
 	wdt:P8546	"recording location" ;
 	wdt:P1840	"investigated by" .
-gj:Phonotactics	wdt:P921	gj:Song .
-gj:Song	rdfs:label	"label" ;
+gj:Phonotactics
+	wdt:P921	gj:Song .
+gj:Song
+	rdfs:label	"label" ;
 	wdt:P136	"genre" ;
 	wdt:P585	"point in time" ;
 	wdt:P175	"performer" ;
@@ -492,7 +506,8 @@ gj:Song	rdfs:label	"label" ;
 	wdt:P2596	gj:Culture ;
 	wdt:P495	"country of origin" ;
 	wdt:P10893	"recordist" .
-gj:Source	rdfs:label	"label" ;
+gj:Source
+	rdfs:label	"label" ;
 	wdt:P921	gj:Culture ;
 	wdt:P577	"publication date" ;
 	wdt:P50	"author" .
@@ -510,10 +525,13 @@ gj:Source	rdfs:label	"label" ;
 @prefix wdt:	<http://www.wikidata.org/prop/direct/> .
 @prefix dtl:	<https://linkedmusic.ca/graphs/dig-that-lick/> .
 @prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
-dtl:Solo	wdt:P361	dtl:Track ;
+
+dtl:Solo
+	wdt:P361	dtl:Track ;
 	wdt:P175	"performer" ;
 	wdt:P870	"instrumentation" .
-dtl:Track	rdfs:label	"label" ;
+dtl:Track
+	rdfs:label	"label" ;
 	wdt:P2888	"exact match" ;
 	wdt:P361	"part of" ;
 	wdt:P10135	"recording date" ;
