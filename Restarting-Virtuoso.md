@@ -13,3 +13,5 @@ docker ps -a
 (find the docker container name/id)
 docker restart [docker container name/id]
 ```
+
+If soft rebooting does not work, a user with admin privileges may be needed.
