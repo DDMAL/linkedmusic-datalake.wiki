@@ -3,8 +3,9 @@ As of 9 June 2025, we are backing up our LinkedMusic data in Arbutus' Object Sto
 The current folder structure of the object storage is as follows:
 ```
 old_folders/
-    esea/
     ArchiveForReconciledEntries/
+    csv2rdf_documentation
+    esea/
 backup_2025-06-09/
 backup_2025-08-18/
 ```
