@@ -44,9 +44,6 @@ As of 11 August 2025, we have finished ingesting the following databases to the 
 * [**AcousticBrainz**](https://acousticbrainz.org/) - a collection of acoustic information from music recordings between 2015 and 2022, providing insights into spectral data, genres, moods, keys, and scales.
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/acousticbrainz/doc/acousticbrainz)
 
-* ESEA (East-and-Southeast-Asian) & Chinese (Traditional) Music Instrument
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/data/ESEA(East-and-Southeast-Asian)TraditionalMusicInstrument)
-
 ## Datasets to ingest in the near future
 
 * [**Weimar Jazz Database**](https://jazzomat.hfm-weimar.de/dbformat/dboverview.html)
@@ -57,6 +54,7 @@ As of 11 August 2025, we have finished ingesting the following databases to the 
 * [**Digital Analysis of Chant Transmission**](https://dact-chant.ca/)
 * [**Printed Sacred Music Database**](http://www.printed-sacred-music.org/)
 * [**Renaissance Liturgical Imprints: A Census**](https://quod.lib.umich.edu/r/relics/)
+* ESEA (East-and-Southeast-Asian) & Chinese (Traditional) Music Instrument
 
 ## Additional tasks
 1. Develop the NLQ2SPARQL tool (SESEMMI)
