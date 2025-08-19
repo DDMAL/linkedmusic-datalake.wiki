@@ -426,11 +426,24 @@ GROUP BY ?gender
 
 <tr>
 <td> RISM </td>
-<td>  </td>
+<td> Find composers in RISM who have siblings who are also composers in RISM. Note: this query needs workshopping. </td>
 <td> 
 
 ```SPARQL
-
+SELECT DISTINCT ?composer
+WHERE {
+  GRAPH rism: {
+    ?work wdt:P86 ?composer .
+    ?composer wdt:P2888 ?wikicomposer .
+  }
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wikisibling wdt:P3373 ?wikicomposer .
+  }
+ GRAPH rism: {
+    ?sibling wdt:P2888 ?wikisibling .
+    ?work2 wdt:P86 ?sibling .
+  }
+}
 ```
 </td>
 </tr>
