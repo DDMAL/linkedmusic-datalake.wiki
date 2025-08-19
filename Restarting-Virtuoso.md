@@ -7,8 +7,6 @@ If no one is available to help, go to [Arbutus](https://arbutus.cloud.computecan
 Then SSH in and do:
 
 ```
-sudo -i
-cd /srv/webapps/virtuoso
 docker ps -a 
 (find the docker container name/id)
 docker restart [docker container name/id]
