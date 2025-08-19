@@ -2,7 +2,7 @@
 
 # What is RDF and why do we use it?
 
-[Resource Description Framework (RDF)](https://en.wikipedia.org/wiki/Resource_Description_Framework) is used to describe metadata through subject-predicate-object triple statements (and sometimes quads). Within each statement, a relationship between the subject and a related object is described by the predicate. 
+[Resource Description Framework (RDF)](https://en.wikipedia.org/wiki/Resource_Description_Framework) is used to describe metadata through subject-predicate-object triple statements (and sometimes quads, where the fourth item defines a namespace). Within each statement, a relationship between the subject and a related object is described by the predicate. 
 
 LinkedMusic uses RDF to create a unified data lake from originally disparate music-related datasets. RDF has the benefit of describing metadata in a compact form and being queryable using SPARQL. Refer [here](https://www.techtarget.com/searchapparchitecture/definition/Resource-Description-Framework-RDF) for more information.
 
