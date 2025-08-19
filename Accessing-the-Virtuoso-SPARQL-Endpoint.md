@@ -28,8 +28,8 @@ Then enter your password.
 
 You should now be able to run SPARQL queries! Test with something like the following:
 
-```SPARQL
-SPARQL
+```SQL
+SPARQL # Remember to specify that you are writing a SPARQL command
   SELECT (COUNT(*) AS ?diammCount)
-    WHERE { GRAPH <https://linkedmusic.ca/graphs/diamm/> { ?s ?p ?o } };
+    WHERE { GRAPH <https://linkedmusic.ca/graphs/diamm/> { ?s ?p ?o } }; # Remember to close with ;
 ```
