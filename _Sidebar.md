@@ -17,7 +17,6 @@
 * [[How to SSH into Virtuoso]]
 * [[Restarting Virtuoso]]
 * [[Importing and Updating Data on Virtuoso]]
-* [[Exporting an RDF Graph from Virtuoso]]
 * [[ISQL (Virtuoso)]]
 
 ## Querying
@@ -36,6 +35,7 @@
 * [[Wikidata: Things we should add]]
 
 ## Legacy Pages
+* [[Exporting an RDF Graph from Virtuoso]]
 * [[How to Query across different Databases(Different RDF Data Source)]]
 * [[NLQ2SPARQL]]
 * [[NLQ2SPARQL Q&A (Unfinished)]]
