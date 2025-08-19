@@ -15,6 +15,7 @@
 * [[Working with Virtuoso]]
 * [[Virtuoso Setup Guide]]
 * [[How to SSH into Virtuoso]]
+* [[Restarting Virtuoso]]
 * [[Importing and Updating Data on Virtuoso]]
 * [[Exporting an RDF Graph from Virtuoso]]
 * [[ISQL (Virtuoso)]]
