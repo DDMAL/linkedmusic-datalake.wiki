@@ -646,6 +646,11 @@ This section contains a list of sample queries that could not be done without Li
 | What items from [Seville/Spain] are affiliated with women? | (nunnery, scribe, matroness) |
 | What items in DIAMM and Cantus DB are related in any way to [place]? | Will net origin, holding, transmission, selling, etc. |
 | What items have external links on both databases? What items have IIIF manifests? | not all pages have both, etc | 
-
+| Find recordings of advent chants |  Cantus DB and MusicBrainz |
+| Find recordings of compositions by female composers | RISM and MusicBrainz |
+| Find compositions that were published in one country and recorded in another | RISM and MusicBrainz |
+| Find chants, the location of their source, and a recording | Cantus DB/Wikidata/MusicBrainz |
+| Find RISM sources from eastern Asia | RISM and Wikidata |
+| In RISM, find the number of sources from south of the equator | RISM and Wikidata |
 
 ***
