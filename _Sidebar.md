@@ -35,6 +35,7 @@
 * [[Wikidata: Things we should add]]
 
 ## Legacy Pages
+* [[Old Ideas]]
 * [[Uploading CSV Data to Virtuoso with ISQL]]
 * [[Exporting an RDF Graph from Virtuoso]]
 * [[How to Query across different Databases(Different RDF Data Source)]]
