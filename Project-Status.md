@@ -8,42 +8,42 @@ As of 20 August 2025, we have finished ingesting the following databases to the 
 * [**MusicBrainz**](https://musicbrainz.org/) - an open music encyclopedia that provides extensive music metadata and serves as a universal reference for music identification
   * 355651218 RDF triples
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#musicbrainz)
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/musicbrainz)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/musicbrainz)
 
 * [**DIAMM**](https://www.diamm.ac.uk/) - an archive of digital images of European medieval manuscripts
   * 483631 RDF triples
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#diamm)
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/diamm)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/diamm)
 
 * [**The Session**](https://thesession.org/) - a community website dedicated to Irish traditional music
   * 1052162 RDF triples
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#the-session)
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/thesession)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/thesession)
 
 * [**The Global Jukebox**](https://theglobaljukebox.org/) - a website focusing on traditional folk, indigenous, and popular songs from around the world
   * 110044 RDF triples
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#the-global-jukebox)
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/theglobaljukebox)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/theglobaljukebox)
 
 * [**Dig That Lick 1000**](https://dig-that-lick.eecs.qmul.ac.uk/) - a project the extracts and analyses solos from jazz performances
   * 13756 RDF triples
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#dig-that-lick)
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/blob/digthatlick-reconciliation/doc/digthatlick/documentation_draft.md)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/dtl)
 
 * [**CantusDB**](https://cantusdatabase.org/) - a repository of Latin chants found in medieval manuscripts and early printed books
   * 3570624 RDF triples
-  * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#graph-visual-5)
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/cantus)
+  * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#cantus-db)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/cantus)
 
 * [**RISM**](https://rism.info/) - an international collaborative database that catalogues historical musical sources
   * 22927598 RDF triples
-  * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#graph-visual-6)
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/rism)
+  * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#rism)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/rism)
 
 ## Datasets in-progress
 
 * [**SIMSSA Database**](https://db.simssa.ca/) - a discovery tool for symbolic music files (MEI, Kern, MusicXML, MIDI)
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc/simssa)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/simssa)
 
 * [**Cantus Index**](https://cantusindex.org/) - a catalogue of liturgical chant texts and melodies
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/issue-%23379/doc/cantus_index)
