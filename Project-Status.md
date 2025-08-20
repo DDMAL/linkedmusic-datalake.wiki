@@ -47,7 +47,6 @@ As of 11 August 2025, we have finished ingesting the following databases to the 
 ## Datasets to ingest in the near future
 
 * [**Weimar Jazz Database**](https://jazzomat.hfm-weimar.de/dbformat/dboverview.html)
-* [**AcousticBrainz**](https://acousticbrainz.org/)
 * [**CritiqueBrainz**](https://critiquebrainz.org/)
 * [**ListenBrainz**](https://listenbrainz.org/)
 * [**Cover Art Archive**](https://coverartarchive.org/)
