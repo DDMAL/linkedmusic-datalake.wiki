@@ -10,7 +10,7 @@
 * [[Data Reconciliation Guidelines]]
 * [[OpenRefine Tips]]
 * [[RDF Conversion Guidelines]]
-* [[Enumerating RDF Triples Within the Data Lake]]
+* [[Enumerating RDF Triples]]
 
 ## Virtuoso
 * [[Working with Virtuoso]]
