@@ -4,8 +4,9 @@ The current folder structure of the object storage is as follows:
 ```
 old_folders/
     ArchiveForReconciledEntries/
-    csv2rdf_documentation
+    csv2rdf_documentation/
     esea/
+    Prompt_Engineering/
 backup_2025-06-09/
 backup_2025-08-18/
 ```
