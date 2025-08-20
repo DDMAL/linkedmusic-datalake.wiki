@@ -18,7 +18,7 @@ Refer to [[Data Reconciliation Guidelines]] for general notes, tips, and tricks.
 
 # 4. Convert the reconciled data to RDF
 
-This repository contains [rdfconv](https://github.com/DDMAL/linkedmusic-datalake/tree/main/code/rdfconv), to help property matching and RDF conversion. 
+This repository contains [rdfconv](https://github.com/DDMAL/linkedmusic-datalake/tree/main/shared/rdfconv), a set of scripts to help property matching and RDF conversion. 
 
 `tomlgen.py` will automatically generate a TOML file based on a folder of reconciled CSV files. This generated TOML file must then be manually updated with appropriate properties to be used for RDF conversion. Refer to [[RDF Conversion Guidelines]]  for general notes, tips, and tricks on property matching. Note that not every item in the generated TOML will require (or benefit from) a property match.
 
