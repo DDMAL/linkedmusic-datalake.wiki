@@ -1,3 +1,5 @@
+This Wiki edited by Linnea Kirby and Liam Pond.
+
 ## What is LinkedMusic?
 
 Welcome to the Wiki for [**LinkedMusic**](https://linkedmusic.ca/), an open-source platform that combines detailed music metadata from many different databases into one searchable graph. It collects information about musical works, performances, recordings, composers, performers, and much more from various online databases and converts them into a unified RDF-based structure. This means you can access and explore relationships, history, and annotations across all these sources through a single endpoint.
