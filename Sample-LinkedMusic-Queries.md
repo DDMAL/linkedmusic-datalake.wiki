@@ -10,12 +10,14 @@ As of 4 July 2025, these benchmark queries are recorded in a [Google Sheet](http
 
 ## Challenges ##
 
-| Challenge | Definition | Example Queries |
-|-|-|-|
-| Challenge 1 | Find anything you can find via the database's website. | [Sample Queries](#challenge-1) |
-| Challenge 2 | Find anything you can find beyond what you can find on the website because you have a full access to the database. | [Sample Queries](#challenge-2) |
-| Challenge 3 | Find anything you can find with the database plus using the information in Wikidata, e.g., the gender of the musician. | [Sample Queries](#challenge-3) |
-| Challenge 4 | Find anything across different databases and Wikidata. | [Sample Queries](#challenge-4) |
+| Challenge | Definition |
+|-|-|
+| [Challenge 1](#challenge-1) | Find anything you can find via the database's website. |
+| [Challenge 2](#challenge-2) | Find anything you can find beyond what you can find on the website because you have a full access to the database. |
+| [Challenge 3](#challenge-3) | Find anything you can find with the database plus using the information in Wikidata, e.g., the gender of the musician. |
+| [Challenge 4](#challenge-4) | Find anything across different databases and Wikidata. |
+
+More sample queries in natural language can be found [here](https://github.com/DDMAL/linkedmusic-datalake/wiki/Sample-LinkedMusic-Queries#more-sample-natural-language-queries).
 
 ## Challenge 1 ##
 ### Find anything you can find via the database's website. ###
