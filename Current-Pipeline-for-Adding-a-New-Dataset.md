@@ -65,3 +65,20 @@ Don't forget to increment \<n\>.
 # 10. Create and validate sample queries relating to the new subgraph
 
 For further testing, it is important to update [[Sample LinkedMusic Queries]] with queries for the newly added subgraph addressing all four challenges.
+
+# 11. Update the [[Project Status]] page to reflect the addition of the new dataset
+
+Add the new dataset to the list of [Completed Work](https://github.com/DDMAL/linkedmusic-datalake/wiki/Project-Status#completed-work) and remove it from the [Datasets in-progress](https://github.com/DDMAL/linkedmusic-datalake/wiki/Project-Status#datasets-in-progress) or [Datasets to ingest in the near future](https://github.com/DDMAL/linkedmusic-datalake/wiki/Project-Status#datasets-to-ingest-in-the-near-future) list, as needed.
+
+Each new dataset is listed using the following format:
+```markdown
+[<name>](<link to source>) - <short description>
+- <n> RDF triples
+- [visualization](<link to visualization>)
+- [documentation](<link to documentation>)
+```
+
+Use the SPARQL command found in [[Enumerating RDF Triples]] to generate a count of the number of triples within each dataset currently in the data lake.
+
+Don't forget to update the total number of triples at the top of the page!
+
