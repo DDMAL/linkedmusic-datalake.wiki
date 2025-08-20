@@ -34,7 +34,7 @@ For this project, we are currently mainly using `.ttl` for its general ease-of-u
 
 # Importing Data
 
-The instructions for staging and production are the same, except for the path to the Virtuoso files. On production, it is `/srv/virtuoso/my_virtdb/` while on staging it is `/srv/webapps/virtuoso/my_virtdb/`.
+The instructions for staging and production are the same, except for the name of the server that you SSH into.
 
 ## 1. SSH into Virtuoso and Verify Docker Permissions
 
@@ -51,23 +51,17 @@ You can verify everything is working by running `docker ps`.
 
 ## 2. Create and Organize Host Directories
 
-For production, create a new directory under `/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>` with:
+Create a new directory under `/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>` with:
 
 ```bash
 mkdir -p /srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
-```
-
-For staging, create a new directory under `/srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>` with:
-
-```bash
-mkdir -p /srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
 
 Remember to replace <NEW_DATABASE_NAME> with the name of your new database.
 
 ## 3. Transfer RDF Files from Local Machine
 
-Next, from your **local machine** (i.e., Terminal), use `rsync` or `scp` to transfer your RDF files from your local machine to Virtuoso. The data files are located in the `/srv/virtuoso/my_virtdb/data/` directory (for staging they are in `/srv/webapps/virtuoso/my_virtdb/data/`). In the Docker container, this folder is visible at `/database/data`.
+Next, from your **local machine** (i.e., Terminal), use `rsync` or `scp` to transfer your RDF files from your local machine to Virtuoso. The data files are located in the `/srv/virtuoso/my_virtdb/data/` directory. In the Docker container, this folder is visible at `/database/data`.
 
 For production:
 
@@ -82,7 +76,7 @@ For staging:
 ```bash
 rsync -rtvz --chmod=Fa=r,ug+w -e ssh \
   "LOCAL_PATH_TO_DATA" \
-  ddmal.staging_virtuoso:/srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
+  ddmal.staging_virtuoso:/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
 
 Then, confirm it's on the server.
@@ -98,23 +92,15 @@ For staging:
 
 ```bash
 ssh ddmal.staging_virtuoso
-ls /srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
+ls /srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
 
 ## 4. Create Per-Folder `.graph` Files
 
 Virtuoso uses `.graph` files to assign uploaded data to its target graph IRI.
 
-For production:
-
 ```bash
 nano /srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>/global.graph
-```
-
-For staging:
-
-```bash
-nano /srv/webappsvirtuoso/my_virtdb/data/<NEW_DATABASE_NAME>/global.graph
 ```
 
 Then, paste the new database's graph name. This should be `https://linkedmusic.ca/graphs/<NEW_DATABASE_NAME>/`. Make sure there are no extra spaces or newlines. For example, for DIAMM, this would be:
@@ -193,7 +179,7 @@ You should see a non-zero number representing the number of triples in your new 
 
 # Updating data
 
-The instructions for staging and production are the same, except for the path to the Virtuoso files. On production, it is `/srv/virtuoso/my_virtdb/` while on staging it is `/srv/webapps/virtuoso/my_virtdb/`.
+The instructions for staging and production are the same, except for the name of the server that you SSH into.
 
 You should have 2 terminals, one where you SSH into the server, and on just on your local machine. Starting in step 2, all commands will be run on the server.
 
@@ -201,16 +187,8 @@ You should have 2 terminals, one where you SSH into the server, and on just on y
 
 Run the following command on the server to delete all Turtle files for the database:
 
-For production:
-
 ```bash
 rm /srv/virtuoso/my_virtdb/data/<DATABASE_NAME>/*.ttl
-```
-
-For staging:
-
-```bash
-rm /srv/webapps/virtuoso/my_virtdb/data/<DATABASE_NAME>/*.ttl
 ```
 
 Then, run the following command on your machine to upload the new Turtle files:
@@ -228,21 +206,13 @@ For staging:
 ```bash
 rsync -rtvz --chmod=Fa=r,ug+w -e ssh \
   "LOCAL_PATH_TO_DATA" \
-  ddmal.staging_virtuoso:/srv/webapps/virtuoso/my_virtdb/data/<DATABASE_NAME>
+  ddmal.staging_virtuoso:/srv/virtuoso/my_virtdb/data/<DATABASE_NAME>
 ```
 
 And confirm it's on the server by running the following command on the server:
 
-For production:
-
 ```bash
 ls /srv/virtuoso/my_virtdb/data/<DATABASE_NAME>
-```
-
-For staging:
-
-```bash
-ls /srv/webapps/virtuoso/my_virtdb/data/<DATABASE_NAME>
 ```
 
 ## 2. Enter the `isql` shell.
@@ -359,16 +329,9 @@ SPARQL
 
 This is likely because Virtuoso restricts directories via `DirsAllowed`. To fix it, you need to modify `virtuoso.ini` on the host.
 
-Production:
 ```
 sudo -i
 nano /srv/virtuoso/my_virtdb/virtuoso.ini
-```
-
-Staging:
-```
-sudo -i
-nano /srv/webapps/virtuoso/my_virtdb/virtuoso.ini
 ```
 
 Then find the `[Parameters]` section and make sure it has:
@@ -418,7 +381,7 @@ For staging:
 rsync -rtvz --chmod=Fa=r,ug+w -e ssh \
   "LOCAL_PATH_TO_DATA" \
   --rsync-path="sudo rsync" \
-  ddmal.staging_virtuoso:/srv/webapps/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
+  ddmal.staging_virtuoso:/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
 
 # Future Work
