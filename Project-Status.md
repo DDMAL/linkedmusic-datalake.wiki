@@ -2,41 +2,41 @@
 
 A visualization of the current complete LinkedMusic data lake ontology can be found [here](https://github.com/DDMAL/linkedmusic-datalake/wiki/The-Full-LinkedMusic-Data-Lake-Ontology).
 
-As of 20 August 2025, we have finished ingesting the following databases to the LinkedMusic data lake, a total of 383809033 RDF triples:
+As of 20 August 2025, we have finished ingesting the following databases to the LinkedMusic data lake, a total of 383,809,033 RDF triples:
 > Note: As our workflow becomes more streamlined, these databases would benefit from additional passes of the [full ingestion pipeline](https://github.com/DDMAL/linkedmusic-datalake/wiki/Current-Pipeline-for-Adding-a-New-Dataset)
 
 * [**MusicBrainz**](https://musicbrainz.org/) - an open music encyclopedia that provides extensive music metadata and serves as a universal reference for music identification
-  * 355651218 RDF triples
+  * 355,651,218 RDF triples
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#musicbrainz)
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/musicbrainz)
 
 * [**DIAMM**](https://www.diamm.ac.uk/) - an archive of digital images of European medieval manuscripts
-  * 483631 RDF triples
+  * 483,631 RDF triples
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#diamm)
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/diamm)
 
 * [**The Session**](https://thesession.org/) - a community website dedicated to Irish traditional music
-  * 1052162 RDF triples
+  * 1,052,162 RDF triples
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#the-session)
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/thesession)
 
 * [**The Global Jukebox**](https://theglobaljukebox.org/) - a website focusing on traditional folk, indigenous, and popular songs from around the world
-  * 110044 RDF triples
+  * 110,044 RDF triples
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#the-global-jukebox)
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/theglobaljukebox)
 
 * [**Dig That Lick 1000**](https://dig-that-lick.eecs.qmul.ac.uk/) - a project the extracts and analyses solos from jazz performances
-  * 13756 RDF triples
+  * 13,756 RDF triples
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#dig-that-lick)
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/dtl)
 
 * [**CantusDB**](https://cantusdatabase.org/) - a repository of Latin chants found in medieval manuscripts and early printed books
-  * 3570624 RDF triples
+  * 3,570,624 RDF triples
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#cantus-db)
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/cantus)
 
 * [**RISM**](https://rism.info/) - an international collaborative database that catalogues historical musical sources
-  * 22927598 RDF triples
+  * 22,927,598 RDF triples
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#rism)
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/rism)
 
