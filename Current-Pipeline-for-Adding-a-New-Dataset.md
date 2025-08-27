@@ -1,6 +1,6 @@
 # 1. Retrieve a data dump of the target dataset
 
-Because each new target dataset is unique, retrieving a data dump may not be straightforward. Some datasets will offer data dumps on their website or in an easily accessible place (like Github), but others may require the use of a web scraper/crawler. It may be prudent to contact the administrators of the database to see if they are willing to help procure a data dump.
+Because each new target dataset is unique, retrieving a data dump may not be straightforward. Some datasets will offer data dumps on their website or in an easily accessible place (like GitHub), but others may require the use of a web scraper/crawler. It may be prudent to contact the administrators of the database to see if they are willing to help procure a data dump.
 
 # 2. Reformat the data dump as needed
 
