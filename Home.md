@@ -1,4 +1,4 @@
-This wiki edited by Linnea Kirby, Liam Pond, and Junjun Cao.
+This Wiki was edited mainly by Linnea Kirby, Liam Pond, and Junjun Cao.
 
 ## What is LinkedMusic?
 
