@@ -42,6 +42,8 @@ As of 20 August 2025, we have finished ingesting the following databases to the 
 
 ## Datasets in-progress
 
+* [**Renaissance Liturgical Imprints: A Census**](https://quod.lib.umich.edu/r/relics/)
+
 * [**SIMSSA Database**](https://db.simssa.ca/) - a discovery tool for symbolic music files (MEI, Kern, MusicXML, MIDI)
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/simssa)
 
@@ -59,7 +61,6 @@ As of 20 August 2025, we have finished ingesting the following databases to the 
 * [**Cover Art Archive**](https://coverartarchive.org/)
 * [**Digital Analysis of Chant Transmission**](https://dact-chant.ca/)
 * [**Printed Sacred Music Database**](http://www.printed-sacred-music.org/)
-* [**Renaissance Liturgical Imprints: A Census**](https://quod.lib.umich.edu/r/relics/)
 * ESEA (East-and-Southeast-Asian) & Chinese (Traditional) Music Instrument - located in the [store](https://github.com/DDMAL/linkedmusic-datalake/wiki/Backing-Up-Data)
 
 ## Additional tasks
