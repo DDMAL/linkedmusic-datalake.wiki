@@ -48,10 +48,10 @@ As of 20 August 2025, we have finished ingesting the following databases to the 
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/simssa)
 
 * [**Cantus Index**](https://cantusindex.org/) - a catalogue of liturgical chant texts and melodies
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/issue-%23379/doc/cantus_index)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/cantusindex)
 
 * [**AcousticBrainz**](https://acousticbrainz.org/) - a collection of acoustic information from music recordings between 2015 and 2022, providing insights into spectral data, genres, moods, keys, and scales.
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/acousticbrainz/doc/acousticbrainz)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/acousticbrainz/acousticbrainz)
 
 ## Datasets to ingest in the near future
 
