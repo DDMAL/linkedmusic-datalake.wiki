@@ -6,6 +6,7 @@
 - [Dig That Lick](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#dig-that-lick)
 - [Cantus DB](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#cantus-db)
 - [RISM](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#rism)
+- [UTSI](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#rism)
 
 # DIAMM 
 (Updated 15 August 2025)
@@ -564,11 +565,12 @@ cdb:Chant
 	wdt:P837	"day in year for periodic occurrence" .
 ```
 
-# RISM
+# UTSI ( University of Tennessee Song Index)
 (Updated 15 August 2025)
 
 ## Graph Visual
-![rism](https://github.com/user-attachments/assets/103a6399-1d45-458c-a45d-78c8d26a1e6e)
+<img width="1002" height="945" alt="utsi_rdf_graph" src="https://github.com/user-attachments/assets/b72d8116-dfce-4651-8077-693a12585be8" />
+
 
 ## RDF Ontology
 
