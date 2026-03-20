@@ -6,7 +6,7 @@
 - [Dig That Lick](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#dig-that-lick)
 - [Cantus DB](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#cantus-db)
 - [RISM](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#rism)
-- [UTSI](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#utsi)
+- [UTSI](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#utsi--university-of-tennessee-song-index)
 
 # DIAMM 
 (Updated 15 August 2025)
