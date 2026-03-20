@@ -42,7 +42,7 @@ As of 20 August 2025, we have finished ingesting the following databases to the 
 
 * [**University of Tennessee Song Index**](https://databases.lib.utk.edu/songdb/) - a song database providing access to about 50,000 songs in more than 1,500 published song anthologies owned by the George F. DeVine Music Library at the University of Tennessee
   * 716,356 RDF triples
-  * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#utsi)
+  * [visualization]((https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#utsi--university-of-tennessee-song-index))
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/ut_songdb/ut_songdb)
 
 ## Datasets in-progress
