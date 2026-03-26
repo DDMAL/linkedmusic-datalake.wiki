@@ -566,7 +566,7 @@ cdb:Chant
 ```
 
 # UTSI ( University of Tennessee Song Index)
-(Updated 15 August 2025)
+(Updated 15 March 2026)
 
 ## Graph Visual
 <img width="1002" height="945" alt="utsi_rdf_graph" src="https://github.com/user-attachments/assets/b72d8116-dfce-4651-8077-693a12585be8" />
