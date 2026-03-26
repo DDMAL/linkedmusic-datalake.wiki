@@ -7,6 +7,9 @@
 - [Cantus DB](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#cantus-db)
 - [RISM](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#rism)
 - [UTSI](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#utsi--university-of-tennessee-song-index)
+- [Cantus Index](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#cantus-index)
+- [Weimar Jazz Database](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#weimar-jazz-database)
+- [SIMSSA DB](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#simssa-db)
 
 # DIAMM 
 (Updated 15 August 2025)
@@ -594,5 +597,40 @@ utsi:Anthology	rdfs:label	"label" ;
 	wdt:P31	"instance of" .
 ```
 
+# Cantus Index
+(Updated 26 March 2026)
 
+Graph Visual
+
+RDF Ontology
+
+```
+pass
+```
+
+---
+
+# Weimar Jazz Database
+(Updated 26 March 2026)
+
+Graph Visual
+
+RDF Ontology
+
+```
+pass
+```
+
+---
+
+# SIMSSA DB
+(Updated 26 March 2026)
+
+Graph Visual
+
+RDF Ontology
+
+```
+pass
+```
 
