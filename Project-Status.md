@@ -51,7 +51,7 @@ As of 20 August 2025, we have finished ingesting the following databases to the 
 
 * **[Weimar Jazz Database](https://jazzomat.hfm-weimar.de/dbformat/dboverview.html)** - a collection of jazz solo transcriptions with detailed musical analysis and metadata
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#weimar-jazz-database)
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/weimar-jazz)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/weimar-jazz-database)
 
 * **[SIMSSA DB](https://simssadb.music.mcgill.ca/)** - a database of musical scores and performances developed at McGill University's SIMSSA project
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#simssa-db)
