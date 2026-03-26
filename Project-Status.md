@@ -45,22 +45,25 @@ As of 20 August 2025, we have finished ingesting the following databases to the 
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#utsi--university-of-tennessee-song-index)
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/ut_songdb/ut_songdb)
 
+* [**[Cantus Index](https://cantusindex.org/)**](https://cantusindex.org/) - a searchable database of chant melodies and texts used in medieval liturgical manuscripts
+  * [[visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#cantus-index)](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#cantus-index)
+  * [[documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/cantus-index)](https://github.com/DDMAL/linkedmusic-datalake/tree/main/cantus-index)
+* [**[Weimar Jazz Database](https://jazzomat.hfm-weimar.de/dbformat/dboverview.html)**](https://jazzomat.hfm-weimar.de/dbformat/dboverview.html) - a collection of jazz solo transcriptions with detailed musical analysis and metadata
+  * [[visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#weimar-jazz)](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#weimar-jazz)
+  * [[documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/weimar-jazz)](https://github.com/DDMAL/linkedmusic-datalake/tree/main/weimar-jazz)
+* [**[SIMSSA DB](https://simssadb.music.mcgill.ca/)**](https://simssadb.music.mcgill.ca/) - a database of musical scores and performances developed at McGill University's SIMSSA project
+  * [[visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#simssa-db)](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#simssa-db)
+  * [[documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/simssa-db)](https://github.com/DDMAL/linkedmusic-datalake/tree/main/simssa-db)
+
 ## Datasets in-progress
 
 * [**Renaissance Liturgical Imprints: A Census**](https://quod.lib.umich.edu/r/relics/)
-
-* [**SIMSSA Database**](https://db.simssa.ca/) - a discovery tool for symbolic music files (MEI, Kern, MusicXML, MIDI)
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/simssa)
-
-* [**Cantus Index**](https://cantusindex.org/) - a catalogue of liturgical chant texts and melodies
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/cantusindex)
 
 * [**AcousticBrainz**](https://acousticbrainz.org/) - a collection of acoustic information from music recordings between 2015 and 2022, providing insights into spectral data, genres, moods, keys, and scales.
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/acousticbrainz/acousticbrainz)
 
 ## Datasets to ingest in the near future
 
-* [**Weimar Jazz Database**](https://jazzomat.hfm-weimar.de/dbformat/dboverview.html)
 * [**CritiqueBrainz**](https://critiquebrainz.org/)
 * [**ListenBrainz**](https://listenbrainz.org/)
 * [**Cover Art Archive**](https://coverartarchive.org/)
