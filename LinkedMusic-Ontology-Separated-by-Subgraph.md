@@ -579,7 +579,7 @@ cdb:Chant
 
 ```SPARQL
 @prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
-@prefix utsi:	<https://linkedmusic.ca/graphs/ut_songdb/> .
+@prefix utsi:	<https://linkedmusic.ca/graphs/utsi/> .
 @prefix wdt:	<http://www.wikidata.org/prop/direct/> .
 utsi:Song	rdfs:label	"label" .
 utsi:Song	wdt:P407	"language of work or name" ;
