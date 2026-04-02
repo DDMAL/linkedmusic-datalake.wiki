@@ -601,11 +601,23 @@ utsi:Anthology	rdfs:label	"label" ;
 (Updated 26 March 2026)
 
 Graph Visual
+<img width="777" height="445" alt="rdf-grapher" src="https://github.com/user-attachments/assets/dc42e660-8d6e-48bd-9374-7caed6a2c4f8" />
 
 RDF Ontology
 
 ```
-pass
+@prefix wdt:	<http://www.wikidata.org/prop/direct/> .
+@prefix cantusindex:	<https://linkedmusic.ca/graphs/cantusindex/> .
+
+cantusindex:Chant
+	wdt:P407	"language of work or name" ;
+	wdt:P136	"genre" ;
+	wdt:P837	"day in year for periodic occurrence" ;
+	wdt:P217	"inventory number" ;
+	wdt:P144	cantusindex:Chant ;
+	wdt:P629	cantusindex:Chant ;
+	wdt:P6349	"Lace Bugs Database ID" ;
+	wdt:P1899	cantusindex:Chant .
 ```
 
 ---
@@ -614,11 +626,38 @@ pass
 (Updated 26 March 2026)
 
 Graph Visual
+<img width="1284" height="1101" alt="rdf-grapher" src="https://github.com/user-attachments/assets/3ec42e5b-3cae-43c7-b075-d6c11ba49853" />
 
 RDF Ontology
 
 ```
-pass
+@prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wjazzd:	<https://linkedmusic.ca/graphs/wjazzd/> .
+@prefix wdt:	<http://www.wikidata.org/prop/direct/> .
+wjazzd:Composition	rdfs:label	"label" .
+wjazzd:Composition	wdt:P136	"genre" ;
+	wdt:P86	"composer" ;
+	wdt:P144	"based on" .
+wjazzd:Record	rdfs:label	"label" ;
+	wdt:P264	"record label" ;
+	wdt:P175	"performer" ;
+	wdt:P577	"publication date" .
+wjazzd:Solo	rdfs:label	"label" ;
+	wdt:P826	"tonality" ;
+	wdt:P361	wjazzd:Track ;
+	wdt:P2550	wjazzd:Composition ;
+	wdt:P175	"performer" ;
+	wdt:P870	"instrumentation" ;
+	wdt:P176	"manufacturer" ;
+	wdt:P1725	"beats per minute" ;
+	wdt:P3440	"time signature" .
+wjazzd:Track	rdfs:label	"label" ;
+	wdt:P361	wjazzd:Record ;
+	wdt:P2550	wjazzd:Composition ;
+	wdt:P10135	"recording date" ;
+	wdt:P175	"performer" ;
+	wdt:P870	"instrumentation" ;
+	wdt:P4404	"MusicBrainz recording ID" .
 ```
 
 ---
@@ -627,10 +666,30 @@ pass
 (Updated 26 March 2026)
 
 Graph Visual
+<img width="1381" height="725" alt="rdf-grapher" src="https://github.com/user-attachments/assets/8d605af4-debe-4645-bd4d-b91aae3132cd" />
 
 RDF Ontology
 
 ```
-pass
+@prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
+@prefix simssa:	<https://linkedmusic.ca/graphs/simssadb/> .
+@prefix wdt:	<http://www.wikidata.org/prop/direct/> .
+simssa:File	rdfs:label	"label" .
+simssa:File	wdt:P144	simssa:Source ;
+	wdt:P6243	simssa:Section ,
+		simssa:Work .
+simssa:GenreAsInType	rdfs:label	"label" .
+simssa:Person	rdfs:label	"label" ;
+	wdt:P2888	"exact match" ;
+	wdt:P569	"date of birth" ;
+	wdt:P570	"date of death" .
+simssa:Section	rdfs:label	"label" .
+simssa:Source	rdfs:label	"label" .
+simssa:Work	rdfs:label	"label" ;
+	wdt:P136	"genre" ;
+	wdt:P2888	"exact match" ;
+	wdt:P86	simssa:Person ;
+	wdt:P527	simssa:Section ;
+	wdt:P50	simssa:Person .
 ```
 
