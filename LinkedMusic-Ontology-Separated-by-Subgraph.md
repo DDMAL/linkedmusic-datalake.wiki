@@ -601,7 +601,7 @@ utsi:Anthology	rdfs:label	"label" ;
 (Updated 26 March 2026)
 
 Graph Visual
-<img width="777" height="445" alt="rdf-grapher" src="https://github.com/user-attachments/assets/dc42e660-8d6e-48bd-9374-7caed6a2c4f8" />
+<img width="777" height="445" alt="rdf-grapher" src="https://github.com/user-attachments/assets/4bbe3547-8b26-4123-b205-8f2000c5ae3a" />
 
 RDF Ontology
 
@@ -616,7 +616,7 @@ cantusindex:Chant
 	wdt:P217	"inventory number" ;
 	wdt:P144	cantusindex:Chant ;
 	wdt:P629	cantusindex:Chant ;
-	wdt:P6349	"Lace Bugs Database ID" ;
+	wdt:P6439	"has lyrics" ;
 	wdt:P1899	cantusindex:Chant .
 ```
 
