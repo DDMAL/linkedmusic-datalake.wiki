@@ -572,11 +572,10 @@ cdb:Chant
 ```
 
 # UTSI ( University of Tennessee Song Index)
-(Updated 15 March 2026)
+(Updated 21 June 2026)
 
 ## Graph Visual
-<img width="1002" height="945" alt="utsi_rdf_graph" src="https://github.com/user-attachments/assets/b72d8116-dfce-4651-8077-693a12585be8" />
-
+<img width="1001" height="945" alt="utsi" src="https://github.com/user-attachments/assets/460b202a-b3a3-49d2-b39f-814b5c6f7e89" />
 
 ## RDF Ontology
 
@@ -680,10 +679,10 @@ rism:Person
 ```
 
 # Cantus Index
-(Updated 26 March 2026)
+(Updated 21 June 2026)
 
 Graph Visual
-<img width="777" height="445" alt="rdf-grapher" src="https://github.com/user-attachments/assets/4bbe3547-8b26-4123-b205-8f2000c5ae3a" />
+<img width="777" height="445" alt="cantusindex" src="https://github.com/user-attachments/assets/30f7638b-8ec5-472e-b9fd-578646252e3e" />
 
 RDF Ontology
 
@@ -745,10 +744,10 @@ wjazzd:Track	rdfs:label	"label" ;
 ---
 
 # SIMSSA DB
-(Updated 26 March 2026)
+(Updated 21 June 2026)
 
 Graph Visual
-<img width="1381" height="725" alt="rdf-grapher" src="https://github.com/user-attachments/assets/8d605af4-debe-4645-bd4d-b91aae3132cd" />
+<img width="1381" height="783" alt="simssadb" src="https://github.com/user-attachments/assets/5cb40e63-d3b1-4cc7-a7b2-f19c14f6503a" />
 
 RDF Ontology
 
