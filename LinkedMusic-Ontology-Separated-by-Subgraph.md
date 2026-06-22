@@ -682,7 +682,7 @@ rism:Person
 (Updated 21 June 2026)
 
 ## Graph Visual
-<img width="777" height="445" alt="cantusindex" src="https://github.com/user-attachments/assets/30f7638b-8ec5-472e-b9fd-578646252e3e" />
+<img width="777" height="445" alt="cantusindex-ontology" src="https://github.com/user-attachments/assets/30b00296-581a-4dbd-b92e-0748a61c5f00" />
 
 ## RDF Ontology
 
