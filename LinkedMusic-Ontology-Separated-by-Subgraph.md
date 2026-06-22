@@ -743,7 +743,7 @@ wjazzd:Track	rdfs:label	"label" ;
 (Updated 21 June 2026)
 
 ## Graph Visual
-<img width="1381" height="783" alt="simssadb" src="https://github.com/user-attachments/assets/5cb40e63-d3b1-4cc7-a7b2-f19c14f6503a" />
+<img width="1381" alt="simssadb" src="https://github.com/user-attachments/assets/5cb40e63-d3b1-4cc7-a7b2-f19c14f6503a" />
 
 ## RDF Ontology
 
