@@ -681,12 +681,12 @@ rism:Person
 # Cantus Index
 (Updated 21 June 2026)
 
-Graph Visual
+## Graph Visual
 <img width="777" height="445" alt="cantusindex" src="https://github.com/user-attachments/assets/30f7638b-8ec5-472e-b9fd-578646252e3e" />
 
-RDF Ontology
+## RDF Ontology
 
-```
+```SPARQL
 @prefix wdt:	<http://www.wikidata.org/prop/direct/> .
 @prefix cantusindex:	<https://linkedmusic.ca/graphs/cantusindex/> .
 
@@ -697,21 +697,19 @@ cantusindex:Chant
 	wdt:P217	"inventory number" ;
 	wdt:P144	cantusindex:Chant ;
 	wdt:P629	cantusindex:Chant ;
-	wdt:P6439	"has lyrics" ;
+	wdt:P6349	"Lace Bugs Database ID" ;
 	wdt:P1899	cantusindex:Chant .
 ```
-
----
 
 # Weimar Jazz Database
 (Updated 26 March 2026)
 
-Graph Visual
+## Graph Visual
 <img width="1284" height="1101" alt="rdf-grapher" src="https://github.com/user-attachments/assets/3ec42e5b-3cae-43c7-b075-d6c11ba49853" />
 
-RDF Ontology
+## RDF Ontology
 
-```
+```SPARQL
 @prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wjazzd:	<https://linkedmusic.ca/graphs/wjazzd/> .
 @prefix wdt:	<http://www.wikidata.org/prop/direct/> .
@@ -741,17 +739,15 @@ wjazzd:Track	rdfs:label	"label" ;
 	wdt:P4404	"MusicBrainz recording ID" .
 ```
 
----
-
 # SIMSSA DB
 (Updated 21 June 2026)
 
-Graph Visual
+## Graph Visual
 <img width="1381" height="783" alt="simssadb" src="https://github.com/user-attachments/assets/5cb40e63-d3b1-4cc7-a7b2-f19c14f6503a" />
 
-RDF Ontology
+## RDF Ontology
 
-```
+```SPARQL
 @prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
 @prefix simssa:	<https://linkedmusic.ca/graphs/simssadb/> .
 @prefix wdt:	<http://www.wikidata.org/prop/direct/> .
@@ -761,6 +757,7 @@ simssa:File	wdt:P144	simssa:Source ;
 		simssa:Work .
 simssa:GenreAsInType	rdfs:label	"label" .
 simssa:Person	rdfs:label	"label" ;
+	wdt:P214	"VIAF ID" ;
 	wdt:P2888	"exact match" ;
 	wdt:P569	"date of birth" ;
 	wdt:P570	"date of death" .
@@ -774,18 +771,15 @@ simssa:Work	rdfs:label	"label" ;
 	wdt:P50	simssa:Person .
 ```
 
----
-
 # CKG: APSearch
 (Updated 21 June 2026)
 
-Graph Visual
+## Graph Visual
 <img width="671" height="725" alt="ckg-apsearch" src="https://github.com/user-attachments/assets/768828dc-f3bb-4009-81d1-873fe90528ee" />
 
+## RDF Ontology
 
-RDF Ontology
-
-```
+```SPARQL
 @prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wdt:	<http://www.wikidata.org/prop/direct/> .
 @prefix cto:	<https://nfdi4culture.de/ontology/> .
@@ -802,17 +796,15 @@ apsearch:Work
 	cto:CTO_0001026	"has external classifier" .
 ```
 
----
-
 # CKG: Detmolder Hoftheater
 (Updated 21 June 2026)
 
-Graph Visual
+## Graph Visual
 <img width="941" height="669" alt="ckg-detmold" src="https://github.com/user-attachments/assets/6b64a8ee-383a-4413-9021-8603151e3489" />
 
-RDF Ontology
+## RDF Ontology
 
-```
+```SPARQL
 @prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wdt:	<http://www.wikidata.org/prop/direct/> .
 @prefix cto:	<https://nfdi4culture.de/ontology/> .
@@ -836,17 +828,15 @@ detmold:Work
 	cto:CTO_0001011	detmold:Place .
 ```
 
----
-
 # CKG: musiconn.performance
 (Updated 21 June 2026)
 
-Graph Visual
-<img width="1497" height="1099" alt="ckg-musiconn" src="https://github.com/user-attachments/assets/62bad8a1-ea91-49c4-996c-cf8f5752c880" />
+## Graph Visual
+<img width="1497" alt="ckg-musiconn" src="https://github.com/user-attachments/assets/62bad8a1-ea91-49c4-996c-cf8f5752c880" />
 
-RDF Ontology
+## RDF Ontology
 
-```
+```SPARQL
 @prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wdt:	<http://www.wikidata.org/prop/direct/> .
 @prefix cto:	<https://nfdi4culture.de/ontology/> .

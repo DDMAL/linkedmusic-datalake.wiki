@@ -583,7 +583,7 @@ cantusindex:Chant
 	wdt:P217	"inventory number" ;
 	wdt:P144	cantusindex:Chant ;
 	wdt:P629	cantusindex:Chant ;
-	wdt:P6439	"has lyrics" ;
+	wdt:P6349	"Lace Bugs Database ID" ;
 	wdt:P1899	cantusindex:Chant .
 
 wjazzd:Composition	rdfs:label	"label" ;
@@ -616,6 +616,7 @@ simssa:File	rdfs:label	"label" ;
 	wdt:P6243	simssa:Section , simssa:Work .
 simssa:GenreAsInType	rdfs:label	"label" .
 simssa:Person	rdfs:label	"label" ;
+	wdt:P214	"VIAF ID" ;
 	wdt:P2888	"exact match" ;
 	wdt:P569	"date of birth" ;
 	wdt:P570	"date of death" .
