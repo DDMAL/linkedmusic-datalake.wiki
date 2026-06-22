@@ -2,11 +2,11 @@
 
 A visualization of the current complete LinkedMusic data lake ontology can be found [here](https://github.com/DDMAL/linkedmusic-datalake/wiki/The-Full-LinkedMusic-Data-Lake-Ontology).
 
-As of 20 August 2025, we have finished ingesting the following databases to the LinkedMusic data lake, a total of 383,809,033 RDF triples:
+As of 21 June 2026, we have finished ingesting the following databases to the LinkedMusic data lake, a total of 386,272,871 RDF triples:
 > Note: As our workflow becomes more streamlined, these databases would benefit from additional passes of the [full ingestion pipeline](https://github.com/DDMAL/linkedmusic-datalake/wiki/Current-Pipeline-for-Adding-a-New-Dataset)
 
 * [**MusicBrainz**](https://musicbrainz.org/) - an open music encyclopedia that provides extensive music metadata and serves as a universal reference for music identification
-  * 355,651,218 RDF triples
+  * 355,541,533 RDF triples
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph#musicbrainz)
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/musicbrainz)
 
@@ -51,7 +51,7 @@ As of 20 August 2025, we have finished ingesting the following databases to the 
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/cantus-index)
 
 * **[Weimar Jazz Database](https://jazzomat.hfm-weimar.de/dbformat/dboverview.html)** - a collection of jazz solo transcriptions with detailed musical analysis and metadata
-  * 9218 RDF triples
+  * 7,932 RDF triples
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#weimar-jazz-database)
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/weimar-jazz-database)
 
@@ -59,6 +59,21 @@ As of 20 August 2025, we have finished ingesting the following databases to the 
   * 10,173 RDF triples
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#simssa-db)
   * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/simssa-db)
+
+* **[APSearch (Arab Phonogram Search)](https://apsearch.org/)** - via the NFDI4Culture [Culture Knowledge Graph (CKG)](https://nfdi4culture.de/services/details/culture-knowledge-graph.html); an aggregator and search portal for Arabic phonogram recordings, published by the Berlin-Brandenburgische Akademie der Wissenschaften
+  * 46,203 RDF triples
+  * Graph IRI: `<https://linkedmusic.ca/graphs/ckg-apsearch/>`
+  * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#ckg-apsearch-arab-phonogram-search)
+
+* **Detmolder Hoftheater** - via the NFDI4Culture [Culture Knowledge Graph (CKG)](https://nfdi4culture.de/services/details/culture-knowledge-graph.html); historical performance data from the Detmold Court Theatre
+  * 14,835 RDF triples
+  * Graph IRI: `<https://linkedmusic.ca/graphs/ckg-detmold/>`
+  * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#ckg-detmolder-hoftheater)
+
+* **[musiconn.performance](https://performance.musiconn.de/)** - via the NFDI4Culture [Culture Knowledge Graph (CKG)](https://nfdi4culture.de/services/details/culture-knowledge-graph.html); a research database for music performance history
+  * 1,588,653 RDF triples
+  * Graph IRI: `<https://linkedmusic.ca/graphs/ckg-musiconn/>`
+  * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#ckg-musiconnperformance)
 
 ## Datasets in-progress
 

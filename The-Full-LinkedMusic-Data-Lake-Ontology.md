@@ -1,4 +1,6 @@
-(Updated 15 August 2025)
+(Updated 21 June 2026)
+
+> Note: the combined graph visual below predates the addition of UTSI, Cantus Index, Weimar Jazz, SIMSSA DB, and the three CKG feeds. The textual ontology underneath is current; the visual will be regenerated in a future pass.
 
 # Graph Visual
 ![full-ontology](https://github.com/user-attachments/assets/249d1d7f-3c53-4eaa-bee6-edc4d2e335a0)
@@ -9,6 +11,7 @@
 @prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wdt:	<http://www.wikidata.org/prop/direct/> .
 @prefix skos:	<http://www.w3.org/2004/02/skos/core#> .
+@prefix cto:	<https://nfdi4culture.de/ontology/> .
 @prefix diamm:	<https://linkedmusic.ca/graphs/diamm/> .
 @prefix ts:	<https://linkedmusic.ca/graphs/thesession/> .
 @prefix mb:    <https://linkedmusic.ca/graphs/musicbrainz/> .
@@ -16,6 +19,13 @@
 @prefix dtl:	<https://linkedmusic.ca/graphs/dig-that-lick/> .
 @prefix cdb:	<https://linkedmusic.ca/graphs/cantusdb/> .
 @prefix rism:	<https://linkedmusic.ca/graphs/rism/> .
+@prefix utsi:	<https://linkedmusic.ca/graphs/utsi/> .
+@prefix cantusindex:	<https://linkedmusic.ca/graphs/cantusindex/> .
+@prefix wjazzd:	<https://linkedmusic.ca/graphs/wjazzd/> .
+@prefix simssa:	<https://linkedmusic.ca/graphs/simssadb/> .
+@prefix apsearch:	<https://linkedmusic.ca/graphs/ckg-apsearch/> .
+@prefix detmold:	<https://linkedmusic.ca/graphs/ckg-detmold/> .
+@prefix musiconn:	<https://linkedmusic.ca/graphs/ckg-musiconn/> .
 
 diamm:Composition
 	rdfs:label	"label" ;
@@ -550,3 +560,133 @@ rism:Person
 	wdt:P3373	rism:Person ;
 	wdt:P40	rism:Person ;
 	wdt:P1889	rism:Person .
+
+utsi:Song	rdfs:label	"label" ;
+	wdt:P407	"language of work or name" ;
+	wdt:P136	"genre" ;
+	wdt:P361	utsi:Anthology ;
+	wdt:P86	"composer" ;
+	wdt:P1922	"first line" ;
+	utsi:chorusFirstLine	"chorus first line" ;
+	wdt:P870	"instrumentation" ;
+	wdt:P1071	"location of creation" ;
+	wdt:P676	"lyricist" ;
+	wdt:P1433	"published in" .
+utsi:Anthology	rdfs:label	"label" ;
+	wdt:P217	"inventory number" ;
+	wdt:P31	"instance of" .
+
+cantusindex:Chant
+	wdt:P407	"language of work or name" ;
+	wdt:P136	"genre" ;
+	wdt:P837	"day in year for periodic occurrence" ;
+	wdt:P217	"inventory number" ;
+	wdt:P144	cantusindex:Chant ;
+	wdt:P629	cantusindex:Chant ;
+	wdt:P6439	"has lyrics" ;
+	wdt:P1899	cantusindex:Chant .
+
+wjazzd:Composition	rdfs:label	"label" ;
+	wdt:P136	"genre" ;
+	wdt:P86	"composer" ;
+	wdt:P144	"based on" .
+wjazzd:Record	rdfs:label	"label" ;
+	wdt:P264	"record label" ;
+	wdt:P175	"performer" ;
+	wdt:P577	"publication date" .
+wjazzd:Solo	rdfs:label	"label" ;
+	wdt:P826	"tonality" ;
+	wdt:P361	wjazzd:Track ;
+	wdt:P2550	wjazzd:Composition ;
+	wdt:P175	"performer" ;
+	wdt:P870	"instrumentation" ;
+	wdt:P176	"manufacturer" ;
+	wdt:P1725	"beats per minute" ;
+	wdt:P3440	"time signature" .
+wjazzd:Track	rdfs:label	"label" ;
+	wdt:P361	wjazzd:Record ;
+	wdt:P2550	wjazzd:Composition ;
+	wdt:P10135	"recording date" ;
+	wdt:P175	"performer" ;
+	wdt:P870	"instrumentation" ;
+	wdt:P4404	"MusicBrainz recording ID" .
+
+simssa:File	rdfs:label	"label" ;
+	wdt:P144	simssa:Source ;
+	wdt:P6243	simssa:Section , simssa:Work .
+simssa:GenreAsInType	rdfs:label	"label" .
+simssa:Person	rdfs:label	"label" ;
+	wdt:P2888	"exact match" ;
+	wdt:P569	"date of birth" ;
+	wdt:P570	"date of death" .
+simssa:Section	rdfs:label	"label" .
+simssa:Source	rdfs:label	"label" .
+simssa:Work	rdfs:label	"label" ;
+	wdt:P136	"genre" ;
+	wdt:P2888	"exact match" ;
+	wdt:P86	simssa:Person ;
+	wdt:P527	simssa:Section ;
+	wdt:P50	simssa:Person .
+
+apsearch:Work
+	rdfs:label	"label" ;
+	wdt:P31	"instance of" ;
+	wdt:P123	"publisher" ;
+	wdt:P275	"copyright license" ;
+	wdt:P571	"inception" ;
+	wdt:P953	"full work URL" ;
+	cto:CTO_0001006	"is referenced in" ;
+	cto:CTO_0001026	"has external classifier" .
+
+detmold:Person
+	rdfs:label	"label" ;
+	wdt:P2888	"exact match" .
+detmold:Place
+	rdfs:label	"label" ;
+	wdt:P2888	"exact match" .
+detmold:Work
+	rdfs:label	"label" ;
+	wdt:P31	"instance of" ;
+	wdt:P123	"publisher" ;
+	wdt:P571	"inception" ;
+	cto:CTO_0001006	"is referenced in" ;
+	cto:CTO_0001009	detmold:Person ;
+	cto:CTO_0001011	detmold:Place .
+
+musiconn:Collection
+	rdfs:label	"label" ;
+	wdt:P2888	"exact match" .
+musiconn:Event
+	rdfs:label	"label" ;
+	wdt:P31	"instance of" ;
+	wdt:P123	"publisher" ;
+	wdt:P275	"copyright license" ;
+	wdt:P361	musiconn:Collection ;
+	wdt:P585	"point in time" ;
+	cto:CTO_0001006	"is referenced in" ;
+	cto:CTO_0001009	musiconn:Person ;
+	cto:CTO_0001010	musiconn:Organization ;
+	cto:CTO_0001011	musiconn:Place ;
+	cto:CTO_0001019	musiconn:Work , "has related item" ;
+	cto:CTO_0001026	"has external classifier" .
+musiconn:Organization
+	rdfs:label	"label" ;
+	wdt:P2888	"exact match" .
+musiconn:Person
+	rdfs:label	"label" ;
+	wdt:P2888	"exact match" .
+musiconn:Place
+	rdfs:label	"label" ;
+	wdt:P2888	"exact match" .
+musiconn:Work
+	rdfs:label	"label" ;
+	wdt:P31	"instance of" ;
+	wdt:P123	"publisher" ;
+	wdt:P275	"copyright license" ;
+	wdt:P361	musiconn:Collection ;
+	cto:CTO_0001006	"is referenced in" ;
+	cto:CTO_0001009	musiconn:Person ;
+	cto:CTO_0001010	musiconn:Organization ;
+	cto:CTO_0001019	musiconn:Event , musiconn:Work , "has related item" ;
+	cto:CTO_0001026	"has external classifier" .
+```

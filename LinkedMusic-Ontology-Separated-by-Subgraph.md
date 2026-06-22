@@ -10,6 +10,9 @@
 - [Cantus Index](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#cantus-index)
 - [Weimar Jazz Database](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#weimar-jazz-database)
 - [SIMSSA DB](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#simssa-db)
+- [CKG: APSearch (Arab Phonogram Search)](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#ckg-apsearch-arab-phonogram-search)
+- [CKG: Detmolder Hoftheater](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#ckg-detmolder-hoftheater)
+- [CKG: musiconn.performance](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#ckg-musiconnperformance)
 
 # DIAMM 
 (Updated 15 August 2025)
@@ -770,5 +773,134 @@ simssa:Work	rdfs:label	"label" ;
 	wdt:P86	simssa:Person ;
 	wdt:P527	simssa:Section ;
 	wdt:P50	simssa:Person .
+```
+
+---
+
+# CKG: APSearch (Arab Phonogram Search)
+(Updated 21 June 2026)
+
+The [Culture Knowledge Graph (CKG)](https://nfdi4culture.de/services/details/culture-knowledge-graph.html) is the NFDI4Culture musicology aggregation, integrating data from multiple independent projects. We ingest three of its feeds, each into its own named graph in Virtuoso. This section covers the [**APSearch (Arab Phonogram Search)**](https://apsearch.org/) feed — an aggregator and search portal for Arabic phonogram recordings, published by the Berlin-Brandenburgische Akademie der Wissenschaften. The graph IRI is `<https://linkedmusic.ca/graphs/ckg-apsearch/>` and class URIs live under that namespace (`apsearch:Work`, etc.). The `cto:` prefix points to the [NFDI4Culture CTO ontology](https://nfdi4culture.de/ontology/).
+
+Graph Visual
+<!-- TODO: upload ~/Documents/Main/School/MasterDegree/DDMAL/GitHub/ckg-staging/ckg-apsearch.svg to GitHub and replace src below -->
+<img alt="ckg-apsearch" src="TODO_UPLOAD_ckg-apsearch.svg" />
+
+RDF Ontology
+
+```
+@prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wdt:	<http://www.wikidata.org/prop/direct/> .
+@prefix cto:	<https://nfdi4culture.de/ontology/> .
+@prefix apsearch:	<https://linkedmusic.ca/graphs/ckg-apsearch/> .
+
+apsearch:Work
+	rdfs:label	"label" ;
+	wdt:P31	"instance of" ;
+	wdt:P123	"publisher" ;
+	wdt:P275	"copyright license" ;
+	wdt:P571	"inception" ;
+	wdt:P953	"full work URL" ;
+	cto:CTO_0001006	"is referenced in" ;
+	cto:CTO_0001026	"has external classifier" .
+```
+
+---
+
+# CKG: Detmolder Hoftheater
+(Updated 21 June 2026)
+
+The **Detmolder Hoftheater** (Detmold Court Theatre) feed of the [Culture Knowledge Graph (CKG)](https://nfdi4culture.de/services/details/culture-knowledge-graph.html). The graph IRI is `<https://linkedmusic.ca/graphs/ckg-detmold/>` and class URIs live under that namespace (`detmold:Work`, etc.). The `cto:` prefix points to the [NFDI4Culture CTO ontology](https://nfdi4culture.de/ontology/).
+
+Graph Visual
+<!-- TODO: upload ~/Documents/Main/School/MasterDegree/DDMAL/GitHub/ckg-staging/ckg-detmold.svg to GitHub and replace src below -->
+<img alt="ckg-detmold" src="TODO_UPLOAD_ckg-detmold.svg" />
+
+RDF Ontology
+
+```
+@prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wdt:	<http://www.wikidata.org/prop/direct/> .
+@prefix cto:	<https://nfdi4culture.de/ontology/> .
+@prefix detmold:	<https://linkedmusic.ca/graphs/ckg-detmold/> .
+
+detmold:Person
+	rdfs:label	"label" ;
+	wdt:P2888	"exact match" .
+
+detmold:Place
+	rdfs:label	"label" ;
+	wdt:P2888	"exact match" .
+
+detmold:Work
+	rdfs:label	"label" ;
+	wdt:P31	"instance of" ;
+	wdt:P123	"publisher" ;
+	wdt:P571	"inception" ;
+	cto:CTO_0001006	"is referenced in" ;
+	cto:CTO_0001009	detmold:Person ;
+	cto:CTO_0001011	detmold:Place .
+```
+
+---
+
+# CKG: musiconn.performance
+(Updated 21 June 2026)
+
+The [**musiconn.performance**](https://performance.musiconn.de/) feed of the [Culture Knowledge Graph (CKG)](https://nfdi4culture.de/services/details/culture-knowledge-graph.html) — a research database for music performance history. The graph IRI is `<https://linkedmusic.ca/graphs/ckg-musiconn/>` and class URIs live under that namespace (`musiconn:Work`, etc.). The `cto:` prefix points to the [NFDI4Culture CTO ontology](https://nfdi4culture.de/ontology/). This is by far the largest of the three CKG feeds (~1.6M triples).
+
+Graph Visual
+<!-- TODO: upload ~/Documents/Main/School/MasterDegree/DDMAL/GitHub/ckg-staging/ckg-musiconn.svg to GitHub and replace src below -->
+<img alt="ckg-musiconn" src="TODO_UPLOAD_ckg-musiconn.svg" />
+
+RDF Ontology
+
+```
+@prefix rdfs:	<http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wdt:	<http://www.wikidata.org/prop/direct/> .
+@prefix cto:	<https://nfdi4culture.de/ontology/> .
+@prefix musiconn:	<https://linkedmusic.ca/graphs/ckg-musiconn/> .
+
+musiconn:Collection
+	rdfs:label	"label" ;
+	wdt:P2888	"exact match" .
+
+musiconn:Event
+	rdfs:label	"label" ;
+	wdt:P31	"instance of" ;
+	wdt:P123	"publisher" ;
+	wdt:P275	"copyright license" ;
+	wdt:P361	musiconn:Collection ;
+	wdt:P585	"point in time" ;
+	cto:CTO_0001006	"is referenced in" ;
+	cto:CTO_0001009	musiconn:Person ;
+	cto:CTO_0001010	musiconn:Organization ;
+	cto:CTO_0001011	musiconn:Place ;
+	cto:CTO_0001019	musiconn:Work , "has related item" ;
+	cto:CTO_0001026	"has external classifier" .
+
+musiconn:Organization
+	rdfs:label	"label" ;
+	wdt:P2888	"exact match" .
+
+musiconn:Person
+	rdfs:label	"label" ;
+	wdt:P2888	"exact match" .
+
+musiconn:Place
+	rdfs:label	"label" ;
+	wdt:P2888	"exact match" .
+
+musiconn:Work
+	rdfs:label	"label" ;
+	wdt:P31	"instance of" ;
+	wdt:P123	"publisher" ;
+	wdt:P275	"copyright license" ;
+	wdt:P361	musiconn:Collection ;
+	cto:CTO_0001006	"is referenced in" ;
+	cto:CTO_0001009	musiconn:Person ;
+	cto:CTO_0001010	musiconn:Organization ;
+	cto:CTO_0001019	musiconn:Event , musiconn:Work , "has related item" ;
+	cto:CTO_0001026	"has external classifier" .
 ```
 
