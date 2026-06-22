@@ -783,8 +783,8 @@ simssa:Work	rdfs:label	"label" ;
 The [Culture Knowledge Graph (CKG)](https://nfdi4culture.de/services/details/culture-knowledge-graph.html) is the NFDI4Culture musicology aggregation, integrating data from multiple independent projects. We ingest three of its feeds, each into its own named graph in Virtuoso. This section covers the [**APSearch (Arab Phonogram Search)**](https://apsearch.org/) feed — an aggregator and search portal for Arabic phonogram recordings, published by the Berlin-Brandenburgische Akademie der Wissenschaften. The graph IRI is `<https://linkedmusic.ca/graphs/ckg-apsearch/>` and class URIs live under that namespace (`apsearch:Work`, etc.). The `cto:` prefix points to the [NFDI4Culture CTO ontology](https://nfdi4culture.de/ontology/).
 
 Graph Visual
-<!-- TODO: upload ~/Documents/Main/School/MasterDegree/DDMAL/GitHub/ckg-staging/ckg-apsearch.svg to GitHub and replace src below -->
-<img alt="ckg-apsearch" src="TODO_UPLOAD_ckg-apsearch.svg" />
+<img width="671" height="725" alt="ckg-apsearch" src="https://github.com/user-attachments/assets/768828dc-f3bb-4009-81d1-873fe90528ee" />
+
 
 RDF Ontology
 
@@ -813,8 +813,7 @@ apsearch:Work
 The **Detmolder Hoftheater** (Detmold Court Theatre) feed of the [Culture Knowledge Graph (CKG)](https://nfdi4culture.de/services/details/culture-knowledge-graph.html). The graph IRI is `<https://linkedmusic.ca/graphs/ckg-detmold/>` and class URIs live under that namespace (`detmold:Work`, etc.). The `cto:` prefix points to the [NFDI4Culture CTO ontology](https://nfdi4culture.de/ontology/).
 
 Graph Visual
-<!-- TODO: upload ~/Documents/Main/School/MasterDegree/DDMAL/GitHub/ckg-staging/ckg-detmold.svg to GitHub and replace src below -->
-<img alt="ckg-detmold" src="TODO_UPLOAD_ckg-detmold.svg" />
+<img width="941" height="669" alt="ckg-detmold" src="https://github.com/user-attachments/assets/6b64a8ee-383a-4413-9021-8603151e3489" />
 
 RDF Ontology
 
@@ -850,8 +849,7 @@ detmold:Work
 The [**musiconn.performance**](https://performance.musiconn.de/) feed of the [Culture Knowledge Graph (CKG)](https://nfdi4culture.de/services/details/culture-knowledge-graph.html) — a research database for music performance history. The graph IRI is `<https://linkedmusic.ca/graphs/ckg-musiconn/>` and class URIs live under that namespace (`musiconn:Work`, etc.). The `cto:` prefix points to the [NFDI4Culture CTO ontology](https://nfdi4culture.de/ontology/). This is by far the largest of the three CKG feeds (~1.6M triples).
 
 Graph Visual
-<!-- TODO: upload ~/Documents/Main/School/MasterDegree/DDMAL/GitHub/ckg-staging/ckg-musiconn.svg to GitHub and replace src below -->
-<img alt="ckg-musiconn" src="TODO_UPLOAD_ckg-musiconn.svg" />
+<img width="1497" height="1099" alt="ckg-musiconn" src="https://github.com/user-attachments/assets/62bad8a1-ea91-49c4-996c-cf8f5752c880" />
 
 RDF Ontology
 
