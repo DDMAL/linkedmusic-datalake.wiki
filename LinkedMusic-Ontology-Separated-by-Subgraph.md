@@ -10,7 +10,7 @@
 - [Cantus Index](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#cantus-index)
 - [Weimar Jazz Database](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#weimar-jazz-database)
 - [SIMSSA DB](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#simssa-db)
-- [CKG: APSearch](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#ckg-apsearch-arab-phonogram-search)
+- [CKG: APSearch](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#ckg-apsearch)
 - [CKG: Detmolder Hoftheater](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#ckg-detmolder-hoftheater)
 - [CKG: musiconn.performance](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#ckg-musiconnperformance)
 
