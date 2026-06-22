@@ -679,7 +679,7 @@ rism:Person
 ```
 
 # Cantus Index
-(Updated 21 June 2026)
+(Updated 22 June 2026)
 
 ## Graph Visual
 <img width="777" height="445" alt="cantusindex-ontology" src="https://github.com/user-attachments/assets/30b00296-581a-4dbd-b92e-0748a61c5f00" />
@@ -697,8 +697,8 @@ cantusindex:Chant
 	wdt:P217	"inventory number" ;
 	wdt:P144	cantusindex:Chant ;
 	wdt:P629	cantusindex:Chant ;
-	wdt:P6349	"Lace Bugs Database ID" ;
-	wdt:P1899	cantusindex:Chant .
+	wdt:P6439	"has lyrics" ;
+	cantusindex:relatedChant	cantusindex:Chant .
 ```
 
 # Weimar Jazz Database

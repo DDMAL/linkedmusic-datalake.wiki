@@ -1,6 +1,4 @@
-(Updated 21 June 2026)
-
-> Note: the combined graph visual below predates the addition of UTSI, Cantus Index, Weimar Jazz, SIMSSA DB, and the three CKG feeds. The textual ontology underneath is current; the visual will be regenerated in a future pass.
+(Updated 22 June 2026)
 
 # Graph Visual
 ![full-ontology](https://github.com/user-attachments/assets/249d1d7f-3c53-4eaa-bee6-edc4d2e335a0)
@@ -583,8 +581,8 @@ cantusindex:Chant
 	wdt:P217	"inventory number" ;
 	wdt:P144	cantusindex:Chant ;
 	wdt:P629	cantusindex:Chant ;
-	wdt:P6349	"Lace Bugs Database ID" ;
-	wdt:P1899	cantusindex:Chant .
+	wdt:P6439	"has lyrics" ;
+	cantusindex:relatedChant	cantusindex:Chant .
 
 wjazzd:Composition	rdfs:label	"label" ;
 	wdt:P136	"genre" ;
