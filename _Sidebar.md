@@ -11,6 +11,7 @@
 * [[OpenRefine Tips]]
 * [[RDF Conversion Guidelines]]
 * [[Enumerating RDF Triples]]
+* [[CKG Ingestion]]
 
 ## Virtuoso
 * [[Working with Virtuoso]]
