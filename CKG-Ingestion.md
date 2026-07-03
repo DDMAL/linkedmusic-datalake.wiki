@@ -4,6 +4,8 @@ This page documents how the LinkedMusic data lake ingests the NFDI4Culture **Cul
 
 All code lives in the [linkedmusic-datalake repository](https://github.com/DDMAL/linkedmusic-datalake), one subproject per feed (`ckg-musiconn/`, `ckg-detmold/`, `ckg-apsearch/`) because each loads as its own Virtuoso named graph. The three subprojects share one pipeline (identical scripts taking a feed argument); each feed's `doc/data-model.md` records every mapping decision and every hand-verified Wikidata ID.
 
+Codes like `E5320` are NFDI4Culture resource identifiers: every CKG feed — and every license and publisher it references — is a registered entity in the NFDI4Culture knowledge graph with such an `E…` ID.
+
 ## The three feeds at a glance
 
 | | musiconn.performance (`E5320`) | Detmolder Hoftheater (`E5305`) | APSearch (`E6304`) |
@@ -172,7 +174,7 @@ We keep the CKG backbone predicates verbatim (`cto:CTO_0001009` has related pers
 
 ## Verification
 
-Three checks run at the end of every feed's conversion: zero blank nodes in the output (`grep -c '_:'` must be 0); a round-trip parse through `rdflib`; and converter-printed triple, `wdt:P2888`, and unknown-predicate counts that must match the per-feed `doc/data-model.md`. The converter fails loud on unrecognised predicates (`UNKNOWN predicates (dropped): {...}`), so a future CKG dump that adds vocabulary surfaces immediately instead of dropping triples silently.
+Every feed's output is validated on conversion: it must contain zero blank nodes, parse cleanly through `rdflib`, and match the triple and pivot counts recorded in its `doc/data-model.md`. The converter also fails loud on any predicate it does not recognise, so a future CKG dump that introduces new vocabulary surfaces immediately instead of dropping triples silently.
 
 The combined CKG contribution to the LinkedMusic Virtuoso instance is **~1.65M Turtle triples** across three named graphs — all stable IRIs, all bridged to Wikidata via `wdt:P2888` wherever Wikidata has a corresponding item, all queryable through the same SPARQL endpoint as the rest of the data lake.
 
