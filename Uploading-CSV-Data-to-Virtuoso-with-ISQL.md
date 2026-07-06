@@ -1,4 +1,4 @@
-We have switched to using the bulk loader, so the information on this page is for legacy purposes only. Refer to [[Importing and Updating Data on Virtuoso]] for our current process.
+> Archived — superseded by [[Importing and Updating Data on Virtuoso]]. We now use the bulk loader; this page is kept for reference. Git history holds full provenance.
 
 This section was written by ChatGPT o4-mini.
 

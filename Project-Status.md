@@ -95,7 +95,7 @@ As of 21 June 2026, we have finished ingesting the following databases to the Li
 1. Develop the NLQ2SPARQL tool (SESEMMI)
   - [[NLQ2SPARQL Context]] contains the currently used context when testing LLM SPARQL query generation
   - Refer to [[Sample LinkedMusic Queries]] for queries across our four benchmark challenges used in testing
-  - Refer to [[NLQ2SPARQL]] and [[NLQ2SPARQL Q&A (Unfinished)]] for previous work
+  - Refer to [[NLQ2SPARQL]] for previous work
 2. Upload new entities and properties to Wikidata
   - Refer to [[Wikidata Uploading (Feast Day Project)]] for our current approach to uploading Wikidata, starting with Feasts
   - Refer to [[Wikidata: Things we should add]] for other categories of items that would be useful for our purposes if they were on Wikidata

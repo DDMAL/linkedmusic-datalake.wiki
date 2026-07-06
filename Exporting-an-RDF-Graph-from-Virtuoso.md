@@ -1,3 +1,5 @@
+> Archived — legacy ISQL graph-dump procedure, no longer part of the workflow. For getting data out of Virtuoso, see [[Backing Up Data]]. Git history holds full provenance.
+
 Sometimes, it's necessary to export a graph in RDF turtle format, because RDF, being a "text document database", allows for checking and editing directly rather than updating using SPARQL from an endpoint.
 
 #### 1. CREATE PROCEDURE dump_one_graph 
