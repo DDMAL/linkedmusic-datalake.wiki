@@ -6,7 +6,7 @@ Because each new target dataset is unique, retrieving a data dump may not be str
 
 We currently prefer working with data dumps in CSV format, as it is easy to reconcile through OpenRefine. When possible, it is recommended to obtain or convert any new data dumps into CSV.
 
-However, for larger and/or more complex datasets, other file formats may be necessary (such as JSON-LD, TTL, etc). In these instances, custom methods must be used for [Step 3](https://github.com/DDMAL/linkedmusic-datalake/wiki/Current-Pipeline-for-Adding-a-New-Subdatabase/_edit#3-reconcile-the-data-to-wikidata) (reconciliation) and [Step 4](https://github.com/DDMAL/linkedmusic-datalake/wiki/Current-Pipeline-for-Adding-a-New-Subdatabase/_edit#4-convert-the-reconciled-data-to-rdf) (RDF conversion). See the [DIAMM](https://github.com/DDMAL/linkedmusic-datalake/tree/main/diamm) and [MusicBrainz](https://github.com/DDMAL/linkedmusic-datalake/tree/main/musicbrainz) documentation for examples of custom methods for reconciliation and conversion to RDF.
+However, for larger and/or more complex datasets, other file formats may be necessary (such as JSON-LD, TTL, etc). In these instances, custom methods must be used for [Step 3](#3-reconcile-the-data-to-wikidata) (reconciliation) and [Step 4](#4-convert-the-reconciled-data-to-rdf) (RDF conversion). See the [DIAMM](https://github.com/DDMAL/linkedmusic-datalake/tree/main/diamm) and [MusicBrainz](https://github.com/DDMAL/linkedmusic-datalake/tree/main/musicbrainz) documentation for examples of custom methods for reconciliation and conversion to RDF.
 
 # 3. Reconcile the data to Wikidata
 

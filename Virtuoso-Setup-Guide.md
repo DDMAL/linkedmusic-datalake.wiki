@@ -181,6 +181,8 @@ When adding prefixes on the webpage, do not include the `:` in the prefix name, 
 
 Once you have added all prefixes, run a checkpoint. To do this, log into the `isql` prompt and run the `checkpoint;` command. Without the checkpoint command, the changes might not be properly saved next time Virtuoso restarts.
 
+Rather than adding each prefix by hand in Conductor, you can load the entire LinkedMusic prefix set in one pass by running [`load_prefixes.sql`](https://raw.githubusercontent.com/wiki/DDMAL/linkedmusic-datalake/load_prefixes.sql) in the `isql` shell. It sets every prefix with `DB.DBA.XML_SET_NS_DECL('<prefix>', '<uri>', 2)` (mode `2` = persistent, so the prefix is usable in SPARQL without an explicit `PREFIX` declaration) and ends with `checkpoint;`. The resulting prefixes are listed in [[List of Prefixes for SPARQL Queries]]. Note that these persistent declarations can be dropped by a bad restart ([openlink/virtuoso-opensource#737](https://github.com/openlink/virtuoso-opensource/issues/737)), so re-run the script and `checkpoint;` if `SPARQL` queries start failing with "Undefined namespace prefix".
+
 ### 2. Sponger
 #### Optional: Sponge urls within the json-ld
 

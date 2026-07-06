@@ -1,4 +1,4 @@
-*For database-specific documentation, see the [documentation folder](https://github.com/DDMAL/linkedmusic-datalake/tree/main/doc) in the repo.*
+*For database-specific documentation, see the `doc/` folder inside each subproject's directory in the [repository](https://github.com/DDMAL/linkedmusic-datalake).*
 
 # What is RDF and why do we use it?
 

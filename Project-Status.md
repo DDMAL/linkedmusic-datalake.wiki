@@ -43,37 +43,40 @@ As of 21 June 2026, we have finished ingesting the following databases to the Li
 * [**University of Tennessee Song Index**](https://databases.lib.utk.edu/songdb/) - a song database providing access to about 50,000 songs in more than 1,500 published song anthologies owned by the George F. DeVine Music Library at the University of Tennessee
   * 637,796 RDF triples
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#utsi--university-of-tennessee-song-index)
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/ut_songdb/ut_songdb)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/utsi)
 
 * **[Cantus Index](https://cantusindex.org/)** - a searchable database of chant melodies and texts used in medieval liturgical manuscripts
   * 267,931 RDF triples
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#cantus-index)
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/cantus-index)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/cantusindex)
 
 * **[Weimar Jazz Database](https://jazzomat.hfm-weimar.de/dbformat/dboverview.html)** - a collection of jazz solo transcriptions with detailed musical analysis and metadata
   * 7,932 RDF triples
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#weimar-jazz-database)
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/weimar-jazz-database)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/wjazzd)
 
 * **[SIMSSA DB](https://simssadb.music.mcgill.ca/)** - a database of musical scores and performances developed at McGill University's SIMSSA project
   * 10,173 RDF triples
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#simssa-db)
-  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/simssa-db)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/simssa)
 
 * **[APSearch (Arab Phonogram Search)](https://apsearch.org/)** - via the NFDI4Culture [Culture Knowledge Graph (CKG)](https://nfdi4culture.de/services/details/culture-knowledge-graph.html); an aggregator and search portal for Arabic phonogram recordings, published by the Berlin-Brandenburgische Akademie der Wissenschaften
   * 46,203 RDF triples
   * Graph IRI: `<https://linkedmusic.ca/graphs/ckg-apsearch/>`
-  * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#ckg-apsearch-arab-phonogram-search)
+  * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#ckg-apsearch)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/ckg-apsearch)
 
 * **Detmolder Hoftheater** - via the NFDI4Culture [Culture Knowledge Graph (CKG)](https://nfdi4culture.de/services/details/culture-knowledge-graph.html); historical performance data from the Detmold Court Theatre
   * 14,835 RDF triples
   * Graph IRI: `<https://linkedmusic.ca/graphs/ckg-detmold/>`
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#ckg-detmolder-hoftheater)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/ckg-detmold)
 
 * **[musiconn.performance](https://performance.musiconn.de/)** - via the NFDI4Culture [Culture Knowledge Graph (CKG)](https://nfdi4culture.de/services/details/culture-knowledge-graph.html); a research database for music performance history
   * 1,588,653 RDF triples
   * Graph IRI: `<https://linkedmusic.ca/graphs/ckg-musiconn/>`
   * [visualization](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#ckg-musiconnperformance)
+  * [documentation](https://github.com/DDMAL/linkedmusic-datalake/tree/main/ckg-musiconn)
 
 ## Datasets in-progress
 
