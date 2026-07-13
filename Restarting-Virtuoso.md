@@ -1,4 +1,4 @@
-Restart Virtuoso staging Docker instance: `docker restart my_virtdb` or use the docker container id, i.e., `docker restart d67620b6cdd9`.
+Restart the Virtuoso Docker instance: `docker restart my_virtdb` or use the docker container id, i.e., `docker restart d67620b6cdd9`.
 
 If no one is available to help, go to [Arbutus](https://arbutus.cloud.computecanada.ca/project/instances/) and soft reboot the instance.
 

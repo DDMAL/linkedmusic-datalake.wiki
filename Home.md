@@ -1,38 +1,31 @@
-This Wiki was edited mainly by Linnea Kirby, Liam Pond, and Junjun Cao.
+# LinkedMusic Wiki
+
+This is the developer guide for [**LinkedMusic**](https://linkedmusic.ca/). It includes how the data lake is built, operated, queried, and searched. Start with the orientation list below, or use the sidebar.
 
 ## What is LinkedMusic?
 
-Welcome to the Wiki for [**LinkedMusic**](https://linkedmusic.ca/), an open-source platform that combines detailed music metadata from many different databases into one searchable graph. It collects information about musical works, performances, recordings, composers, performers, and much more from various online databases and converts them into a unified RDF-based structure. This means you can access and explore relationships, history, and annotations across all these sources through a single endpoint.
+LinkedMusic is an open-source platform that combines detailed music metadata from many databases into one searchable graph. It collects information about musical works, performances, recordings, composers, and performers from sources ranging from Irish traditional music to jazz solos to medieval chant manuscripts, and converts it all into a unified RDF structure so you can explore relationships across every source through a single endpoint.
 
-We source data from music-related databases whose topics range from Irish traditional music to jazz solos to medieval chant manuscripts. To link our data, we reconcile entities to [**Wikidata**](https://www.wikidata.org/wiki/Wikidata:Main_Page) using [**OpenRefine**](https://openrefine.org/), then convert tabular data (e.g. CSV, JSON) to [**RDF**](https://en.wikipedia.org/wiki/Resource_Description_Framework) using Python scripts. Finally, all reconciled RDF data is loaded into a [**Virtuoso**](https://virtuoso.openlinksw.com/) quad store, providing robust SPARQL querying performance and graph management. Eventually, this graph will be queried using a Large Language Model-based (LLM) interface, which will convert user inputs to a SPARQL query.
-
-There is a production Virtuoso server running at [https://virtuoso.simssa.ca/](https://virtuoso.simssa.ca/) and a staging server at [https://virtuoso.staging.simssa.ca/](https://virtuoso.staging.simssa.ca/). A [McGill VPN](https://www.mcgill.ca/it/files/it/channels/attach/working_remotely_setup_guide.pdf) is required to access the staging site remotely.
+To link the data, we reconcile entities to [**Wikidata**](https://www.wikidata.org/) using [**OpenRefine**](https://openrefine.org/), convert the tabular data to [**RDF**](https://en.wikipedia.org/wiki/Resource_Description_Framework) with Python scripts, and load it into a [**Virtuoso**](https://virtuoso.openlinksw.com/) quad store. The production triplestore serves SPARQL at [https://virtuoso.simssa.ca/](https://virtuoso.simssa.ca/). Natural-language search is provided by **SESEMMI**, live at [https://sesemmi.linkedmusic.ca/](https://sesemmi.linkedmusic.ca/), which translates plain-language questions into SPARQL.
 
 ## Why LinkedMusic?
 
-### The Challenge of Scattered Metadata
+Music metadata is spread across hundreds of independent databases ([MusicBrainz](https://musicbrainz.org/), [RISM](https://rism.info/), [TheSession](https://thesession.org/), university archives, and more), each with its own fields, identifiers, and access methods. That fragmentation forces scholars to switch between interfaces, reconcile clashing naming conventions by hand, and write custom scripts to compare sources. LinkedMusic addresses this by ingesting each source into one RDF data lake, semi-automatically reconciling entities to Wikidata (with provenance preserved for auditability), and exposing everything through one SPARQL endpoint plus a natural-language layer so that new databases can be added with minimal configuration and researchers get comprehensive, reproducible, multilingual access.
 
-Today, music metadata is stored in over a hundred independent databases like [MusicBrainz](https://musicbrainz.org/), [RISM](https://rism.info/), [TheSession](https://thesession.org/), university archives, and more. Each system has its own set of fields, unique identifiers, and access methods. As a result, musicologists wanting to conduct in-depth research face a number of challenges:
+## What's in this wiki
 
-* **Fragmented Research**: Scholars must switch between many interfaces and manually combine results to comprehensively study a single composer or piece.
-* **Varying Standards**: Different naming conventions (e.g., “Mozart, W\.A.” vs. “Wolfgang Amadeus Mozart”) and data formats cause confusion and mismatches.
-* **High Technical Barriers**: Using SPARQL, parsing APIs, and handling bulk data dumps requires advanced technical skills.
-* **Custom Pipelines**: Comparing data across sources often needs custom scripts for each pair of databases, making large-scale analysis difficult.
+This wiki is organized by task. Here's where to start, organized by what you're trying to do:
 
-### Our Solution
+- **Contributing a dataset**: the end-to-end ingestion pipeline (fetch → reconcile → RDF → load). Start at [[Current Pipeline for Adding a New Dataset]]; supporting guides cover [[Environment Setup|Virtual Environment Setup and Activation]], [[Data Reconciliation Guidelines]], and [[RDF Conversion Guidelines]].
+- **Operating Virtuoso**: running the triplestore: [[Virtuoso Setup Guide]], [[Server Access]], [[Importing & Updating Data|Importing and Updating Data on Virtuoso]], backups, and restarts.
+- **Querying the data lake**: [[Accessing the SPARQL Endpoint|Accessing the Virtuoso SPARQL Endpoint]], the [[prefixes & graph names|List of Prefixes for SPARQL Queries]], [[sample queries|Sample LinkedMusic Queries]], and [[Cross-Database Queries]].
+- **Ontology reference**: the [[full ontology|The Full LinkedMusic Data Lake Ontology]], the [[per-subgraph breakdown|LinkedMusic Ontology Separated by Subgraph]], and how to [[regenerate the visuals|Visualizing the Graph Relationships]].
+- **Natural language → SPARQL**: [[NL2SPARQL Overview]] (the SESEMMI system) and its [[design rationale|NLQ2SPARQL Design Rationale]].
+- **Wikidata contributions (future)**: planned upstream contributions: the [[Feast Day Project|Wikidata Uploading (Feast Day Project)]] and [[things we should add|Wikidata: Things we should add]].
+- **[[Archive]]**
 
-Our methodology embraces a flexible, linked‑data‑driven data lake architecture:
+> For information about the databases ingested for the [2026 HERMES Data Challenge](https://hermes-hub.de/forschen/datachallenges/challenges/challenge-2026.html), see [[CKG Ingestion]].
 
-* **Data Ingestion**: We import complete metadata dumps and API feeds for each source into a Virtuoso‑based RDF data lake.
-* **Robust Entity Reconciliation**: Entities are semi‑automatically aligned to Wikidata using OpenRefine reconciliation services. Each canonical URI retains provenance metadata for auditability.
-* **Federated Indexing with SESEMMI**: While currently not yet implemented, the reconciled RDF graphs will be indexed in SESEMMI, our open‑source metasearch engine—enabling simultaneous, federated searches across LinkedMusic and external SPARQL endpoints.
-* **Natural‑Language Query Layer**: We will also use large language models to translate user inputs into SPARQL queries, supporting multilingual, culturally sensitive search and eliminating barriers for non‑technical users.
+---
 
-### Benefits for Researchers
-
-* **Comprehensive Coverage**: Centralized access to metadata from hundreds of heterogeneous databases.
-* **Data Quality & Provenance**: Stable URIs and reconciliation audit trails ensure high‑fidelity, reproducible research.
-* **Inclusive & Multilingual Search**: Natural‑language queries combined with multilingual term mapping support culturally nuanced exploration.
-* **Scalable Extensibility**: New databases can be integrated with minimal configuration, allowing the graph to evolve alongside research needs.
-
-With LinkedMusic, musicologists, librarians, and developers gain a unified, transparent, and user‑friendly environment for comprehensive metadata exploration and analysis.
+*This wiki was edited mainly by Liam Pond, Linnea Kirby, and Junjun Cao.*

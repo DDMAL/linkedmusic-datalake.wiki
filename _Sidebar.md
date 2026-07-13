@@ -8,14 +8,13 @@
 * [[Current Pipeline for Adding a New Dataset]]
 * [[Environment Setup|Virtual Environment Setup and Activation]]
 * [[Data Reconciliation Guidelines]]
-* [[OpenRefine Tips]]
 * [[RDF Conversion Guidelines]]
 * [[CKG Ingestion]]
 
 ## Operating Virtuoso
 
 * [[Virtuoso Setup Guide]]
-* [[How to SSH into Virtuoso]]
+* [[Server Access]]
 * [[Importing & Updating Data|Importing and Updating Data on Virtuoso]]
 * [[Restarting Virtuoso]]
 * [[Backing Up Data]]
@@ -24,11 +23,10 @@
 
 ## Querying the Data Lake
 
-* [[Accessing the Virtuoso SPARQL Endpoint]]
+* [[Accessing the SPARQL Endpoint|Accessing the Virtuoso SPARQL Endpoint]]
 * [[Prefixes & Graph Names|List of Prefixes for SPARQL Queries]]
 * [[Sample Queries|Sample LinkedMusic Queries]]
-* [[Enumerating RDF Triples]]
-* [[How to Query across different Databases(Different RDF Data Source)]]
+* [[Cross-Database Queries]]
 
 ## Ontology Reference
 
@@ -38,7 +36,8 @@
 
 ## Natural Language → SPARQL (SESEMMI)
 
-* [[NLQ2SPARQL Context]]
+* [[NL2SPARQL Overview]]
+* [[NLQ2SPARQL Design Rationale]]
 
 ## Wikidata Contributions (Future)
 

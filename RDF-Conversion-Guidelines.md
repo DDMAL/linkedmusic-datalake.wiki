@@ -1,100 +1,96 @@
+# RDF Conversion Guidelines
+
+How we model reconciled data as RDF and choose Wikidata properties for it. These are the *concepts and constraints*; for the mechanics of the conversion tool, see the repo pointers below.
+
 *For database-specific documentation, see the `doc/` folder inside each subproject's directory in the [repository](https://github.com/DDMAL/linkedmusic-datalake).*
 
-# What is RDF and why do we use it?
+## What is RDF and why do we use it?
 
-[Resource Description Framework (RDF)](https://en.wikipedia.org/wiki/Resource_Description_Framework) is used to describe metadata through subject-predicate-object triple statements (and sometimes quads, where the fourth item defines a namespace). Within each statement, a relationship between the subject and a related object is described by the predicate. 
+[Resource Description Framework (RDF)](https://en.wikipedia.org/wiki/Resource_Description_Framework) describes metadata through subject–predicate–object triple statements (and sometimes quads, where a fourth item names a graph). Within each statement, the predicate describes a relationship between the subject and a related object.
 
-LinkedMusic uses RDF to create a unified data lake from originally disparate music-related datasets. RDF has the benefit of describing metadata in a compact form and being queryable using SPARQL. Refer [here](https://www.techtarget.com/searchapparchitecture/definition/Resource-Description-Framework-RDF) for more information.
+LinkedMusic uses RDF to build a unified data lake from originally disparate music-related datasets. RDF describes metadata in a compact form and is queryable using SPARQL. See [this overview](https://www.techtarget.com/searchapparchitecture/definition/Resource-Description-Framework-RDF) for more.
 
-# General guidelines #
+## Modeling constraints (the rules we always follow)
 
-- Subjects are *always* URIs from the database, never Wikidata URIs or strings
-- No blank nodes/statements/point-in-time structures
-- No qualifiers
-- If a property points to another entity in the dataset, always point to it, never to the QID
-- If a property is backwards, that's fine so long as the subject is a URI
-- For data that has multiple values in multiple languages, specify the language when possible
-- When choosing what information to put in the graph, always put the most specific information, as you can query the rest
-	- This is Wikidata's philosophy; as a consequence, there may not be ideal property mappings when relying on less specific information
-	- E.g., If you have both the city and venue where a Session took place, then only store the venue, as you will be able to query the city from the venue. In this case, there are clear properties to match Session to venue (P276) and the venue to the city (P131), but there is no obvious property to match the Session to its city.
+- Subjects are **always** URIs from the source database — never Wikidata URIs or strings.
+- **No** blank nodes, statements-about-statements, or point-in-time structures.
+- **No** qualifiers.
+- If a property points to another entity in the dataset, point to *that entity's URI*, never to its QID.
+- A "backwards" property direction is fine, as long as the subject is a URI.
+- For values that exist in multiple languages, specify the language when possible.
+- Always store the **most specific** information available; you can query the rest.
+  - This is Wikidata's philosophy. A consequence is that there may be no ideal property mapping when you only have less-specific information.
+  - E.g. if you have both the city and the venue where a Session took place, store only the venue — you can query the city from the venue. There are clear properties linking a Session to its venue (`P276`) and a venue to its city (`P131`), but no obvious property linking a Session directly to its city.
 
+## Finding candidate properties
 
-# Methods to find properties #
+- Use `P2888` (exact match) when the entity itself is reconciled (see [Exact matches](#5-exact-matches)).
+- Use `rdfs:label` for an entity's name/label and `skos:altLabel` for alternative names.
+- Verify a candidate by running a SPARQL query over entities that already have the relation.
+- Use Wikidata search to find properties; for large datasets, use the search API.
+- An LLM can help reword property names and double-check results.
 
-- Use P2888 (exact match) when the entity itself is reconciled
-- Use rdfs:label for entity name/label
-- Use skos:altLabel for entity alternative names
-- Use SPARQL query on to entities that have that relation to verify
-- An LLM can help to double-check results
-- Use Wikidata search to search properties
-- for large datasets, use the search API
-	- LLMs can be useful for rewording property names
+## Choosing the right property
 
-# Determining which property to use #
+- Not everything is a Wikidata property.
+- Direction matters.
+- Use the most precise/specific property, unless it is rarely used.
+- Respect domain and range.
+- For dates/coordinates/etc., use the same data types as Wikidata.
 
-- Not everything is a Wikidata property
-- Direction matters!
-- Use the most precise/specific property unless it is rarely used
-- Respect domain/range
-- For dates/coordinates/etc, use the same data types as Wikidata
+**Rule of thumb: rely on how a property is *used*, not how it is *defined*.** Definitions are often too vague to disambiguate but usage is decisive.
 
-# Step-by-step approach for RDF conversion #
+- *Example:* to relate a piece of software to the person who designed it, you might hesitate between `creator (P170)` and `designed by (P287)`. Their definitions don't settle it, but `creator (P170)` is the predicate Wikidata uses between `Linus Torvalds (Q34253)` and `Linux (Q388)`, so use `P170`.
+- *Example:* to relate a jazz artist to their work, is the artist a performer or a composer? The relation between Charlie Parker and *Anthropology* is modeled with **both** `composer (P86)` and `performer (P175)` — so use both.
 
-## 1. Understanding the Schema
+> The repo's [`prop_cli.py`](https://github.com/DDMAL/linkedmusic-datalake/blob/main/shared/prop_cli.py) makes this "look at real usage" workflow fast without leaving your editor. See [`shared/rdf_conversion/rdf_property_mapping_guide.md`](https://github.com/DDMAL/linkedmusic-datalake/blob/main/shared/rdf_conversion/rdf_property_mapping_guide.md) for how to use it.
 
-When reconciling data from CSV files, we don't get a good view of the data schema. As such, before beginning RDF conversion, we need to understand the schema, notably paying attention to:
+## Step-by-step approach for RDF conversion
+
+### 1. Understand the schema
+
+Reconciled CSV files don't give a good view of the data schema. Before converting, work it out — paying particular attention to:
 
 1. Different types of relationships (many-to-many, one-to-many, one-to-one).
 2. **Redundant or duplicated properties** across the files.
 
-## 2. Detecting Relationship Attributes
+### 2. Detect relationship attributes
 
-Some columns in a CSV file do not describe a single entity, but rather describe the relationship between two or more entities. These are *relationship attributes*.
+Some CSV columns describe not a single entity but the *relationship* between two or more entities — these are *relationship attributes*. For example, a track can appear on an album at a specific position, and that position is a relationship attribute. Relationship attributes may need special handling during conversion. (Because we do not use qualifiers or blank nodes, they are typically dropped or attached to one of the entities.)
 
-As an example, a track can be on an album at a specific, and that position would be the relationship attribute.
+### 3. Namespaces and URIs
 
-These relationship attributes might need to be handled in a particular fashion when converting to RDF.
+When converting reconciled Q-IDs to URIs:
 
-## 3. Namespaces and URIs
+- **`wd:` (entity prefix) must point to `http://www.wikidata.org/entity/`.
+  - Use `wd:Q482994`, not `wd:https://www.wikidata.org/wiki/Q482994`
+- **`wdt:` (direct property prefix) must point to `http://www.wikidata.org/prop/direct/`.
+  - Use `wdt:P175`, not `wdt:https://www.wikidata.org/wiki/Property:P175`
 
-When converting reconciled Q-IDs to URIs, follow these rules for namespaces:
+**Do not mix** HTTP vs. HTTPS or `/entity/` vs. `/wiki/` in these prefixes — inconsistent URIs will not resolve against the Wikidata SPARQL endpoint. See [[List of Prefixes for SPARQL Queries]] for the full set of prefixes loaded in our store.
 
-* **`wd:` (Entity prefix)** must point to `http://www.wikidata.org/entity/`.
-  * ✅ `wd:Q482994`
-  * ❌ `wd:https://www.wikidata.org/wiki/Q482994`
+### 4. Reconcile properties (P-items)
 
-* **`wdt:` (Direct property prefix)** must point to `http://www.wikidata.org/prop/direct/`.
-  * ✅ `wdt:P175`
-  * ❌ `wdt:https://www.wikidata.org/wiki/Property:P175`
+Property reconciliation is the major part of RDF conversion. To keep it consistent:
 
-**Do not mix** HTTP vs. HTTPS or `/entity/` vs. `/wiki/` in these prefixes. Inconsistent URIs will not resolve in the Wikidata SPARQL endpoint.
+1. **Compare labels and descriptions**: read the local property's definition, then compare candidate Wikidata properties' definitions.
+2. **Verify domain and range**: a valid match should have the local domain/range as a **subset of** or an **exact match** to the Wikidata domain/range.
+3. **Object vs. data properties**: check whether both the local and the Wikidata property are object or data properties, and convert accordingly.
+   - Object properties point to another entity; data properties store literals (e.g. a person's name).
+4. **Select or create**: if no suitable property exists, either add a new property to Wikidata or use an alternative (the latter is not currently done — we use Wikidata properties exclusively; see [Considered but not currently done](#considered-but-not-currently-done)).
 
-## 4. Reconciling Properties (P Items)
+A note on `rdfs:label`:
 
-Reconciling properties is the major part of the RDF conversion process. Here are some guidelines to make that easier and more consistent:
+- Some local properties essentially duplicate `rdfs:label` (e.g. "name", "title"). It is usually simpler to map them directly to `rdfs:label` than to a specialized property.
+- This also helps the NL→SPARQL system: it expects labels under `rdfs:label` (see [[NLQ2SPARQL Design Rationale]]).
 
-1. **Compare labels and descriptions**: Read the local property's definition, then find candidate Wikidata properties and compare their definitions.
-2. **Verify domain and range**: Check the domain and range values on both your local property and the Wikidata candidate.
-   * A valid match should have local domain/range **subset** or **exact match** of the Wikidata domain/range.
-3. **Object vs Data properties**: Verify whether your local property and the Wikidata property are object or data properties and be mindful of this when converting
-   * Object properties point to another entity/object
-   * Data properties store literals like a person's name
-4. **Select or create**: If no suitable property exists, decide whether to:
-   * Add a new property to Wikidata, or
-   * Use an alternative (currently not done).
+### 5. Exact matches
 
-Some extra notes about `rdfs:label`
+When an entity itself has been reconciled to Wikidata, use `P2888` (exact match) to link it to its Wikidata item.
 
-* Some local properties essentially duplicate `rdfs:label` (e.g., "name," "title"). It is often simpler to map them directly to `rdfs:label` instead of a specialized property.
-* Benefit: LLM-driven SPARQL generation (LLM2SPARQL) often expects labels to be under `rdfs:label`.
+### 6. Advanced modeling (why we flatten)
 
-## 5. Exact Matches
-
-When an entity itself has been reconciled to Wikidata, use P2888 (exact match) to link it to Wikidata.
-
-## 6. Advanced Modeling
-
-Some sources (e.g., RISM) embed details in blank nodes when more data needs to be added to a relationship or property. Example:
+Some sources (e.g. RISM) embed detail in blank nodes when extra data needs to hang off a relationship. Example:
 
 ```turtle
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -108,46 +104,33 @@ Some sources (e.g., RISM) embed details in blank nodes when more data needs to b
     ] .
 ```
 
-* **`ns1:hasRole`** is not a direct attribute of the source but modifies the relationship.
-* **Decision point**: Model `ns1:hasRole` as:
-  1. A standalone property on an intermediate node, or
-  2. ~~A nested structure that remains within the blank node.~~
+Here `ns1:hasRole` modifies the relationship rather than being a direct attribute of the source. Because **we do not use blank nodes or other advanced modeling**, such structures are flattened during conversion (e.g. modeling the role as a standalone property on an intermediate node, or dropping the qualifier).
 
-We currently do not use blank nodes or any other advanced modelling.
+### 7. Documentation and audit trail
 
-## 7. Documentation and Audit Trail
+Keep clear documentation of all property-mapping decisions:
 
-Maintain clear documentation for all property mapping decisions, keep:
+1. **Property mappings**: a table mapping local property names to Wikidata P-IDs.
+2. **Decision notes**: for each manual or ambiguous reconciliation, record the local value/structure, the candidate matches and rationale, and the final choice.
 
-1. **Property mappings**: A table mapping local property names to Wikidata P-IDs.
-2. **Decision notes**: For each manual or ambiguous reconciliation, record:
-   * The local value or structure.
-   * Candidate matches and rationale.
-   * Final choice.
+## Converting with `rdfconv` (the tool)
 
-## The following are currently not done, we use exclusively Wikidata entities and properties
+The repo's [`rdfconv`](https://github.com/DDMAL/linkedmusic-datalake/tree/main/shared/rdfconv) is a config-driven converter: `tomlgen.py` generates a TOML config from a folder of reconciled CSVs, you fill in the property mappings using the guidance above, and `convert.py` emits Turtle. Configs live in [`shared/rdf_config/`](https://github.com/DDMAL/linkedmusic-datalake/tree/main/shared/rdf_config).
 
-~~## 6. Leveraging Wikidata:WikiProject Music~~
+The TOML syntax and how to run the converter are documented in the repo (mechanics that stay bound to the tool):
 
-Consult the [Wikidata:WikiProject Music](https://www.wikidata.org/wiki/Wikidata:WikiProject_Music) page for:
+- [`shared/rdf_conversion/rdf_config_syntax.md`](https://github.com/DDMAL/linkedmusic-datalake/blob/main/shared/rdf_conversion/rdf_config_syntax.md) — config file syntax and structure.
+- [`shared/rdf_conversion/using_rdfconv_script.md`](https://github.com/DDMAL/linkedmusic-datalake/blob/main/shared/rdf_conversion/using_rdfconv_script.md) — prerequisites and how to run a conversion.
 
-1. **Commonly used properties** in the music domain (e.g., recording, performer, label).
-2. **Best practices** for modeling music-related data.
-3. **Examples of existing mappings** that can serve as templates.
+## Considered but not currently done
 
-~~## 7. Reconciling with Other Schemas and Ontologies~~
+We currently use **Wikidata entities and properties exclusively**. The following were considered and are recorded here so the reasoning isn't lost:
 
-When Wikidata lacks a suitable class or property, consider:
+- **Leveraging [Wikidata:WikiProject Music](https://www.wikidata.org/wiki/Wikidata:WikiProject_Music)** as a reference for commonly-used music properties, modeling best practices, and existing mappings.
+- **Reconciling against other schemas/ontologies** when Wikidata lacks a suitable class or property. If we ever go beyond Wikidata, the intended priority order (highest to lowest) is:
+  1. **Wikidata**
+  2. **Music Ontology** (music-specific concepts, e.g. `mo:Record`)
+  3. **Schema.org** (widely adopted web metadata)
+  4. **Dublin Core** (general-purpose creative works, e.g. `dc:title`, `dc:creator`)
 
-1. **Schema.org**: Widely adopted for web metadata.
-2. **Music Ontology** (Music Ont.): Focused on music-specific concepts (e.g., `mo:Record`).
-3. **Dublin Core**: General-purpose for creative works (`dc:title`, `dc:creator`).
-
-**Priority Order** (highest to lowest):
-
-1. **Wikidata**
-2. **Music Ontology**
-3. **Schema.org**
-4. **Dublin Core**
-
-> If multiple schemas can represent the same concept, choose the one most common in your target ecosystem, or the one that best aligns with your query patterns.
+  When several schemas can represent the same concept, choose the one most common in the target ecosystem or the one that best fits our query patterns.

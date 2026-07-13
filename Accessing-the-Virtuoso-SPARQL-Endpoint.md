@@ -1,35 +1,35 @@
-There are two ways to access the Virtuoso SPARQL endpoint. The first is through the browser at [https://virtuoso.simssa.ca/sparql/](https://virtuoso.simssa.ca/sparql/). Use [https://virtuoso.staging.simssa.ca/sparql/](https://virtuoso.staging.simssa.ca/sparql/) for staging. The second way is through the command line.
+# Accessing the SPARQL Endpoint
 
-## Command Line
+How to run SPARQL queries against the production data lake from a web browser. For command-line/`isql` access, see [[Server Access]].
 
-1. [SSH into Virtuoso](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-SSH-into-Virtuoso)
+## In the browser
 
-2. Verify Docker permissions
+The production SPARQL endpoint has a query UI at **[https://virtuoso.simssa.ca/sparql/](https://virtuoso.simssa.ca/sparql/)**. Type a SPARQL query and run it — no login required for read queries.
 
-You will need a Virtuoso account with dba permissions to access the `isql` shell. The credentials here are the same as what you use for Virtuoso Conductor on the web. Contact Liam, Dylan, or Hanwen for access or to make a new account. You will also need to be added to the Docker group. Verify you have the correct Docker permissions by running `docker ps`.
+Queries in the browser UI are plain SPARQL (unlike the `isql` shell, which needs a leading `SPARQL` keyword and a trailing `;`). For example, to count the triples in one graph:
 
-Reach out to the Virtuoso admin (Liam) and give him your username. This is the same username you use to SSH into the server. Alternatively, a system admin (Hanwen, Dylan) can add you using the following commands:
-```
-sudo usermod -aG docker <USERNAME>
-sudo usermod -aG virtuoso-users <USERNAME>
-```
-
-3. Enter the `isql` shell
-
-Run the following command:
-
-```bash
-docker exec -it my_virtdb isql 1111 <DBA_USERNAME>
+```sparql
+SELECT (COUNT(*) AS ?count)
+WHERE { GRAPH <https://linkedmusic.ca/graphs/diamm/> { ?s ?p ?o } }
 ```
 
-Then enter your password.
+The convenience prefixes listed in [[List of Prefixes for SPARQL Queries]] are preloaded, so you can usually write `wdt:P175` instead of the full IRI.
 
-4. Test SPARQL Query
+## Counting triples per graph
 
-You should now be able to run SPARQL queries! Test with something like the following:
+To see everything currently in the store and how large each subgraph is, count triples grouped by named graph:
 
-```SQL
-SPARQL # Remember to specify that you are writing a SPARQL command
-  SELECT (COUNT(*) AS ?diammCount)
-    WHERE { GRAPH <https://linkedmusic.ca/graphs/diamm/> { ?s ?p ?o } }; # Remember to close with ;
+```sparql
+SELECT ?g (COUNT(*) AS ?count)
+WHERE {
+  GRAPH ?g { ?s ?p ?o }
+}
+GROUP BY ?g
+ORDER BY DESC(?count)
 ```
+
+This is the query used to report per-dataset triple counts on the [[Project Status & Roadmap|Project Status]] page.
+
+## From the command line
+
+To query from an `isql` shell on the server instead (e.g. for administrative queries or bulk work), see [[Server Access]] for how to SSH in and open the shell, and [[ISQL Reference|ISQL (Virtuoso)]] for working inside it.

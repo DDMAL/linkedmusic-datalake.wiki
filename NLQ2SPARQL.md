@@ -1,4 +1,4 @@
-> Archived — GPT-3.5-era natural-language-to-SPARQL trial, superseded. For current NL2SPARQL work, see [[NLQ2SPARQL Context]]. Git history holds full provenance.
+> Archived — GPT-3.5-era natural-language-to-SPARQL trial, superseded. For current NL2SPARQL work, see [[NL2SPARQL Overview]]. Git history holds full provenance.
 
 (Please refer to https://github.com/DDMAL/linkedmusic-datalake/tree/PromptEngineering_on_simssaDB/Prompt_Engineering
 on Branch “PromptEngineering_on_simssaDB”. The codes snippets are from trial.py file.)

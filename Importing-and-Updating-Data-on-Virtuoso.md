@@ -17,8 +17,6 @@ It also contains information on updating/reuploading RDF files into Virtuoso.
 
 This guide is divided in two sections. The first is for importing new databases, and the second is for updating data for an already present database.
 
-Note: As of 9 June 2025, Liam is not sure why the directory structure is different on staging and production. This should be investigated. See [#347](https://github.com/DDMAL/linkedmusic-datalake/issues/347).
-
 We will be following the process outlined in [this guide](https://vos.openlinksw.com/owiki/wiki/VOS/VirtBulkRDFLoader), which describes how to use Virtuoso's bulk loader for data import. Note that it requires the data to already be in one of the following RDF formats:
 
 * `.grdf` –	Geospatial RDF
@@ -34,20 +32,9 @@ For this project, we are currently mainly using `.ttl` for its general ease-of-u
 
 # Importing Data
 
-The instructions for staging and production are the same, except for the name of the server that you SSH into.
-
 ## 1. SSH into Virtuoso and Verify Docker Permissions
 
-First, SSH into the Virtuoso server (see [How to SSH into Virtuoso](https://github.com/DDMAL/linkedmusic-datalake/wiki/How-to-SSH-into-Virtuoso)).
-
-Next, you will need Docker permission to add to the database. Reach out to the Virtuoso admin (Liam) and give him your username. This is the same username you use to SSH into the server. Alternatively, a system admin (Hanwen, Dylan) can add you using the following commands:
-
-```bash
-sudo usermod -aG docker <USERNAME>
-sudo usermod -aG virtuoso-users <USERNAME>
-```
-
-You can verify everything is working by running `docker ps`.
+First, SSH into the Virtuoso server and make sure you have the required `dba` account and `docker`/`virtuoso-users` group membership — see [[Server Access]] for both steps. You can verify your Docker permissions by running `docker ps`.
 
 ## 2. Create and Organize Host Directories
 
@@ -63,35 +50,16 @@ Remember to replace <NEW_DATABASE_NAME> with the name of your new database.
 
 Next, from your **local machine** (i.e., Terminal), use `rsync` or `scp` to transfer your RDF files from your local machine to Virtuoso. The data files are located in the `/srv/virtuoso/my_virtdb/data/` directory. In the Docker container, this folder is visible at `/database/data`.
 
-For production:
-
 ```bash
 rsync -rtvz --chmod=Fa=r,ug+w -e ssh \
   "LOCAL_PATH_TO_DATA" \
-  ddmal.prod_virtuoso:/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
+  <virtuoso-host>:/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
 
-For staging:
+Then, confirm it's on the server:
 
 ```bash
-rsync -rtvz --chmod=Fa=r,ug+w -e ssh \
-  "LOCAL_PATH_TO_DATA" \
-  ddmal.staging_virtuoso:/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
-```
-
-Then, confirm it's on the server.
-
-For production:
-
-```bash
-ssh ddmal.prod_virtuoso
-ls /srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
-```
-
-For staging:
-
-```bash
-ssh ddmal.staging_virtuoso
+ssh <virtuoso-host>
 ls /srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
 
@@ -179,9 +147,7 @@ You should see a non-zero number representing the number of triples in your new 
 
 # Updating data
 
-The instructions for staging and production are the same, except for the name of the server that you SSH into.
-
-You should have 2 terminals, one where you SSH into the server, and on just on your local machine. Starting in step 2, all commands will be run on the server.
+You should have 2 terminals, one where you SSH into the server, and one just on your local machine. Starting in step 2, all commands will be run on the server.
 
 ## 1. Clear the Turtle files on Virtuoso and upload the new ones
 
@@ -193,20 +159,10 @@ rm /srv/virtuoso/my_virtdb/data/<DATABASE_NAME>/*.ttl
 
 Then, run the following command on your machine to upload the new Turtle files:
 
-For production:
-
 ```bash
 rsync -rtvz --chmod=Fa=r,ug+w -e ssh \
   "LOCAL_PATH_TO_DATA" \
-  ddmal.prod_virtuoso:/srv/virtuoso/my_virtdb/data/<DATABASE_NAME>
-```
-
-For staging:
-
-```bash
-rsync -rtvz --chmod=Fa=r,ug+w -e ssh \
-  "LOCAL_PATH_TO_DATA" \
-  ddmal.staging_virtuoso:/srv/virtuoso/my_virtdb/data/<DATABASE_NAME>
+  <virtuoso-host>:/srv/virtuoso/my_virtdb/data/<DATABASE_NAME>
 ```
 
 And confirm it's on the server by running the following command on the server:
@@ -366,22 +322,11 @@ This could happen for a number of reasons. However, it means that no RDF files w
 
 Note, you may need to add `--rsync-path="sudo rsync"` to your `rsync` command if it says you don't have the right permissions. If this is the case, let an admin know to create an issue for it.
 
-For production:
-
 ```bash
 rsync -rtvz --chmod=Fa=r,ug+w -e ssh \
   "LOCAL_PATH_TO_DATA" \
   --rsync-path="sudo rsync" \
-  ddmal.prod_virtuoso:/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
-```
-
-For staging:
-
-```bash
-rsync -rtvz --chmod=Fa=r,ug+w -e ssh \
-  "LOCAL_PATH_TO_DATA" \
-  --rsync-path="sudo rsync" \
-  ddmal.staging_virtuoso:/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
+  <virtuoso-host>:/srv/virtuoso/my_virtdb/data/<NEW_DATABASE_NAME>
 ```
 
 # Future Work

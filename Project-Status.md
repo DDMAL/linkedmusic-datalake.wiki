@@ -95,12 +95,11 @@ As of 21 June 2026, we have finished ingesting the following databases to the Li
 * ESEA (East-and-Southeast-Asian) & Chinese (Traditional) Music Instrument - located in the [store](https://github.com/DDMAL/linkedmusic-datalake/wiki/Backing-Up-Data)
 
 ## Additional tasks
-1. Develop the NLQ2SPARQL tool (SESEMMI)
-  - [[NLQ2SPARQL Context]] contains the currently used context when testing LLM SPARQL query generation
+1. Improve the natural-language-to-SPARQL tool (SESEMMI), live at [https://sesemmi.linkedmusic.ca/](https://sesemmi.linkedmusic.ca/)
+  - See [[NL2SPARQL Overview]] for the live system, and [[NLQ2SPARQL Design Rationale]] for the query-generation conventions
   - Refer to [[Sample LinkedMusic Queries]] for queries across our four benchmark challenges used in testing
-  - Refer to [[NLQ2SPARQL]] for previous work
+  - Refer to [[NLQ2SPARQL]] for the earlier GPT-3.5 trial
 2. Upload new entities and properties to Wikidata
   - Refer to [[Wikidata Uploading (Feast Day Project)]] for our current approach to uploading Wikidata, starting with Feasts
   - Refer to [[Wikidata: Things we should add]] for other categories of items that would be useful for our purposes if they were on Wikidata
     > Note: Dataset-specific documentation may have a partial list of specific items missing from Wikidata
-3. Develop the front end for LinkedMusic

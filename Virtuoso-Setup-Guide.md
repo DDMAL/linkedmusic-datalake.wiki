@@ -37,47 +37,16 @@ Once you're made changes to the file, restart Virtuoso (`docker restart my_virtd
 To download the ttl file(s) and the global.graph file from the Virtuoso server, run the following command from the `data` folder on your local machine:
 
 ```bash
-rsync -rtvz -e ssh ddmal.prod_virtuoso:/srv/virtuoso/my_virtdb/data/<database_name> .
+rsync -rtvz -e ssh <virtuoso-host>:/srv/virtuoso/my_virtdb/data/<database_name> .
 ```
 
 Do not put a trailing slash after the name of the folder. As an example, for diamm:
 
 ```bash
-rsync -rtvz -e ssh ddmal.prod_virtuoso:/srv/virtuoso/my_virtdb/data/diamm .
+rsync -rtvz -e ssh <virtuoso-host>:/srv/virtuoso/my_virtdb/data/diamm .
 ```
 
 5. For prefixes, I'd recommend only setting up `wd:`, `wdt:`, `wikibase:` and the main database ones (so only `diamm:` for diamm for example). See [this section](#1-add-namespace-prefixes-to-facilitate-sparql-queries) for instructions on how to do that
-
-## Forwarding a local Virtuoso instance to the staging server
-
-If you have a local instance of Virtuoso that you want to forward to the staging server so that others can access it, follow these steps:
-
-1. Shut down the docker container on the staging server (`docker stop my_virtdb`)
-
-2. Ensure that ssh settings are correct on the server.
-
-On the server, modify the `/etc/ssh/sshd_config` file to ensure that the following lines are present. You will need to use `sudo vim` (or your text editor of choice) to modify the file.
-
-```
-GatewayPorts yes
-AllowTcpForwarding yes
-```
-
-If you modified the file, run `sudo systemctl reload sshd` to update the configuration.
-
-3. Forward the server's port 8890 to your local machine's port 8890 (Virtuoso's HTTP server)
-
-On your machine, run the following command to forward the server's port 8890 to your machine's port 8890. This is what allows others to access the Virtuoso server.
-
-```
-ssh -N -f -R 0.0.0.0:8890:localhost:8890 ddmal.staging_virtuoso
-```
-
-This command will run the reverse SSH tunnel in the background. To stop the tunnel, first run `ps aux | grep 'ssh -N'` to find the PID of the tunnel. It will be the value in the second column. Once you have the PID for the SSH process, run `kill <PID>` to stop it.
-
-## Current Staging Instance
-
-The staging server (https://virtuoso.staging.simssa.ca) was setup according to the instructions bellow. For information on the server itself, see the DDMAL internal Wiki. 
 
 ## Set up docker
 
@@ -186,7 +155,7 @@ Rather than adding each prefix by hand in Conductor, you can load the entire Lin
 ### 2. Sponger
 #### Optional: Sponge urls within the json-ld
 
-> **!Note: The current Virtuoso Staging instance doesn't Sponge external information. This documentation is here in case we decide to do it in the future.**
+> **!Note: The current Virtuoso production instance doesn't Sponge external information. This documentation is here in case we decide to do it in the future.**
 
 > This is for retrieving external RDF data that can be reached from the loaded JSON-LD (ie. Wikidata RDF). After discussing with Ich, this might or might not be what we want. 
 
@@ -275,7 +244,9 @@ sudo chmod -R g+rw /srv/virtuoso/my_virtdb/data/
 
 ## `virtuoso.ini` Configurations
 
-Below is a complete list of modifications made to the default `virtuoso.ini` file on the **production** server. Staging is using default settings as of 18 June 2025 (with the exception of the `DirsAllowed` change). Referenced documentation was found on [this page](https://docs.openlinksw.com/virtuoso/ch-server/). However, it appears to be significantly out of date. The default `virtuoso.ini` file is much smaller in the documentation than the default that was on production. Some of the parameters have been changed or removed and many of the default values are different.
+The table below documents the `virtuoso.ini` parameters that were tuned on the **old Arbutus production server**, with the rationale for each. **The current (new) production server has only the memory settings (`NumberOfBuffers` / `MaxDirtyBuffers`) modified from the defaults.** Treat the rest of the table as reference/suggestions carried over from the old server — check them against the live `virtuoso.ini` before assuming they are in effect.
+
+Referenced documentation was found on [this page](https://docs.openlinksw.com/virtuoso/ch-server/). However, it appears to be significantly out of date: the default `virtuoso.ini` in the docs is much smaller than the default that shipped on the old server, some parameters have been changed or removed, and many default values differ.
 
 | Parameter | Default Value | New Value | Reason |
 | --------- | ------------- | --------- | ------ |
