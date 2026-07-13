@@ -63,9 +63,9 @@ Natural-language querying runs on SESEMMI, which grounds its SPARQL generation o
 
 See [[NL2SPARQL Overview]] for how these fit together, and [[NLQ2SPARQL Design Rationale]] for the conventions the ontology chunk must follow (e.g. how object placeholders vs. class references are written).
 
-# 10. Create and validate sample queries relating to the new subgraph
+# 10. Add and validate benchmark queries for the new subgraph
 
-For further testing, it is important to update [[Sample LinkedMusic Queries]] with queries for the newly added subgraph addressing all four challenges.
+The canonical, maintained benchmark queries live in SESEMMI's `llm-service/app/graph/examples.py` — added in [Step 9](#9-update-the-sesemmi-ontology-context). Cover the [four challenges](https://github.com/DDMAL/linkedmusic-datalake/wiki/Sample-LinkedMusic-Queries#the-four-challenge-taxonomy) for the new subgraph there, and validate each against the production endpoint before committing. If the new dataset enables a query that showcases something the existing examples don't — especially a cross-database join — also add it to the curated [[Sample LinkedMusic Queries]] page.
 
 # 11. Update the [[Project Status]] page to reflect the addition of the new dataset
 
