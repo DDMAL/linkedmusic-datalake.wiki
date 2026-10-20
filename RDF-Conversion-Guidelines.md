@@ -1,6 +1,6 @@
 # RDF Conversion Guidelines
 
-How we model reconciled data as RDF and choose Wikidata properties for it. These are the *concepts and constraints*; for the mechanics of the conversion tool, see the repo pointers below.
+How we preserve source meanings in RDF and add reviewed Wikidata alignments. These are the *concepts and constraints*; for the mechanics of each converter, see the repository pointers below. Policy updated 20 October 2026; individual converters may still have documented fidelity gaps.
 
 *For database-specific documentation, see the `doc/` folder inside each subproject's directory in the [repository](https://github.com/DDMAL/linkedmusic-datalake).*
 
@@ -12,13 +12,13 @@ LinkedMusic uses RDF to build a unified data lake from originally disparate musi
 
 ## Modeling constraints (the rules we always follow)
 
-- Subjects are **always** URIs from the source database — never Wikidata URIs or strings.
-- **No** blank nodes, statements-about-statements, or point-in-time structures.
-- **No** qualifiers.
+- Source entities retain their source URIs. Named relationship observations and schema terms may use documented, stable LinkedMusic IRIs.
+- Prefer named nodes over anonymous blank nodes when a relationship needs dates, attributes, credit text, or provenance.
+- Preserve supplied qualifiers on the relationship they describe. Do not drop them or attach them to an entity merely to flatten the graph.
 - If a property points to another entity in the dataset, point to *that entity's URI*, never to its QID.
-- A "backwards" property direction is fine, as long as the subject is a URI.
+- Define each predicate's direction explicitly. An inverse source representation must still produce the predicate's documented subject/object order.
 - For values that exist in multiple languages, specify the language when possible.
-- Always store the **most specific** information available; you can query the rest.
+- Preserve the **most specific source-supported** information available; broader assertions must not replace it.
   - This is Wikidata's philosophy. A consequence is that there may be no ideal property mapping when you only have less-specific information.
   - E.g. if you have both the city and the venue where a Session took place, store only the venue — you can query the city from the venue. There are clear properties linking a Session to its venue (`P276`) and a venue to its city (`P131`), but no obvious property linking a Session directly to its city.
 
@@ -38,10 +38,10 @@ LinkedMusic uses RDF to build a unified data lake from originally disparate musi
 - Respect domain and range.
 - For dates/coordinates/etc., use the same data types as Wikidata.
 
-**Rule of thumb: rely on how a property is *used*, not how it is *defined*.** Definitions are often too vague to disambiguate but usage is decisive.
+Read authoritative definitions, endpoint types, and direction first; use examples to check the intended interpretation. Examples elsewhere are not evidence that a role exists in the current source record. When a broad Wikidata mapping loses a distinction, retain the source predicate or mint a documented LinkedMusic predicate tied to a stable source type identifier.
 
-- *Example:* to relate a piece of software to the person who designed it, you might hesitate between `creator (P170)` and `designed by (P287)`. Their definitions don't settle it, but `creator (P170)` is the predicate Wikidata uses between `Linus Torvalds (Q34253)` and `Linux (Q388)`, so use `P170`.
-- *Example:* to relate a jazz artist to their work, is the artist a performer or a composer? The relation between Charlie Parker and *Anthropology* is modeled with **both** `composer (P86)` and `performer (P175)` — so use both.
+- *Example:* a source recording-engineer credit supports that role, not a performer or composer assertion.
+- *Example:* a generic CKG related-person link remains role-unspecified, even when other databases describe that person as a composer.
 
 > The repo's [`prop_cli.py`](https://github.com/DDMAL/linkedmusic-datalake/blob/main/shared/prop_cli.py) makes this "look at real usage" workflow fast without leaving your editor. See [`shared/rdf_conversion/rdf_property_mapping_guide.md`](https://github.com/DDMAL/linkedmusic-datalake/blob/main/shared/rdf_conversion/rdf_property_mapping_guide.md) for how to use it.
 
@@ -56,7 +56,7 @@ Reconciled CSV files don't give a good view of the data schema. Before convertin
 
 ### 2. Detect relationship attributes
 
-Some CSV columns describe not a single entity but the *relationship* between two or more entities — these are *relationship attributes*. For example, a track can appear on an album at a specific position, and that position is a relationship attribute. Relationship attributes may need special handling during conversion. (Because we do not use qualifiers or blank nodes, they are typically dropped or attached to one of the entities.)
+Some CSV columns describe the *relationship* between entities. A track's position on an album, an engineering credit's dates, and an assistant attribute belong to that relationship. Retain them on a named relationship observation when a direct triple cannot carry them. Preserve partial dates and interval endpoints without inventing precision.
 
 ### 3. Namespaces and URIs
 
@@ -77,7 +77,8 @@ Property reconciliation is the major part of RDF conversion. To keep it consiste
 2. **Verify domain and range**: a valid match should have the local domain/range as a **subset of** or an **exact match** to the Wikidata domain/range.
 3. **Object vs. data properties**: check whether both the local and the Wikidata property are object or data properties, and convert accordingly.
    - Object properties point to another entity; data properties store literals (e.g. a person's name).
-4. **Select or create**: if no suitable property exists, either add a new property to Wikidata or use an alternative (the latter is not currently done — we use Wikidata properties exclusively; see [Considered but not currently done](#considered-but-not-currently-done)).
+4. **Select or retain**: reuse a source predicate or an established RDF term only when its meaning and direction fit. Otherwise mint a documented LinkedMusic term tied to the stable source relationship ID. MusicBrainz JSON type IDs are not themselves an official RDF vocabulary.
+5. **Add reviewed alignments**: `rdfs:subPropertyOf` is appropriate only when the narrower relation entails the broader relation in the same subject/object direction. Do not declare a specific role equivalent to a generic contributor. Keep base data, schema/alignment graphs, and any materialized broader assertions distinct.
 
 A note on `rdfs:label`:
 
@@ -88,7 +89,9 @@ A note on `rdfs:label`:
 
 When an entity itself has been reconciled to Wikidata, use `P2888` (exact match) to link it to its Wikidata item.
 
-### 6. Advanced modeling (why we flatten)
+Identifier agreement is not an independent verification of identity. Do not automatically turn P2888 links into `owl:sameAs`, transitive links, or inverse-functional identity rules.
+
+### 6. Relationships with additional evidence
 
 Some sources (e.g. RISM) embed detail in blank nodes when extra data needs to hang off a relationship. Example:
 
@@ -104,14 +107,16 @@ Some sources (e.g. RISM) embed detail in blank nodes when extra data needs to ha
     ] .
 ```
 
-Here `ns1:hasRole` modifies the relationship rather than being a direct attribute of the source. Because **we do not use blank nodes or other advanced modeling**, such structures are flattened during conversion (e.g. modeling the role as a standalone property on an intermediate node, or dropping the qualifier).
+Here `ns1:hasRole` describes the relationship. A direct role predicate can make querying simpler, while a stable named observation retains qualifiers, dates, and provenance. Some existing converters still flatten or omit these details; document that as conversion loss rather than a requirement of this policy. The RISM identifier fix does not remodel all RISM relationships.
 
 ### 7. Documentation and audit trail
 
 Keep clear documentation of all property-mapping decisions:
 
-1. **Property mappings**: a table mapping local property names to Wikidata P-IDs.
+1. **Property mappings**: source type ID/name, retained predicate, definition/source link, endpoint types, direction, and any broader alignment. Include examples of supported and unsupported interpretations.
 2. **Decision notes**: for each manual or ambiguous reconciliation, record the local value/structure, the candidate matches and rationale, and the final choice.
+3. **Evidence classification**: distinguish source limitations, conversion loss, conversion error, and reconciliation error. Preserve questionable source values; source enrichment and guessed corrections are separate work.
+4. **Schema descriptions**: maintain `rdfs:label`, `rdfs:comment`, and source references alongside mappings. Comments do not reconstruct lost roles or activate inference. SESEMMI must explicitly ingest relevant definitions later; loading them into Virtuoso alone does not update application context.
 
 ## Converting with `rdfconv` (the tool)
 
@@ -122,15 +127,12 @@ The TOML syntax and how to run the converter are documented in the repo (mechani
 - [`shared/rdf_conversion/rdf_config_syntax.md`](https://github.com/DDMAL/linkedmusic-datalake/blob/main/shared/rdf_conversion/rdf_config_syntax.md) — config file syntax and structure.
 - [`shared/rdf_conversion/using_rdfconv_script.md`](https://github.com/DDMAL/linkedmusic-datalake/blob/main/shared/rdf_conversion/using_rdfconv_script.md) — prerequisites and how to run a conversion.
 
-## Considered but not currently done
+## Source vocabularies and documented local terms
 
-We currently use **Wikidata entities and properties exclusively**. The following were considered and are recorded here so the reasoning isn't lost:
+Wikidata provides shared identifiers and useful broader properties, but it is not the only vocabulary used. CKG retains CTO relationship predicates, and the [MusicBrainz contributor pilot](https://github.com/DDMAL/linkedmusic-datalake/blob/main/musicbrainz/doc/relationship_preservation.md) preserves source role types with documented LinkedMusic predicates.
 
-- **Leveraging [Wikidata:WikiProject Music](https://www.wikidata.org/wiki/Wikidata:WikiProject_Music)** as a reference for commonly-used music properties, modeling best practices, and existing mappings.
-- **Reconciling against other schemas/ontologies** when Wikidata lacks a suitable class or property. If we ever go beyond Wikidata, the intended priority order (highest to lowest) is:
-  1. **Wikidata**
-  2. **Music Ontology** (music-specific concepts, e.g. `mo:Record`)
-  3. **Schema.org** (widely adopted web metadata)
-  4. **Dublin Core** (general-purpose creative works, e.g. `dc:title`, `dc:creator`)
+- Consult [Wikidata:WikiProject Music](https://www.wikidata.org/wiki/Wikidata:WikiProject_Music), Music Ontology, Schema.org, and Dublin Core when a precise established term fits.
+- Preserve supplied roles and temporal distinctions ahead of vocabulary uniformity. CKG's generic related-person predicate does not establish composition or performance. Archive/catalogue creation, work creation, performance dates, and relationship dates are different facts.
+- Use a bounded, independently checked query experiment before enabling inference or materializing broader assertions. No global production reasoning is required by this policy.
 
-  When several schemas can represent the same concept, choose the one most common in the target ecosystem or the one that best fits our query patterns.
+When several schemas represent the same concept faithfully, prefer the term best documented and supported by the target query ecosystem.
