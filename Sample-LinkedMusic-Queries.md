@@ -2,6 +2,12 @@
 
 A small, curated set of example SPARQL queries showing what the data lake can do — from single-database lookups to cross-database questions no individual source could answer. This is a sample, not the full benchmark set; see [Where the full benchmark set lives](#where-the-full-benchmark-set-lives).
 
+The independent datalake evaluation is separate from SESEMMI's examples: it
+contains 14 competency query controls, a source-fidelity protocol and a planned
+reconciliation review. See [[Preservation and Evaluation]] for results and
+candidate-model compatibility. These production-oriented examples were not
+rerun during the 29 October documentation refresh.
+
 ## What is SPARQL?
 
 [SPARQL Protocol and RDF Query Language (SPARQL)](https://en.wikipedia.org/wiki/SPARQL) is the standard RDF query language developed by the W3C; it retrieves and combines information across RDF sources and is supported by both Wikidata and Virtuoso. See the [official documentation](https://www.w3.org/TR/sparql11-query/) for the full language.

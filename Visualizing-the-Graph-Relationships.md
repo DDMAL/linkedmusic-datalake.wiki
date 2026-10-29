@@ -179,7 +179,7 @@ WHERE {
 ```
 
 ## 2. Remove Language Labels From the TTL file
-Open the TTL from [Step 1](#1-find-the-general-relationships-between-entities) into the text editor of your choice.
+Open the TTL from [Step 1](#1-find-the-general-relationships-between-entities-the-ontology) into the text editor of your choice.
 
 Replace all instances of `@en` with nothing. 
 

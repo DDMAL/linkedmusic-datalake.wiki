@@ -1,6 +1,6 @@
 # RDF Conversion Guidelines
 
-How we preserve source meanings in RDF and add reviewed Wikidata alignments. These are the *concepts and constraints*; for the mechanics of each converter, see the repository pointers below. Policy updated 20 October 2026; individual converters may still have documented fidelity gaps.
+How we preserve source meanings in RDF and add reviewed Wikidata alignments. These are the *concepts and constraints*; for the mechanics of each converter, see the repository pointers below. Updated 29 October 2026 to reflect the local preservation contracts. Individual converters still have documented fidelity gaps; [[Preservation and Evaluation]] distinguishes implemented code from deployed data.
 
 *For database-specific documentation, see the `doc/` folder inside each subproject's directory in the [repository](https://github.com/DDMAL/linkedmusic-datalake).*
 
@@ -15,7 +15,7 @@ LinkedMusic uses RDF to build a unified data lake from originally disparate musi
 - Source entities retain their source URIs. Named relationship observations and schema terms may use documented, stable LinkedMusic IRIs.
 - Prefer named nodes over anonymous blank nodes when a relationship needs dates, attributes, credit text, or provenance.
 - Preserve supplied qualifiers on the relationship they describe. Do not drop them or attach them to an entity merely to flatten the graph.
-- If a property points to another entity in the dataset, point to *that entity's URI*, never to its QID.
+- Preserve source entity relationships and attach matches to the source nodes. Some reconciled descriptive fields directly contain QIDs; support both documented forms in queries without globally replacing source nodes.
 - Define each predicate's direction explicitly. An inverse source representation must still produce the predicate's documented subject/object order.
 - For values that exist in multiple languages, specify the language when possible.
 - Preserve the **most specific source-supported** information available; broader assertions must not replace it.
@@ -34,9 +34,9 @@ LinkedMusic uses RDF to build a unified data lake from originally disparate musi
 
 - Not everything is a Wikidata property.
 - Direction matters.
-- Use the most precise/specific property, unless it is rarely used.
+- Use the most precise source-supported property; low usage alone does not justify discarding a distinction.
 - Respect domain and range.
-- For dates/coordinates/etc., use the same data types as Wikidata.
+- For dates/coordinates/etc., retain source precision and uncertainty with an appropriate datatype and evidence model. Do not invent month/day values for a supplied year or discard interval endpoints to fit a property.
 
 Read authoritative definitions, endpoint types, and direction first; use examples to check the intended interpretation. Examples elsewhere are not evidence that a role exists in the current source record. When a broad Wikidata mapping loses a distinction, retain the source predicate or mint a documented LinkedMusic predicate tied to a stable source type identifier.
 
@@ -62,12 +62,20 @@ Some CSV columns describe the *relationship* between entities. A track's positio
 
 When converting reconciled Q-IDs to URIs:
 
-- **`wd:` (entity prefix) must point to `http://www.wikidata.org/entity/`.
+- **`wd:` (entity prefix) must point to `http://www.wikidata.org/entity/`.**
   - Use `wd:Q482994`, not `wd:https://www.wikidata.org/wiki/Q482994`
-- **`wdt:` (direct property prefix) must point to `http://www.wikidata.org/prop/direct/`.
+- **`wdt:` (direct property prefix) must point to `http://www.wikidata.org/prop/direct/`.**
   - Use `wdt:P175`, not `wdt:https://www.wikidata.org/wiki/Property:P175`
 
 **Do not mix** HTTP vs. HTTPS or `/entity/` vs. `/wiki/` in these prefixes — inconsistent URIs will not resolve against the Wikidata SPARQL endpoint. See [[List of Prefixes for SPARQL Queries]] for the full set of prefixes loaded in our store.
+
+Normalize only complete identifiers allowed by the converter's input contract.
+Text containing `Q42`, an ambiguous list or an unrelated URL is not a Wikidata
+match. In the shared CSV converter, explicit `datatype`/`lang` declarations keep
+ID-like names literal and configured prefixes protect local keys. Its existing
+missing-value tokens still apply before RDF term conversion. DIAMM and
+MusicBrainz auxiliary exports use a narrower bare-QID contract. Consult each
+contract before changing an export or regenerating stored RDF.
 
 ### 4. Reconcile properties (P-items)
 
@@ -90,6 +98,11 @@ A note on `rdfs:label`:
 When an entity itself has been reconciled to Wikidata, use `P2888` (exact match) to link it to its Wikidata item.
 
 Identifier agreement is not an independent verification of identity. Do not automatically turn P2888 links into `owl:sameAs`, transitive links, or inverse-functional identity rules.
+
+P2888 also links some datasets to non-Wikidata identifiers, such as Cantus Index.
+Restrict QID joins to the complete canonical namespace, preserve competing
+targets, and keep graph/source-node evidence. See [[Cross-Database Queries]] and
+the repository's `evaluation/identifier_review.md` for tested patterns.
 
 ### 6. Relationships with additional evidence
 
@@ -117,6 +130,7 @@ Keep clear documentation of all property-mapping decisions:
 2. **Decision notes**: for each manual or ambiguous reconciliation, record the local value/structure, the candidate matches and rationale, and the final choice.
 3. **Evidence classification**: distinguish source limitations, conversion loss, conversion error, and reconciliation error. Preserve questionable source values; source enrichment and guessed corrections are separate work.
 4. **Schema descriptions**: maintain `rdfs:label`, `rdfs:comment`, and source references alongside mappings. Comments do not reconstruct lost roles or activate inference. SESEMMI must explicitly ingest relevant definitions later; loading them into Virtuoso alone does not update application context.
+5. **Validation and deployment**: run `poetry run python scripts/check_offline.py` from the repository root, then validate candidate outputs against matching source snapshots before staging. Keep fixture results, historical findings and deployed counts distinct. Follow [[Preservation and Evaluation]] for current status and [[Importing and Updating Data on Virtuoso]] for loading mechanics.
 
 ## Converting with `rdfconv` (the tool)
 

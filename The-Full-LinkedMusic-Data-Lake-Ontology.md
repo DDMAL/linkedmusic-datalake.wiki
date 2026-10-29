@@ -1,5 +1,12 @@
 (Updated 22 June 2026)
 
+This is a historical graph summary. The October candidate models add specific
+MusicBrainz roles/observations, APSearch interval evidence and DIAMM text/date/
+identifier evidence; these have not been deployed by the preservation work.
+See [[Preservation and Evaluation]] for their contracts and query compatibility.
+Regenerate this visual and ontology summary after validated deployment; editing
+the diagram alone would not establish what the live graph contains.
+
 # Graph Visual
 ![full-ontology](https://github.com/user-attachments/assets/249d1d7f-3c53-4eaa-bee6-edc4d2e335a0)
 

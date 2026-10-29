@@ -8,6 +8,12 @@ Codes like `E5320` are NFDI4Culture resource identifiers: every CKG feed — and
 
 ## The three feeds at a glance
 
+Counts in this page describe the historical ingestion, not new measurements.
+The 20 October APSearch repair adds creation-period evidence and both year
+bounds; its regenerated triple count is unknown until the stored snapshot is
+available. See [[Preservation and Evaluation]] for implementation and deployment
+status. The three converter/configuration copies remain identical.
+
 | | musiconn.performance (`E5320`) | Detmolder Hoftheater (`E5305`) | APSearch (`E6304`) |
 |---|---|---|---|
 | CKG dump | 537 MB / ~3.0M triples | 5 MB / ~31k triples | 23 MB / ~129k triples |
@@ -64,9 +70,17 @@ SELECT ?id ?qid WHERE {
 | GeoNames | `P1566` | Places (Detmold only) |
 | AAT | `P1014` | Record-type classifier resolution |
 
-This approach is **deterministic** (every match is a Wikidata statement, not a similarity ranking — reproducible on re-run), **batchable** (the full musiconn crosswalk takes minutes against the public endpoint; the other feeds take seconds), and **automatable** (re-running on a future CKG update costs only the script runtime, no human pass).
+This approach matches explicit identifier statements rather than similarity
+rankings. Reproducibility requires retaining the queried source version,
+responses and crosswalk: live Wikidata can change. Identifier agreement still
+requires review where sources conflict or refer to different entity levels.
 
-Coverage on distinct authority IDs: **musiconn 61.9%** (GND 11,879/19,196; VIAF 8,719/14,108), **Detmold 95.4%** (580/608). Two notes on interpretation. First, the 62% on musiconn is a property of the data, not a pipeline limitation: the residue is genuinely absent from Wikidata — small ensembles, obscure venues, minor 19th-century composers that have GND/VIAF records but no Wikidata item. Second, weighted by *links* rather than distinct IDs the rate is higher, because popular composers reconcile better than minor venues: person 79%, location 54%, organization 48%.
+Historical coverage on distinct authority IDs was **musiconn 61.9%** (GND
+11,879/19,196; VIAF 8,719/14,108) and **Detmold 95.4%** (580/608). Link-weighted
+musiconn rates were person 79%, location 54% and organization 48%. These are
+reported linkage rates, not independently measured correctness. A missing
+lookup result does not prove that the entity is absent from Wikidata: identifier
+coverage, rank, endpoint behavior and source-model differences can affect it.
 
 ### Residue pipeline
 
@@ -74,25 +88,32 @@ For the residue (38% of musiconn distinct IDs, 5% of Detmold's; APSearch has no 
 
 1. **GND/VIAF → lobid.org.** Preferred names from the lobid JSON API. The VIAF API was defunct at ingestion time, so VIAF names come through lobid's `sameAs` index (lobid indexes VIAF URIs on the GND records that link them); as a side-effect, a VIAF URI whose GND twin is already in the crosswalk resolves to the same QID with no human pass.
 2. **VIAF → MusicBrainz URL lookup.** MusicBrainz cross-links VIAF on its artists, labels, and places — this catches the well-known musicians lobid misses.
-3. **Targeted Wikidata `haswbstatement` search.** CirrusSearch indexes property statements regardless of statement rank, so it catches items the bulk SPARQL pattern misses. It recovered ~1% of the residue — consistent with the claim that the remainder is genuinely off Wikidata.
-4. **OpenRefine name reconciliation** for what is left, with a human reviewing candidate QIDs. Throughout, ID matching takes priority over name matching on conflict: names are namesake-prone for niche German data (two 19th-century theatre managers can share a surname); IDs are structurally certain.
+3. **Targeted Wikidata `haswbstatement` search.** The historical follow-up recovered about 1% of the residue missed by the bulk query. Unreturned entities remain unresolved; the lookup does not prove absence.
+4. **OpenRefine name reconciliation** for what is left, with a human reviewing candidate QIDs. The ingestion gave ID matches precedence over name matches. Record conflicting candidates for independent review; an exact identifier string does not by itself verify identity.
 
 The OpenRefine project for musiconn and Detmold is shared (one project, both feeds) because their residue overlaps heavily — the same minor 19th-century musicians and theatres.
 
 ### Faithfulness: the residue is kept, not dropped
 
-A GND person who is not on Wikidata still becomes a first-class node in the graph:
+A GND person with no resolved Wikidata match still becomes a node in the graph:
 
 ```turtle
 <https://d-nb.info/gnd/119438932>
     rdf:type    lmckg:Person ;
     rdfs:label  "Heinrich Möller" .
-    # no wdt:P2888 — this person is not in Wikidata
+    # no wdt:P2888 — no Wikidata match was resolved
 ```
 
-The node has a stable IRI (the GND URI), a local class, and a preferred name from the residue fetch. It is queryable and it joins on its authority URI. The only thing it lacks is the Wikidata bridge — because Wikidata has no corresponding item.
+The node has a stable IRI (the GND URI), a local class and a preferred name from
+the residue fetch. It remains queryable and joins on its authority URI without
+a resolved Wikidata bridge.
 
-We also do not invent data the source does not have. The musiconn slice flattens performer/composer/conductor roles into a single "has related person" predicate, and we keep the predicate honest about what the source says (see *Role-agnostic relations* below). APSearch's date intervals are January-1 placeholders, not authored ranges, so we coerce them to `xsd:gYear` rather than asserting end-times the source did not author.
+We preserve the distinctions supplied by the source. Generic musiconn person
+links remain role-unspecified (see *Role-agnostic relations* below). APSearch's
+January-1 components do not establish day precision, but different endpoint
+years are supplied evidence. The repaired converter retains the original CTO
+assertion and paired `xsd:gYear` bounds on a named observation. Discarding the
+end year was conversion loss, repaired on 20 October.
 
 ## The local ontology and the `wdt:P2888` pivot
 
@@ -111,7 +132,11 @@ lmckg:Collection
 
 These local classes are not a competing taxonomy — every record also carries `wdt:P31` to a real Wikidata class — they are a query-side affordance: "give me all performance events" can filter `?r rdf:type lmckg:Event` directly against the Virtuoso store, without joining through `wdt:P31` or federating to Wikidata.
 
-Where a CKG predicate has a faithful Wikidata equivalent, it is remapped: temporal coverage → `wdt:P585`, creation period → `wdt:P571`, part-of → `wdt:P361`, publisher → `wdt:P123`, license → `wdt:P275`, content URL → `wdt:P953`.
+Existing mappings include temporal coverage → `wdt:P585`, part-of → `wdt:P361`,
+publisher → `wdt:P123`, license → `wdt:P275` and content URL → `wdt:P953`.
+Creation-period handling is feed-specific. APSearch now retains the CTO term
+and full period evidence; `wdt:P571` is only a supported start-year projection.
+The per-feed data-model contracts describe what each date means.
 
 ### Why the pivot pattern, not direct replacement
 
@@ -127,7 +152,7 @@ We chose Option B for four reasons:
 1. **Faithfulness.** Option A asserts that *the Wikidata item* was the related person on this record. Option B asserts that *the GND entity* was — and separately that the GND entity corresponds to Q255. If Wikidata later merges or corrects Q255, the relation triple is unaffected: the pivot is a claim about identity, not about content.
 2. **Residue uniformity.** A node with no Wikidata match cannot be Option-A-reconciled. Option B treats reconciled and unreconciled nodes the same: both have a local class and a label; the reconciled one additionally has a `P2888`. Queries scoping to "reconciled only" filter on `?n wdt:P2888 ?qid`; queries wanting everything ignore the pivot.
 3. **Dedup falls out for free.** Records that reference the same person via separate bnodes all link to the same authority URI; the QID is asserted once, on that node.
-4. **It is the existing LinkedMusic shape.** Other subprojects (MusicBrainz, DIAMM) already use the "authority-URI node + `wdt:P2888` → QID" pattern, so the data lake presents one consistent pattern.
+4. **It is a supported LinkedMusic shape.** MusicBrainz and DIAMM also retain source nodes with P2888 matches. Other fields can directly target QIDs; [[Cross-Database Queries]] documents both forms and preserves their evidence.
 
 The cost is one extra triple per reconciled node — ~14,756 across the three feeds, under 1% overhead.
 
@@ -153,7 +178,7 @@ We keep the CKG backbone predicates verbatim (`cto:CTO_0001009` has related pers
 
 - **Source.** musiconn.performance, hosted by SLUB Dresden — a German concert-performance database covering several centuries of programmes.
 - **Scale.** 106,169 records (65,359 events, 40,810 works), four relational backbones (person/organization/place/collection), GND + VIAF authorities.
-- **Reconciliation.** 61.9% of distinct authority IDs; re-weighted by links: person 79%, location 54%, organization 48%. The residue was verified absent from Wikidata via the targeted ID-lookup pass.
+- **Reconciliation.** Historical coverage: 61.9% of distinct authority IDs; re-weighted by links: person 79%, location 54%, organization 48%. The targeted ID-lookup pass left unresolved entities; it did not establish their absence from Wikidata.
 - **Dates.** Uniform `YYYY-MM-DD` performance dates → `wdt:P585` as `xsd:date`.
 
 ### Detmold (`E5305`)
@@ -162,21 +187,32 @@ We keep the CKG backbone predicates verbatim (`cto:CTO_0001009` has related pers
 - **Scale.** 1,694 records (all works, no events), collapsing to 570 distinct persons and 38 distinct places.
 - **Reconciliation.** 95.4% (persons 95.8%, places 89.5%). Two places needed manual same-as additions — Zürich (`Q72`) and Hannover (`Q1715`) — because the source uses the GeoNames *populated-place* ID while Wikidata's `P1566` statement on those city items carries the *administrative-level* ID, so the bulk SPARQL returns nothing. Both were verified by inspecting GeoNames and Wikidata directly.
 - **Typing.** No AAT classifier; every record gets the `Q838948` (work of art) fallback.
-- **Dates.** `schema:DateTime` intervals; precision derived from span (`xsd:date` for same-day, `xsd:gYearMonth` for a full month, `xsd:gYear` for a full year) → `wdt:P571`.
+- **Dates.** Source `CTO_0001073` creation periods use the existing mixed-precision P571 conversion (`xsd:date`, `xsd:gYearMonth`, `xsd:gYear`). They do not independently establish a performance or composition date. The APSearch repair does not change Detmold's conversion; see `ckg-detmold/doc/data-model.md` for its limits.
 
 ### APSearch (`E6304`)
 
-- **Source.** Arab Phonogram Search — an aggregator for Arabic phonogram recordings (audio/image/video/text), published by the Berlin-Brandenburg Academy of Sciences and Humanities (BBAW); the content itself is hosted at ELAR (Endangered Languages Archive).
+- **Source.** The inspected E6304 feed contains about 98.9% ELAR endangered-language documentation and 1.1% Staatliche Museen zu Berlin objects, with BBAW as publisher. Its title or media type does not establish Arabic language, vocals or a field-recording context for every item.
 - **Scale.** 6,271 records (all works), no relational backbone — no person/place/organization relations and zero authority IDs in the CKG slice (depositors, speakers, and linguistic/geographic context live upstream in ELAR, which is access-walled). Reconciliation is therefore fully deterministic — media-class typing, AAT classifiers, license/publisher pivots — with no OpenRefine pass.
 - **Content URLs.** 3,783 records carry a `wdt:P953` URL (3,711 ELAR handles + 72 Staatliche Museen zu Berlin asset URLs). These sit on a `schema:associatedMedia` blank node in the source; preprocessing joins the chain and the converter emits `<record> wdt:P953 <url>` directly.
-- **Dates.** All intervals are January-1 placeholders → `xsd:gYear` of the start year; the unauthored end-years of multi-year ranges are deliberately discarded.
+- **Dates.** The historical profile recorded 4,214 values, including 128 multi-year ranges. The repaired converter retains the original assertion, paired year bounds, parse status and review flags. Supported ordered periods additionally project their start year to P571. Malformed/reversed values retain evidence without that projection; `9009` is retained and flagged. Use paired bounds for overlap queries. See `ckg-apsearch/doc/creation-period-preservation.md` and its query.
 - **Licenses/publisher.** Three `wdt:P2888` pivots: CC BY 4.0 (`Q20007257`), CC BY-SA 4.0 (`Q18199165`), and BBAW (`Q219989`). The majority license URI, `www.elararchive.org/legal` (5,617 records), is ELAR's custom access terms and has no Wikidata item — it is kept as residue rather than force-matched.
 
 ## Verification
 
-Every feed's output is validated on conversion: it must contain zero blank nodes, parse cleanly through `rdflib`, and match the triple and pivot counts recorded in its `doc/data-model.md`. The converter also fails loud on any predicate it does not recognise, so a future CKG dump that introduces new vocabulary surfaces immediately instead of dropping triples silently.
+For each chosen snapshot, check that output parses, contains zero blank nodes
+and preserves expected source entities, relations and reconciliation targets.
+Compare counts to that snapshot, not fixed historical totals. APSearch also
+writes a creation-period audit with counts, review flags and file hashes.
+The converter reports and drops unknown predicates; it does not stop on every
+unmapped term. Inspect its summary and trace those omissions before accepting
+output. Run the offline checks from [[Preservation and Evaluation]] before
+staging a regenerated graph.
 
-The combined CKG contribution to the LinkedMusic Virtuoso instance is **~1.65M Turtle triples** across three named graphs — all stable IRIs, all bridged to Wikidata via `wdt:P2888` wherever Wikidata has a corresponding item, all queryable through the same SPARQL endpoint as the rest of the data lake.
+The historical combined CKG output was **~1.65M Turtle triples** across three
+named graphs, with P2888 links where the pipeline resolved matches. This is not
+a current production measurement. APSearch's repaired output has not been
+regenerated from the stored dump or deployed by this work; musiconn and Detmold
+retain their existing conversion behavior.
 
 ## Glossary
 

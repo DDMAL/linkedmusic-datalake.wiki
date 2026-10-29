@@ -1,3 +1,11 @@
+# Historical deployed graph summaries
+
+The diagrams and schema excerpts below predate the October preservation
+repairs. See [[Preservation and Evaluation]] for the candidate MusicBrainz,
+APSearch and DIAMM representations, query changes and deferred deployment.
+These summaries must be regenerated from the deployed revision before being
+used to document those changes.
+
 # Table of Contents
 - [DIAMM](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#diamm)
 - [The Session](https://github.com/DDMAL/linkedmusic-datalake/wiki/LinkedMusic-Ontology-Separated-by-Subgraph/#the-session)

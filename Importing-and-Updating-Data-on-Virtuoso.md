@@ -8,6 +8,23 @@ This document shows how to use the bulk loader to:
 
 It also contains information on updating/reuploading RDF files into Virtuoso.
 
+## Preservation repairs: before loading
+
+The October converter repairs documented in [[Preservation and Evaluation]]
+have not regenerated stored data or updated production. First obtain the matching
+snapshots, retain input/output hashes and conversion versions, validate separate
+candidate outputs, and review them in staging with a rollback backup available.
+Use the dataset contracts and `LINKEDMUSIC-HANDOFF.md` deployment checklist.
+
+MusicBrainz's role model needs the matching schema in a separately selected
+graph; APSearch needs paired period checks; DIAMM changes date/identifier term
+types and adds source evidence. Appending repaired triples can leave old generic
+roles, numeric identifiers or invalid date projections in place. A nonzero triple
+count alone is insufficient: compare source keys, exact RDF terms, relationships
+and independently verified query answers. Record the deployed revision and
+remeasure counts/diagrams after validation. Publishing code does not run this
+deployment procedure or synchronize SESEMMI context.
+
 ## Table of Contents:
 * [Overview](#Overview)
 * [Importing Data](#Importing-Data)
@@ -332,4 +349,4 @@ rsync -rtvz --chmod=Fa=r,ug+w -e ssh \
 # Future Work
 
 * There is a way to load `.csv` files instead of RDF directly. However, as of 4 June 2025, Liam has not investigated how to do this (see [#294](https://github.com/DDMAL/linkedmusic-datalake/issues/294) and [#319](https://github.com/DDMAL/linkedmusic-datalake/issues/319)).
-  * Previous work has been documented [here](https://github.com/DDMAL/linkedmusic-datalake/wiki/ISQL-%28Virtuoso%29#uploading-csv-data-to-virtuoso-with-isql)
+  * Previous work has been documented [here](https://github.com/DDMAL/linkedmusic-datalake/wiki/Uploading-CSV-Data-to-Virtuoso-with-ISQL)

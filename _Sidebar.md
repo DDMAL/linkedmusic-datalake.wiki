@@ -2,6 +2,7 @@
 
 * [[Home]]
 * [[Project Status & Roadmap|Project Status]]
+* [[Preservation and Evaluation]]
 
 ## Contributing a Dataset
 

@@ -1,11 +1,17 @@
 
 The following is a list of prefixes that can be used in SPARQL queries without needing to be explicitly defined. Virtuoso also has a list of standard RDF prefixes that aren't included in this list but that also don't need to be explicitly defined.
 
+This records the existing prefix setup; it was not rechecked against the server
+in the October documentation review. For reproducible queries, include explicit
+`PREFIX` declarations. New MusicBrainz relationship, CKG period and DIAMM evidence
+terms do not imply registered production prefixes or deployed graphs; see
+[[Preservation and Evaluation]] and the dataset contracts for their namespaces.
+
 One thing to keep in mind is that slashes (`/`) cannot be used with prefixes, so things like `diamm:archives/12` or `diamm/archives:12` are invalid.
 
 For TheSession, URIs for tunebooks are of the form `https://thesession.org/members/{user_id}/sets/{set_id}`, thus making prefixes unusable for this entity type. Likewise, UTSI's song URIs are query-string identifiers of the form `https://databases.lib.utk.edu/songdb/songdb.php?word=0&title=…` and cannot be abbreviated with a prefix.
 
-For instructions on how to add prefixes, see [this section](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide#1-add-the-name-space-prefix-to-facilitate-the-sparql-query) of the Virtuoso setup guide.
+For instructions on how to add prefixes, see [this section](https://github.com/DDMAL/linkedmusic-datalake/wiki/Virtuoso-Setup-Guide#1-add-namespace-prefixes-to-facilitate-sparql-queries) of the Virtuoso setup guide.
 
 ## Graph Names
 
@@ -66,7 +72,7 @@ LIMIT 100
 ### CKG: APSearch ###
 | Prefix | Value | Description |
 | --- | --- | --- |
-| `apr:` | <https://apsearch.org/record/> | Record (Arabic phonogram field recording) |
+| `apr:` | <https://apsearch.org/record/> | APSearch source record; language, vocals and recording context require source evidence |
 
 ### CKG: Detmolder Hoftheater ###
 | Prefix | Value | Description |

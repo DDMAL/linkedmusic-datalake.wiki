@@ -1,10 +1,20 @@
 # Current Pipeline for Adding a New Dataset
 
-The standard path for ingesting a new dataset is **fetch → reconcile → convert to RDF → load into Virtuoso**, followed by documentation and ontology updates. Some datasets diverge: larger or more complex sources need custom fetch/reconcile/convert methods, and RDF-native sources (e.g. the [[CKG feeds|CKG Ingestion]]) arrive already as RDF and skip the fetch, CSV, and OpenRefine steps entirely — for those, start at [Step 5](#5-import-the-rdf-files-to-virtuoso).
+The standard path is **fetch → reconcile → convert → validate → load into Virtuoso**,
+followed by documentation and ontology updates. Larger or more complex sources
+need custom methods. RDF-native sources such as the [[CKG feeds|CKG Ingestion]]
+still require preprocessing, crosswalks and conversion before loading; musiconn
+and Detmold also use OpenRefine for unresolved entities. Follow their pipeline
+instead of skipping directly to the loader.
 
 # 1. Retrieve a data dump of the target dataset
 
 Because each new target dataset is unique, retrieving a data dump may not be straightforward. Some datasets will offer data dumps on their website or in an easily accessible place (like GitHub), but others may require the use of a web scraper/crawler. It may be prudent to contact the administrators of the database to see if they are willing to help procure a data dump.
+
+Retain source snapshot dates, licences, checksums and retrieval details. Record
+unknown provenance as unknown; a new API response does not replace the historical
+snapshot that produced an existing graph. Use the repository's evaluation
+manifests and protocol described in [[Preservation and Evaluation]].
 
 # 2. Reformat the data dump as needed
 
@@ -34,6 +44,15 @@ Refer to [[RDF Conversion Guidelines]] for general notes, tips, and tricks.
 
 # 5. Import the RDF files to Virtuoso
 
+Before loading, run `poetry run python scripts/check_offline.py` from the
+repository root and compare a separate candidate conversion with its matching
+source/export snapshot. Check identifiers, labels, source relationships, roles,
+qualifiers and date precision using independently specified expected answers.
+Synthetic tests validate code behavior; they do not establish full-dump fidelity.
+Stage changed models, back up the existing graph and record the conversion/schema
+revision before production replacement. Follow dataset-specific regeneration
+contracts; appending can retain assertions that the repair was meant to remove.
+
 Refer to [[Importing and Updating Data on Virtuoso]] for a step by step guide on importing and updating data on Virtuoso.
 
 # 6. Generate a visual of the new subgraph ontology
@@ -42,7 +61,11 @@ Refer to [[Visualizing the Graph Relationships]] for a step by step guide on how
 
 # 7. Review the visual, perform test SPARQL queries, update as needed
 
-In order to ensure the ontology makes sense, it is important to carefully review the graph visual and RDF property mappings for consistency and clarity. Because one goal is to standardize the ontology, make sure each new subgraph's ontology follows the mappings laid out by previous subgraph mappings when possible.
+Review the graph visual and property mappings against source definitions,
+endpoint types, direction and qualifiers. Reuse existing mappings when their
+meanings fit; preserve a source distinction when a broader shared predicate
+would erase it. A visual alone cannot establish fidelity or reconciliation
+correctness. See [[RDF Conversion Guidelines]].
 
 Once finished, add the new subgraph visual to [[LinkedMusic Ontology Separated by Subgraph]].
 
@@ -65,7 +88,13 @@ See [[NL2SPARQL Overview]] for how these fit together, and [[NLQ2SPARQL Design R
 
 # 10. Add and validate benchmark queries for the new subgraph
 
-The canonical, maintained benchmark queries live in SESEMMI's `llm-service/app/graph/examples.py` — added in [Step 9](#9-update-the-sesemmi-ontology-context). Cover the [four challenges](https://github.com/DDMAL/linkedmusic-datalake/wiki/Sample-LinkedMusic-Queries#the-four-challenge-taxonomy) for the new subgraph there, and validate each against the production endpoint before committing. If the new dataset enables a query that showcases something the existing examples don't — especially a cross-database join — also add it to the curated [[Sample LinkedMusic Queries]] page.
+Maintain application few-shot examples in SESEMMI's
+`llm-service/app/graph/examples.py`, as in Step 9. The datalake's independent
+evaluation lives separately in `evaluation/`: define the question, graph scope,
+source evidence and expected answers, including unsupported cases. Validate
+candidate models in staging before deployment, then record production checks
+with the matching deployed revision. Do not require live production queries for
+the offline CI suite. Add useful demonstrations to [[Sample LinkedMusic Queries]].
 
 # 11. Update the [[Project Status]] page to reflect the addition of the new dataset
 
