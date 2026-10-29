@@ -5,13 +5,14 @@ checkout and `LINKEDMUSIC-HANDOFF.md`. This work preserves meanings supplied by
 the sources and evaluates conversion and linking independently of SESEMMI.
 It does not reconstruct roles or dates absent from the source.
 
-## Implemented and published for review
+## Implemented preservation work
 
 Paths below are relative to the datalake repository's published
 `preservation-repairs-2026-10-21` branch. The later DIAMM/SIMSSA/MusicBrainz changes
 and documentation were pushed on 29 October and await merge in draft PR #473.
-The root README indexes all contracts and the handoff records each task's
-evidence, limits and validation.
+The subsequent geographic-name repair and its documentation remain local and
+uncommitted. The root README indexes all contracts and the handoff records each
+task's evidence, limits and validation.
 
 | Area | Behavior | Contract |
 | --- | --- | --- |
@@ -21,11 +22,12 @@ evidence, limits and validation.
 | APSearch | Preserve original creation-period assertions and paired year bounds, including unresolved evidence and review flags. P571 is a start-year projection for supported ordered periods. | `ckg-apsearch/doc/creation-period-preservation.md` |
 | Shared CSV converter | Recognize whole identifiers, honor explicit literal declarations and local prefixes, and preserve external URLs. Existing missing-value parsing remains a limit. | `shared/rdf_conversion/identifier_preservation.md` |
 | Global Jukebox / SIMSSA | Keep alternative names as strings; keep SIMSSA original person labels and restrict person exact matches to canonical item IRIs. | `theglobaljukebox/doc/alternative_names_mapping.md`, `simssa/doc/person_identifier_mapping.md` |
-| DIAMM | Validate bare QIDs; retain year/approximation observations, original person names/floruit, external-ID text, complete archive/person identifier lists and archive names/sigla. | `diamm/README.md` and its linked preservation contracts |
+| DIAMM | Validate bare QIDs; retain year/approximation observations, original person names/floruit, external-ID text, complete archive/person identifier lists, archive names/sigla and geographic names. The geographic-name repair is local and unpublished. | `diamm/README.md` and its linked preservation contracts |
 | Independent evaluation | Six dataset manifests, fidelity/reconciliation protocol, 60-case review design, 14 competency query controls and explicit cross-dataset identifier joins. | `evaluation/README.md`, `evaluation/identifier_review.md` |
 
-The next bounded code review is DIAMM city/country/region name preservation.
-Other unprotected fields, unmatched whole-QID export ambiguity and historical
+The next bounded code review is DIAMM geographic relationships: typed parent
+endpoints, omitted region links and source provenance semantics. Region-history
+replay, other unprotected fields, unmatched whole-QID export ambiguity and historical
 affected counts remain unresolved. Consult the handoff before starting work;
 it is updated after each completed task.
 
@@ -37,8 +39,8 @@ From the datalake repository root, after installing the Poetry environment:
 poetry run python scripts/check_offline.py
 ```
 
-On 29 October this passed **117 tests and 14 competency fixture queries**:
-shared CSV/mappings 14, RISM 5, MusicBrainz 31, DIAMM 34, APSearch 11 and
+On 29 October, after the geographic-name repair, this passed **124 tests and 14 competency fixture queries**:
+shared CSV/mappings 14, RISM 5, MusicBrainz 31, DIAMM 41, APSearch 11 and
 evaluation 22. These use synthetic inputs, without source dumps, credentials,
 a running triplestore or paid model calls. Dependency installation needs network
 access. Historical test counts in individual contracts describe their dated runs.
@@ -50,7 +52,9 @@ It remains open, draft and unmerged. The
 records publication and the new hosted CI run; the older 69-test pass applies
 only to the previous published revision. Wiki commits `49ad0ad` and `5575645`
 were also pushed to `master` on 29 October, publishing the policy update and
-documentation refresh. Publishing or merging code does not deploy RDF.
+documentation refresh. The subsequent geographic-name repair and this wiki
+status update are local and uncommitted; prior hosted CI does not validate them.
+Publishing or merging code does not deploy RDF.
 
 ## Query compatibility
 
@@ -68,7 +72,10 @@ documentation refresh. Publishing or merging code does not deploy RDF.
 - DIAMM direct P569/P570 objects become `xsd:gYear` literals only when the source
   explicitly marks them non-approximate. Candidate year-item IRIs and uncertain
   years remain on observations. Names/floruit do not supply inferred dates;
-  external identifiers and archive sigla remain strings.
+  external identifiers and archive sigla remain strings. Geographic names retain
+  exact string labels; empty names emit no label. Country matching hints do not
+  create geographic relationships. See `diamm/doc/geographic_names.md` locally
+  for the new contract and existing relationship/history limitations.
 
 ## Work awaiting source snapshots
 
