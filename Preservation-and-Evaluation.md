@@ -5,12 +5,13 @@ checkout and `LINKEDMUSIC-HANDOFF.md`. This work preserves meanings supplied by
 the sources and evaluates conversion and linking independently of SESEMMI.
 It does not reconstruct roles or dates absent from the source.
 
-## Implemented locally
+## Implemented and published for review
 
-Paths below are relative to the datalake repository. They identify the contracts
-in the working checkout; the later DIAMM/SIMSSA/MusicBrainz changes are not yet
-published. The root README indexes all contracts and the handoff records each
-task's evidence, limits and validation.
+Paths below are relative to the datalake repository's published
+`preservation-repairs-2026-10-21` branch. The later DIAMM/SIMSSA/MusicBrainz changes
+and documentation were pushed on 29 October and await merge in draft PR #473.
+The root README indexes all contracts and the handoff records each task's
+evidence, limits and validation.
 
 | Area | Behavior | Contract |
 | --- | --- | --- |
@@ -42,13 +43,14 @@ evaluation 22. These use synthetic inputs, without source dumps, credentials,
 a running triplestore or paid model calls. Dependency installation needs network
 access. Historical test counts in individual contracts describe their dated runs.
 
-[Draft PR #473](https://github.com/DDMAL/linkedmusic-datalake/pull/473) was checked
-on 29 October: it remains open and unmerged at `0b508a76`, with 20 commits and
-the earlier 69-test baseline. The
+[Draft PR #473](https://github.com/DDMAL/linkedmusic-datalake/pull/473) now includes
+the later repairs and documentation commit `de1b8379`, pushed on 29 October.
+It remains open, draft and unmerged. The
 [published handoff](https://github.com/DDMAL/linkedmusic-datalake/blob/preservation-repairs-2026-10-21/LINKEDMUSIC-HANDOFF.md)
-therefore predates the later local repairs. The recorded hosted CI pass covers
-that earlier revision. This documentation refresh is local in two repositories;
-publishing or merging code does not deploy RDF.
+records publication and the new hosted CI run; the older 69-test pass applies
+only to the previous published revision. Wiki commits `49ad0ad` and `5575645`
+were also pushed to `master` on 29 October, publishing the policy update and
+documentation refresh. Publishing or merging code does not deploy RDF.
 
 ## Query compatibility
 
