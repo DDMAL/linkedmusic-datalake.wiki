@@ -1,6 +1,6 @@
 # Preservation and independent evaluation
 
-Status reviewed **29 October 2026** against the local `linkedmusic-datalake`
+Status reviewed **1 November 2026** against the local `linkedmusic-datalake`
 checkout and `LINKEDMUSIC-HANDOFF.md`. This work preserves meanings supplied by
 the sources and evaluates conversion and linking independently of SESEMMI.
 It does not reconstruct roles or dates absent from the source.
@@ -13,7 +13,10 @@ and documentation were pushed on 29 October and await merge in draft PR #473.
 The geographic-name repair (`df7854fe`) and bounded organization/region location
 repair (`6df2c7a6`) were subsequently pushed on 29 October. The root README
 indexes all contracts and the handoff records each task's evidence, limits and
-validation.
+validation. The subsequent qualified city/region provenance repair, shared
+evidence/lineage contract and these status updates are finalized locally;
+their commits have not been pushed. The new contract paths below are available
+in the local checkout pending publication.
 
 | Area | Behavior | Contract |
 | --- | --- | --- |
@@ -23,11 +26,13 @@ validation.
 | APSearch | Preserve original creation-period assertions and paired year bounds, including unresolved evidence and review flags. P571 is a start-year projection for supported ordered periods. | `ckg-apsearch/doc/creation-period-preservation.md` |
 | Shared CSV converter | Recognize whole identifiers, honor explicit literal declarations and local prefixes, and preserve external URLs. Existing missing-value parsing remains a limit. | `shared/rdf_conversion/identifier_preservation.md` |
 | Global Jukebox / SIMSSA | Keep alternative names as strings; keep SIMSSA original person labels and restrict person exact matches to canonical item IRIs. | `theglobaljukebox/doc/alternative_names_mapping.md`, `simssa/doc/person_identifier_mapping.md` |
-| DIAMM | Validate bare QIDs; retain year/approximation observations, original person names/floruit, external-ID text, complete archive/person identifier lists, archive names/sigla and geographic names. Preserve organization/region locations under `diamm:organizationLocation`. | `diamm/README.md` and its linked preservation contracts, including `diamm/doc/geographic_relationships.md` |
+| DIAMM | Validate bare QIDs; retain year/approximation observations, original person names/floruit, external-ID text, complete archive/person identifier lists, archive names/sigla and geographic names. Preserve organization/region locations under `diamm:organizationLocation`, and qualified city/region manuscript provenance under `diamm:sourceProvenance`. | `diamm/README.md` and its linked preservation contracts, including `diamm/doc/geographic_relationships.md` and `diamm/doc/source_provenance.md` |
 | Independent evaluation | Six dataset manifests, fidelity/reconciliation protocol, 60-case review design, 14 competency query controls and explicit cross-dataset identifier joins. | `evaluation/README.md`, `evaluation/identifier_review.md` |
+| Shared evidence/lineage | Machine-readable definitions keep source uncertainty, date approximation and processing flags distinct. Executable SHACL shapes validate DIAMM evidence and optional versioned lineage. | `shared/ontology/README.md`, `preservation.ttl`, `shapes.ttl` |
 
-The next bounded task is preserving city/region source provenance with its
-uncertainty and year qualifiers. Parent types need source evidence: the inspected
+The shared-model prerequisite is defined and tested. The next bounded task is
+geographic parent evidence/type routing.
+Parent types need source evidence: the inspected
 city serializer can issue a country URL for a general geographic parent.
 Region-history replay, other unprotected fields, unmatched whole-QID export ambiguity and historical
 affected counts remain unresolved. Consult the handoff before starting work;
@@ -41,8 +46,8 @@ From the datalake repository root, after installing the Poetry environment:
 poetry run python scripts/check_offline.py
 ```
 
-On 29 October, after the organization/region repair, this passed **128 tests and 14 competency fixture queries**:
-shared CSV/mappings 14, RISM 5, MusicBrainz 31, DIAMM 45, APSearch 11 and
+On 1 November, after the shared contract/query controls, this passed **142 tests and 14 competency fixture queries**:
+shared CSV/mappings/contracts 17, RISM 5, MusicBrainz 31, DIAMM 56, APSearch 11 and
 evaluation 22. These use synthetic inputs, without source dumps, credentials,
 a running triplestore or paid model calls. Dependency installation needs network
 access. Historical test counts in individual contracts describe their dated runs.
@@ -59,7 +64,22 @@ published in `01d5717`. Geographic repairs `df7854fe` and `6df2c7a6` are now als
 on the draft PR branch; earlier hosted runs do not validate these revisions.
 Publishing or merging code does not deploy RDF.
 
+The optional PROV-O profile requires actual retained snapshots, record selectors
+and run manifests. Existing converters do not emit this lineage yet. Current
+coarse origin links do not establish exact source versions. The candidate
+SESEMMI context is tested with its parser/slicer but is not activated; application
+schema/examples must change with the matching graph version. NLQ accuracy and
+query cost remain unmeasured.
+
 ## Query compatibility
+
+DIAMM's `diamm/doc/queries/source_provenance*.rq` templates preserve uncertain,
+source-unflagged and unknown evidence, expose differing supported qualifiers
+for one manuscript/place, and count distinct manuscripts and observations.
+Explicit false is not independent verification; missing does not mean false.
+Different dates may describe different events. Preserve both observations and
+their qualifiers instead of selecting a winner. Manuscript counts across states
+overlap and must not be summed.
 
 - Keep source nodes and explicitly selected graphs in results. Support both
   direct canonical QIDs and one-hop P2888 matches where the dataset uses them.
@@ -78,10 +98,12 @@ Publishing or merging code does not deploy RDF.
   external identifiers and archive sigla remain strings. Geographic names retain
   exact string labels; empty names emit no label. Country matching hints do not
   create geographic relationships. Organization/region locations use the
-  explicit `diamm:organizationLocation` predicate; city/country routes keep
-  their older mappings. No manuscript location is inferred through an organization.
-  See `diamm/doc/geographic_names.md` and `diamm/doc/geographic_relationships.md`
-  for compatibility and remaining provenance/history limitations.
+  explicit `diamm:organizationLocation` predicate. City/region manuscript
+  provenance now uses `diamm:sourceProvenance` observations with paired JSON,
+  uncertainty and year bounds; legacy rows are explicitly unqualified. This
+  replaces source-to-city P131, including legacy CSVs. Other city/country routes
+  retain their mappings. No manuscript location is inferred through an organization.
+  See `diamm/doc/source_provenance.md` for query migration and remaining limits.
 
 ## Work awaiting source snapshots
 
